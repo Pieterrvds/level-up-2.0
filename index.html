@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>LEVEL-UP | Personal Training & Group Workouts</title>
+  <script src="i18n-nl.js?v=202612201000"></script>
+  <script src="i18n.js?v=202612201000"></script>
+  <script src="look.js?v=202612201000"></script>
+  <meta name="description" content="Book your personal trainer in Aalst: 1:1, duo and group training. Earn XP every session, climb the ranks and level up.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LEVEL-UP">
+  <meta property="og:title" content="LEVEL-UP | Personal training in Aalst">
+  <meta property="og:description" content="Book your personal trainer in Aalst: 1:1, duo and group training. Earn XP every session, climb the ranks and level up.">
+  <meta property="og:url" content="https://pieterrvds.github.io/LEVEL-UP-/">
+  <meta property="og:image" content="https://pieterrvds.github.io/LEVEL-UP-/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LEVEL-UP: Train hard. Level up. Personal training in Aalst.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d0f1a">
+  <!-- Before anything shows: the rank colour, and on a phone which of the pages opens (game.js "Phones: five pages") -->
+  <script>try{var d=document.documentElement,r=localStorage.getItem("levelup.rank");if(r)d.dataset.rank=r;if(localStorage.getItem("levelup.fy"))d.dataset.member="1";var h=location.hash.slice(1);d.dataset.view=/^chat(\/|$)/.test(h)?"chat":/^(schedule|book)$/.test(h)?"book":/^(scores|highScores)$/.test(h)?"scores":h==="foryou"||(!h&&localStorage.getItem("levelup.fy"))?"foryou":"home"}catch(e){}</script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/app/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LEVEL-UP">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=202612201000">
+  <link rel="stylesheet" href="chat.css?v=202612201000">
+  <link rel="stylesheet" href="look.css?v=202612201000">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SportsActivityLocation","name":"LEVEL-UP Personal Training",
+   "url":"https://pieterrvds.github.io/LEVEL-UP-/","telephone":"+32471955489","email":"PieterV-D-S@hotmail.com",
+   "address":{"@type":"PostalAddress","streetAddress":"Hoogstraat 40","postalCode":"9308","addressLocality":"Aalst","addressCountry":"BE"},
+   "sameAs":["https://www.instagram.com/levelup.movement/"]}
+  </script>
+</head>
+<body>
+
+  <!-- Loading screen: appears only when loading takes a moment (see #boot in style.css and game.js) -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <img src="img/logo-anim.svg?v=3" alt="" width="150" height="150">
+      <p class="boot-title">Loading<span class="boot-dots" aria-hidden="true"></span></p>
+      <div class="boot-bar"><i id="bootFill"></i></div>
+      <p class="boot-step" id="bootStep">Warming up…</p>
+      <p class="boot-tip" id="bootTip"></p>
+    </div>
+  </div>
+
+  <!-- XP bar: fills as you scroll -->
+  <div class="xp-track" aria-hidden="true"><div class="xp-fill" id="xpFill"></div></div>
+
+  <!-- HUD / Navigation -->
+  <header class="hud" id="hud">
+    <a href="#home" class="brand" aria-label="LEVEL-UP home">
+      <img src="img/logo.JPG" alt="" class="brand-logo">
+      <span class="brand-name">LEVEL-UP</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about">How it works</a>
+      <a href="#programs">Training</a>
+      <a href="#team">Coaches</a>
+      <a href="#schedule">Book</a>
+      <a href="#contact">Contact</a>
+      <a href="#faq">Q&amp;A</a>
+      <a href="shop.html" class="nav-shop">
+        <span class="coin" aria-hidden="true"></span> Shop
+      </a>
+      <div class="lang-switch" data-lang-switch aria-label="Language"></div>
+    </nav>
+
+    <div class="hud-account" id="hudAccount"></div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- The photos that hang still behind the phone pages For you, Book and Scores (the home page has its own
+         below, the chat its own in its section). Layers of their own, so a page can slide away with its photo. -->
+    <div data-pg class="hero-bg view-photo" data-photo="foryou" aria-hidden="true"></div>
+    <div data-pg class="hero-bg view-photo" data-photo="book" aria-hidden="true"></div>
+    <div data-pg class="hero-bg view-photo" data-photo="scores" aria-hidden="true"></div>
+    <!-- FOR YOU: a phone only. Your own start screen, a page of its own to the left of the home page (foryou.js).
+         On a computer it is the first tab of your account. -->
+    <section data-pg id="foryou" class="fy-page" data-v="foryou">
+      <div class="fy" id="fyHome"><p class="fy-wait">Loading…</p></div>
+    </section>
+
+    <!-- The photo that hangs still behind the whole home page (a layer of its own, so the page can slide away
+         from it on a phone) -->
+    <div data-pg class="hero-bg home-photo" aria-hidden="true"></div>
+
+    <!-- DISCOVER: a phone, logged in. The Home tab is then "Discover": no pitch (your start screen is "For you"),
+         just what there is to find. See "Home and Discover" in README.md. -->
+    <section data-pg id="discover" class="discover">
+      <div class="container">
+        <h1 class="discover-title">Discover</h1>
+        <p class="discover-sub">Trainings, coaches and how LEVEL-UP works.</p>
+        <nav class="discover-jump" aria-label="On this page">
+          <a href="#about">How it works</a>
+          <a href="#programs">Training</a>
+          <a href="#team">Coaches</a>
+          <a href="#scores">Scores</a>
+          <a href="#contact">Contact</a>
+          <a href="#faq">Q&amp;A</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- HERO / TITLE SCREEN -->
+    <section data-pg id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">▸ Personal training · Aalst</p>
+          <h1 class="title">LEVEL<span class="dash">-</span>UP</h1>
+          <p class="class-line">
+            Train: <span class="class-name" id="classRotator">CROSSFIT</span><span class="cursor" aria-hidden="true">_</span>
+          </p>
+          <p class="lead">
+            The platform where players and personal trainers meet. Book a coach, put in the reps and level up together.
+          </p>
+          <div class="hero-actions">
+            <a href="#schedule" class="btn btn-primary">▶ Book a trainer</a>
+            <a href="#team" class="btn btn-ghost">Meet the team</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong id="trainerCount">3</strong><span>Trainers</span></li>
+            <li><strong>€50</strong><span>Per 1:1 hour</span></li>
+            <li><strong>+75</strong><span>XP per session</span></li>
+          </ul>
+        </div>
+
+        <aside class="quest-board pixel-frame" aria-labelledby="questTitle">
+          <div class="player-top">
+            <span class="tag live">● Live</span>
+            <span class="player-title">Up next</span>
+          </div>
+          <h2 class="quest-title" id="questTitle">Next open sessions</h2>
+          <ul class="quest-list" id="questList" aria-live="polite">
+            <li class="quest-loading">Loading sessions…</li>
+          </ul>
+          <a href="#schedule" class="btn btn-primary btn-block">Full schedule ▶</a>
+          <div class="quest-party">
+            <span class="party-faces" id="partyFaces" aria-hidden="true"></span>
+            <span id="partyText">Trainers ready to coach you</span>
+          </div>
+        </aside>
+      </div>
+      <a href="#about" class="press-start" aria-label="Scroll down">Kick off ▼</a>
+    </section>
+
+    <div data-pg class="vine-divider" aria-hidden="true"></div>
+
+    <!-- ABOUT + LEVEL SYSTEM -->
+    <section data-pg id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="section-kicker">Level 1 · How it works</p>
+            <!-- phones show only the demo next to this label; the title and the explanation are for bigger screens -->
+            <div class="about-more">
+              <h2 class="section-title">Hey there!</h2>
+              <p class="text-lg">Create your profile, pick a coach and book a one-hour session straight from their schedule.</p>
+              <p>Every session and group class gives you <strong>XP</strong>. XP makes you level up, and every level brings you closer to a new rank and to rewards.</p>
+              <ul class="about-points">
+                <li><b>+75 XP</b> per session, <b>+50 XP</b> per group class</li>
+                <li><b>6 ranks</b>, from Rookie to Legend</li>
+                <li>After every <b>20 sessions</b> your next one is free</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- How it works, animated: six short scenes on a loop (profile, coach, booking, training, high scores, shop)
+               with the XP bar that fills along the way, a mouse that clicks and the mascot on his rings. script.js
+               (howItWorks) plays them; a tap on a step jumps to that scene. -->
+          <div class="hx has-mascot" id="howto" data-scene="1">
+            <div class="hx-screen" aria-hidden="true">
+              <div class="hx-top"><i></i><i></i><i></i><b>LEVEL-UP</b><span>▶ Demo</span></div>
+              <div class="hx-stage">
+                <div class="hx-mascot"></div>
+                <div class="hx-scene" data-s="1">
+                  <div class="hx-profile" data-in>
+                    <span class="hx-avatar" data-no-i18n>J</span>
+                    <span class="hx-who"><b data-no-i18n>Jonas</b><small>New player · LVL 1</small></span>
+                    <span class="hx-chip hx-pop">+50 XP</span>
+                  </div>
+                  <p class="hx-cap" data-in style="--i:2">Create your profile and start at LVL 1</p>
+                </div>
+                <div class="hx-scene" data-s="2">
+                  <div class="hx-coaches" id="hxCoaches"></div>
+                  <p class="hx-cap" data-in style="--i:3">Pick the coach that fits your goal</p>
+                </div>
+                <div class="hx-scene" data-s="3">
+                  <div class="hx-slots">
+                    <b class="hx-day" data-in>Wed</b>
+                    <span data-in style="--i:1" data-no-i18n>17:00</span><span data-in style="--i:2" data-no-i18n>18:00</span><span data-in style="--i:3" data-pick data-no-i18n>19:00</span><span data-in style="--i:4" data-no-i18n>20:00</span>
+                  </div>
+                  <div class="hx-ticket hx-pop"><span aria-hidden="true">✓</span> Session booked</div>
+                  <p class="hx-cap" data-in style="--i:5">Book an hour straight from the schedule</p>
+                </div>
+                <div class="hx-scene" data-s="4">
+                  <div class="hx-gains">
+                    <span class="hx-gain g1" data-in><b class="hx-chip">+75 XP</b><small>Session done</small></span>
+                    <span class="hx-gain g2" data-in style="--i:1"><b class="hx-chip">+50 XP</b><small>Group class</small></span>
+                  </div>
+                  <p class="hx-cap" data-in style="--i:2">Train, earn XP and level up</p>
+                </div>
+                <div class="hx-scene" data-s="5">
+                  <div class="hx-board" data-in>
+                    <div class="hx-row" data-who="lien" style="--pos:0"><i>1</i><b data-no-i18n>Lien</b><em data-no-i18n>320</em></div>
+                    <div class="hx-row" data-who="sara" style="--pos:1"><i>2</i><b data-no-i18n>Sara</b><em data-no-i18n>160</em></div>
+                    <div class="hx-row" data-who="wout" style="--pos:2"><i>3</i><b data-no-i18n>Wout</b><em data-no-i18n>140</em></div>
+                    <div class="hx-row me" data-who="me" style="--pos:3"><i>4</i><b data-no-i18n>Jonas</b><em data-no-i18n>50</em>
+                      <span class="hx-up hx-pop" data-no-i18n>▲ 2</span><span class="hx-heart hx-pop">♥</span></div>
+                  </div>
+                  <p class="hx-cap" data-in style="--i:2">Climb the high scores and collect likes</p>
+                </div>
+                <div class="hx-scene" data-s="6">
+                  <div class="hx-shop" data-in>
+                    <span class="hx-shop-ico" aria-hidden="true">🥤</span>
+                    <div><b>Protein shake</b><small data-no-i18n>€3,50</small></div>
+                    <span class="hx-buy" data-label="Buy">Buy</span>
+                  </div>
+                  <span class="hx-chip gold hx-pop">+35 XP</span>
+                  <p class="hx-cap" data-in style="--i:2">Every euro in the shop gives XP too</p>
+                </div>
+                <canvas class="hx-cv"></canvas>
+                <div class="hx-levelup"><b>Level up!</b></div>
+              </div>
+              <div class="hx-xp">
+                <span class="hx-lvl">LVL <b data-hx-lvl data-no-i18n>1</b></span>
+                <div class="hx-bar"><i data-hx-bar></i></div>
+                <span class="hx-num" data-hx-num data-no-i18n>0 / 100 XP</span>
+              </div>
+              <span class="hx-tap"></span>
+              <span class="hx-cursor"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2 3 21.5 8 17 11.4 24.6 14.6 23.2 11.2 15.8 18 15.8Z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg><i></i></span>
+              <span class="hx-fly"></span>
+            </div>
+            <ol class="hx-steps">
+              <li><button type="button" data-hx-step="1"><span class="step-no">1</span><b>Profile</b><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-hx-step="2"><span class="step-no">2</span><b>Coach</b><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-hx-step="3"><span class="step-no">3</span><b>Book</b><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-hx-step="4"><span class="step-no">4</span><b>Train</b><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-hx-step="5"><span class="step-no">5</span><b>Ranking</b><i aria-hidden="true"></i></button></li>
+              <li><button type="button" data-hx-step="6"><span class="step-no">★</span><b>Shop</b><i aria-hidden="true"></i></button></li>
+            </ol>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-ghost btn-block xp-toggle" id="xpToggle" aria-controls="levels" aria-expanded="false">How does XP work? ▼</button>
+        <div class="xp-board" id="levels">
+          <div class="xp-board-head">
+            <h3>XP table</h3>
+          </div>
+          <ul class="xp-rules">
+            <li><span class="xp-chip">+50</span><span><strong>Create your profile</strong></span></li>
+            <li><span class="xp-chip">+75</span><span><strong>Complete a session</strong></span></li>
+            <li><span class="xp-chip">+50</span><span><strong>Join a group class</strong></span></li>
+            <li><span class="xp-chip">+25</span><span><strong>Weekly check-in</strong></span></li>
+            <li><span class="xp-chip gold">FREE</span><span><strong>Free PT session</strong></span></li>
+            <li><span class="xp-chip">10 / €</span><span><strong>Every € spent in the shop</strong></span></li>
+            <li><span class="xp-chip gold">+50–500</span><span><strong>Achievements</strong></span></li>
+          </ul>
+          <ol class="rank-strip" aria-label="Ranks">
+            <li data-tier="0"><b>Rookie</b><small>LVL 1</small></li>
+            <li data-tier="1"><b>Trainee</b><small>LVL 3</small></li>
+            <li data-tier="2"><b>Athlete</b><small>LVL 5</small></li>
+            <li data-tier="3"><b>Warrior</b><small>LVL 8</small></li>
+            <li data-tier="4"><b>Champion</b><small>LVL 12</small></li>
+            <li data-tier="5"><b>Legend</b><small>LVL 16</small></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASSES -->
+    <section data-pg id="programs" class="section section-alt">
+      <div class="container">
+        <p class="section-kicker">Level 2 · Training</p>
+        <h2 class="section-title">Choose your training</h2>
+        <p class="section-intro">Train <strong>1:1 with a coach</strong> or join a <strong>group session</strong>, both straight from the schedule.</p>
+
+        <!-- Filters and cards are drawn by script.js: first one card per kind of group training (from the server),
+             then the personal trainings. A tap on a card opens a window with more about that training. -->
+        <div class="class-filters" id="classFilters" aria-label="Filter the trainings"></div>
+        <div class="class-grid collapsed" id="classGrid"></div>
+        <p class="class-empty muted" id="classEmpty" hidden>No trainings for this choice.</p>
+        <p class="swipe-hint class-swipe-hint" aria-hidden="true">Swipe through the trainings ▸</p>
+        <div class="see-more">
+          <button type="button" class="btn btn-ghost" id="classToggle" aria-controls="classGrid" aria-expanded="false" hidden>See all trainings ▼</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section data-pg id="team" class="section">
+      <div class="container">
+        <div class="row-head">
+          <div>
+            <p class="section-kicker">Level 3 · The coaches</p>
+            <h2 class="section-title">Meet the team</h2>
+          </div>
+          <div class="row-nav" data-row-nav="#team .team-grid">
+            <button type="button" class="week-btn" data-row-step="-1" aria-label="Previous coaches">◀</button>
+            <button type="button" class="week-btn" data-row-step="1" aria-label="More coaches">▶</button>
+          </div>
+        </div>
+        <div class="team-grid">
+          <article class="team-card team-card-lead" id="team-pieter">
+            <div class="team-photo-wrap"><img src="img/pf.jpg" alt="Pieter Van den Spiegel" class="team-photo" loading="lazy"><span class="team-spots" data-team-spots="pieter" hidden></span></div>
+            <div class="team-body">
+              <p class="team-role">Head coach · Founder</p>
+              <h3>Pieter Van den Spiegel</h3>
+              <ul class="team-chips"><li>CrossFit</li><li>Calisthenics</li><li>HIIT</li><li>Muay Thai</li></ul>
+              <div class="trainer-stats" data-trainer-stats="pieter"></div>
+              <div class="btn-row team-actions">
+                <a href="#schedule" class="btn btn-small btn-primary" data-book-trainer="pieter">Book Pieter</a>
+                <button type="button" class="btn btn-small btn-ghost btn-chat" data-chat-trainer="pieter">Chat</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="team-card" id="team-maxim">
+            <div class="team-photo-wrap"><img src="img/teammembermaximtshirt.jpg" alt="Maxim Buyl" class="team-photo" loading="lazy"><span class="team-spots" data-team-spots="maxim" hidden></span></div>
+            <div class="team-body">
+              <p class="team-role">Cycling coach</p>
+              <h3>Maxim Buyl</h3>
+              <ul class="team-chips"><li>Cycling</li><li>Group training</li></ul>
+              <div class="trainer-stats" data-trainer-stats="maxim"></div>
+              <div class="btn-row team-actions">
+                <a href="#schedule" class="btn btn-small btn-primary" data-book-trainer="maxim">Book Maxim</a>
+                <button type="button" class="btn btn-small btn-ghost btn-chat" data-chat-trainer="maxim">Chat</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="team-card" id="team-filip">
+            <div class="team-photo-wrap"><img src="img/filipironmancoach.jpg" alt="Filip De Meyst" class="team-photo" loading="lazy"><span class="team-spots" data-team-spots="filip" hidden></span></div>
+            <div class="team-body">
+              <p class="team-role">Triathlon coach</p>
+              <h3>Filip De Meyst</h3>
+              <ul class="team-chips"><li>Triathlon</li><li>Group training</li></ul>
+              <div class="trainer-stats" data-trainer-stats="filip"></div>
+              <div class="btn-row team-actions">
+                <a href="#schedule" class="btn btn-small btn-primary" data-book-trainer="filip">Book Filip</a>
+                <button type="button" class="btn btn-small btn-ghost btn-chat" data-chat-trainer="filip">Chat</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="team-card team-card-recruit">
+            <img src="img/pfdefault.png" alt="" class="team-photo" loading="lazy">
+            <div class="team-body">
+              <p class="team-role">Spot open</p>
+              <h3 id="recruitTitle">Coach #4?</h3>
+              <button type="button" class="btn btn-small" data-auth-open="signup-trainer">Apply as trainer</button>
+            </div>
+          </article>
+        </div>
+        <p class="swipe-hint" aria-hidden="true">Swipe to meet the team ▸</p>
+      </div>
+    </section>
+
+    <!-- Phones: Book and Scores are pages of their own (the bar at the bottom), so the home page no longer repeats
+         them. A visitor gets a way in here: one button to the schedule and the top 3 (schedule.js fills it). -->
+    <section data-pg id="homeLinks" class="home-links">
+      <div class="container">
+        <a href="#schedule" class="home-link">
+          <span class="home-link-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <span class="home-link-text"><b>Book a session</b><small>Pick a free hour with your trainer.</small></span>
+          <span class="home-link-go" aria-hidden="true">›</span>
+        </a>
+        <a href="#scores" class="home-top">
+          <span class="home-top-head"><b>High scores</b><span class="home-top-more">Full ranking ›</span></span>
+          <span class="home-top-list" id="homeTop"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- HIGH SCORES -->
+    <section data-pg id="scores" class="section section-alt" data-v="scores">
+      <div class="container">
+        <p class="section-kicker">Level 4 · High scores</p>
+        <div class="high-scores" id="highScores" aria-labelledby="highScoresTitle">
+          <div class="hs-marquee">
+            <h3 id="highScoresTitle"><span class="hs-star" aria-hidden="true">★</span> High scores <span class="hs-star" aria-hidden="true">★</span></h3>
+            <p aria-hidden="true">— Player ranking —</p>
+          </div>
+          <div class="hs-potm" id="hsPotm" hidden></div>
+          <div class="hs-seasons" role="tablist" aria-label="Period">
+            <button type="button" role="tab" data-hs-period="all" aria-selected="true">All time</button>
+            <button type="button" role="tab" data-hs-period="month" aria-selected="false">This month</button>
+          </div>
+          <div class="hs-podium" id="hsPodium"></div>
+          <div class="hs-board">
+            <div class="hs-board-head" aria-hidden="true"><span>Rank</span><span>Player</span><span>LVL</span><span>Score</span></div>
+            <ol class="hs-list" id="hsList"><li class="hs-empty">Loading high scores…</li></ol>
+          </div>
+          <div class="hs-foot" id="hsFoot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS: real clients, approved in admin (hidden until there is one) -->
+    <section data-pg id="reviews" class="section reviews" hidden>
+      <div class="container">
+        <p class="section-kicker">Reviews</p>
+        <h2 class="section-title">What players say</h2>
+        <div class="review-summary" id="reviewSummary"></div>
+        <div class="review-grid" id="reviewGrid"></div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE / BOOKING -->
+    <!-- CHAT: a phone only. A page of its own between Home and Book (chat.js); a computer has chat.html. -->
+    <section data-pg id="chat" class="chat-page chat-view" data-v="chat">
+      <div class="hero-bg page-photo" aria-hidden="true"></div>
+      <div class="container" id="chatRoot"></div>
+    </section>
+
+    <section data-pg id="schedule" class="section section-alt" data-v="book">
+      <div class="container">
+        <p class="section-kicker">Level 5 · Schedule</p>
+        <h2 class="section-title">Book your trainer</h2>
+        <p class="section-intro">Pick an hour, your trainer confirms it and you earn <strong>+75 XP</strong>. Free cancellation up to 24 hours before. <a href="#priceList" class="text-link price-jump">Prices ▾</a></p>
+
+        <ul class="price-list" id="priceList" aria-label="Prices"></ul>
+
+        <div class="schedule-toolbar">
+          <div class="week-nav">
+            <button type="button" class="week-btn" id="weekPrev" aria-label="Previous week">◀</button>
+            <p class="week-label" id="weekLabel" aria-live="polite"></p>
+            <button type="button" class="week-btn" id="weekNext" aria-label="Next week">▶</button>
+          </div>
+          <div class="filter-tabs" id="trainerFilter" role="tablist" aria-label="Filter by trainer"></div>
+        </div>
+
+        <div class="week-board" id="weekBoard"></div>
+        <!-- Phones: the same week as a list per day, one row per trainer -->
+        <div class="week-list" id="weekList" aria-live="polite"></div>
+        <p class="list-hint">Tap a time to book · <b>✓</b> = your session · <i>…</i> = waiting for the trainer</p>
+
+        <ul class="board-legend">
+          <li><span class="legend-swatch free"></span>Free: click to book</li>
+          <li><span class="legend-swatch requested"></span>Requested (waiting for trainer)</li>
+          <li><span class="legend-swatch mine"></span>Confirmed session</li>
+          <li><span class="legend-swatch taken"></span>Booked</li>
+          <li><span class="legend-key" aria-hidden="true">👥</span>Group class: click to sign up</li>
+          <li><span class="legend-swatch closed"></span><span id="noticeText">Closed: book at least 12 hours ahead</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Booking dialog -->
+    <dialog class="auth-dialog booking-dialog" id="bookingDialog" aria-labelledby="bookingTitle">
+      <button type="button" class="dialog-close" data-close aria-label="Close">✕</button>
+      <div id="bookingContent"></div>
+    </dialog>
+
+    <!-- CONTACT -->
+    <section data-pg id="contact" class="section contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="section-kicker">Contact</p>
+          <h2 class="section-title">Let's connect!</h2>
+          <p class="contact-intro">Call, WhatsApp or send the form: we usually reply the same day.</p>
+
+          <!-- One tap: call, WhatsApp, route -->
+          <div class="ct-quick">
+            <a class="q-call" href="tel:+32471955489"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><b>Call</b><small>Pieter</small></a>
+            <a class="q-wa" href="https://wa.me/32471955489" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><b>WhatsApp</b><small>Same day</small></a>
+            <a class="q-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hoogstraat+40,+9308+Aalst,+Belgium" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Route</b><small>Aalst</small></a>
+          </div>
+
+          <p class="ct-address">
+            <span>📍 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Hoogstraat+40,+9308+Aalst,+Belgium" target="_blank" rel="noopener">Hoogstraat 40, 9308 Aalst</a></span>
+            <span>📞 <a href="tel:+32471955489">+32 471 95 54 89</a></span>
+            <span>✉ <a href="mailto:PieterV-D-S@hotmail.com">PieterV-D-S@hotmail.com</a></span>
+          </p>
+
+          <!-- Social media: three small buttons -->
+          <h3 class="ct-social-title">Join the <span>LEVEL-UP</span> crew</h3>
+          <div class="ct-social ct-social-mini">
+            <a class="ct-soc ig" href="https://www.instagram.com/levelup.movement/" target="_blank" rel="noopener"><img src="img/Instagram.png" alt="" loading="lazy" width="22" height="22"><b>Instagram</b></a>
+            <a class="ct-soc wa" href="https://chat.whatsapp.com/EGDu4ZuQn1A8VyeGrmPFoG" target="_blank" rel="noopener"><img src="img/whatsapp.png" alt="" loading="lazy" width="22" height="22"><b>Community</b></a>
+            <a class="ct-soc fb" href="https://www.facebook.com/profile.php?id=61569874411174" target="_blank" rel="noopener"><img src="img/facebook.png" alt="" loading="lazy" width="22" height="22"><b>Facebook</b></a>
+          </div>
+        </div>
+
+        <div class="contact-side">
+        <button type="button" class="btn btn-ghost btn-block form-toggle" id="formToggle" aria-controls="contactForm" aria-expanded="false">✉ Send us a message ▼</button>
+        <form class="contact-form pixel-frame" id="contactForm" action="https://formsubmit.co/PieterV-D-S@hotmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New LEVEL-UP website message">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="form-head">
+            <p class="hq-kicker">Send a message</p>
+            <h3>Start your journey</h3>
+          </div>
+          <label>Name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" placeholder="+32 …"></label>
+          <label>What are you interested in?
+            <select name="subject" id="subject" required>
+              <option value="" disabled selected>Select a category</option>
+              <option value="Personal Training">Personal Training</option>
+              <option value="Group Training">Group Training</option>
+              <option value="CrossFit">CrossFit</option>
+              <option value="Muay Thai">Muay Thai</option>
+              <option value="Calisthenics">Calisthenics</option>
+              <option value="HIIT">HIIT</option>
+              <option value="Running &amp; Triathlon">Running &amp; Triathlon</option>
+              <option value="Cycling">Cycling</option>
+              <option value="Online Coaching">Online Coaching</option>
+              <option value="Customized Meal Plans">Customized Meal Plans</option>
+              <option value="Join Our Team">Join Our Team</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" rows="5" required placeholder="Tell us about your goals…"></textarea></label>
+          <button type="submit" class="btn btn-primary btn-block">Send message ▶</button>
+          <p class="form-foot">Prefer talking? Call <a href="tel:+32471955489">+32 471 95 54 89</a>.</p>
+        </form>
+
+        <button type="button" class="btn btn-ghost btn-block map-toggle" id="mapToggle" aria-controls="hqMap" aria-expanded="false">📍 Show map</button>
+        <figure class="hq-map pixel-frame" id="hqMap">
+          <iframe title="Map: Hoogstraat 40, 9308 Aalst" src="https://www.google.com/maps?q=Hoogstraat+40,+9308+Aalst,+Belgium&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <figcaption>📍 Hoogstraat 40, 9308 Aalst · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Hoogstraat+40,+9308+Aalst,+Belgium" target="_blank" rel="noopener">Plan route ▶</a></figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q&A -->
+    <section data-pg id="faq" class="section section-alt faq">
+      <div class="container faq-wrap">
+        <div>
+          <p class="section-kicker">Questions</p>
+          <h2 class="section-title">Q&amp;A</h2>
+          <p class="section-intro">The quick answers. Something else? <a href="#contact" class="text-link">Ask us</a> or send a WhatsApp.</p>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="footer">
+    <div class="vine-divider" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <a href="#home" class="brand">
+        <img src="img/logo.JPG" alt="" loading="lazy" class="brand-logo">
+        <span class="brand-name">LEVEL-UP</span>
+      </a>
+      <p class="footer-contact">Hoogstraat 40, 9308 Aalst · <a href="tel:+32471955489">+32 471 95 54 89</a> · <a href="https://www.instagram.com/levelup.movement/" target="_blank" rel="noopener" data-no-i18n>Instagram @levelup.movement</a></p>
+      <p>© <span id="year">2025</span> LEVEL-UP Personal Training. All rights reserved.</p>
+      <p class="footer-hint">Train hard. Level up.</p>
+      <p class="footer-links"><a href="privacy.html">Privacy policy</a> · <span class="lang-switch" data-lang-switch aria-label="Language"></span></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ical.js@1.5.0/build/ical.min.js"></script>
+  <script src="game.js?v=202612201000"></script>
+  <script src="script.js?v=202612201000"></script>
+  <script src="schedule.js?v=202612201000"></script>
+  <script src="posts.js?v=202612201000"></script>
+  <script src="foryou.js?v=202612201000"></script>
+  <script src="chat.js?v=202612201000"></script>
+</body>
+</html>
