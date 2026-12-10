@@ -3154,7 +3154,7 @@ const LevelUp = (() => {
 
   // ---------- Player card image (Share my card) and the promotion screen ----------
   const TIER_COLORS = ["#5ee6a8", "#5ab0ff", "#b18cff", "#ff9a4d", "#ff6b9d", "#ffcf5a"]; // Rookie … Legend
-  const SITE_LINK = "pieterrvds.github.io/LEVEL-UP-";
+  const SITE_LINK = "pieterrvds.github.io/level-up-2.0";
   const tr = (s) => (window.t ? window.t(s) : s); // Dutch/English (i18n.js) for text drawn on the card image
   const completedSessions = (p) => (p?.bookings || []).filter((b) => b.status === "completed").length;
   const loadImage = (src, cors) => new Promise((resolve) => {

@@ -2101,7 +2101,7 @@ new MutationObserver(labelTables).observe(root, { childList: true, subtree: true
 labelTables();
 
 // ---------- Shop: products, open tabs, bundles and the fridge poster ----------
-const SHOP_URL = "https://pieterrvds.github.io/LEVEL-UP-/shop.html";
+const SHOP_URL = "https://pieterrvds.github.io/level-up-2.0/shop.html";
 const FRIDGE_URL = `${SHOP_URL}?fridge`;
 const CATEGORY_LABEL = { supps: "Supplements", merch: "Merch", tools: "Tools", fuel: "Fuel", limited: "Limited" };
 const shopItemInfo = (id) => LevelUp.ITEMS.find((i) => i.id === id);

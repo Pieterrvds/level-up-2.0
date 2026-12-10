@@ -24,7 +24,7 @@
     location.reload();
   };
   // The service worker translates push notifications: tell it the language
-  try { if ("caches" in window) caches.open("levelup-prefs").then((c) => c.put("lang", new Response(lang))).catch(() => {}); } catch { /* ignore */ }
+  try { if ("caches" in window) caches.open("levelup2-prefs").then((c) => c.put("lang", new Response(lang))).catch(() => {}); } catch { /* ignore */ }
 
   // NL | EN switch: any element with [data-lang-switch] becomes one
   const switchHtml = () => `<button type="button" data-set-lang="nl" aria-pressed="${lang === "nl"}">NL</button><span aria-hidden="true">|</span><button type="button" data-set-lang="en" aria-pressed="${lang === "en"}">EN</button>`;

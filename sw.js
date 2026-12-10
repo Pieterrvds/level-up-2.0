@@ -4,14 +4,19 @@
 // - Images and fonts come from the cache and are refreshed in the background, so the app opens fast.
 // - Supabase, payments and other servers are never touched.
 // - Push: shows the notifications the Edge Function "push" sends; tapping one opens the right page.
-// Bump VERSION to clear old caches.
-const VERSION = "levelup-v95";
+// This copy shares its address (pieterrvds.github.io) with the original LEVEL-UP site, and caches are kept per
+// address, not per folder. So every cache of this copy starts with PREFIX, and only those are ever deleted here:
+// the caches of the original site ("levelup-…") are never touched.
+// Bump VERSION to clear this copy's old caches.
+const PREFIX = "levelup2-";
+const VERSION = `${PREFIX}v1`;
+const PREFS = `${PREFIX}prefs`; // the language the site last used; kept across versions
 const PRECACHE = ["offline.html", "i18n-nl.js", "i18n.js", "img/app/icon-192.png", "img/app/badge-96.png"];
 
 // Push texts come from the server in English; in Dutch (the language the site last used) they are translated here
 try { importScripts("i18n-nl.js"); } catch { /* translations unavailable: show English */ }
 async function pushLang() {
-  try { const r = await (await caches.open("levelup-prefs")).match("lang"); return r ? await r.text() : "nl"; } catch { return "nl"; }
+  try { const r = await (await caches.open(PREFS)).match("lang"); return r ? await r.text() : "nl"; } catch { return "nl"; }
 }
 const trPush = (s, lang) => (s && lang === "nl" && self.LEVELUP_NL ? self.LEVELUP_NL.translate(s) ?? s : s);
 
@@ -21,7 +26,7 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== VERSION && k !== PREFS).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

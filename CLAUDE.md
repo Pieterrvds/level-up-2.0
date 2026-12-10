@@ -1,4 +1,13 @@
-# LEVEL-UP: overdracht voor een nieuwe chat
+# LEVEL-UP 2.0: overdracht voor een nieuwe chat
+
+## Eerst dit: dit is een kopie
+
+- Deze repository (`Pieterrvds/level-up-2.0`) is een **kopie** van de site in `Pieterrvds/LEVEL-UP-` (genomen op 10 december 2026 van commit `21561a3`), om het ontwerp te verbeteren. **Het origineel mag niet veranderen:** commit of push nooit naar `Pieterrvds/LEVEL-UP-` en open daar geen pull request. Al het werk komt hier.
+- Adres van de kopie: https://pieterrvds.github.io/level-up-2.0/ (GitHub Pages van de branch `main`; `main` is de preview van Pieter).
+- **Het is een ontwerpopdracht.** De kopie praat met de echte Supabase, met echte klanten. Wijzig niets in de map `supabase/` (schema, Edge Functions) en niet hoe een databankfunctie wordt aangeroepen. Maak op de echte databank geen accounts, boekingen, bestellingen of chatberichten. Kijk ingelogde schermen na tegen een nagebouwde databank (zie "Testen").
+- Beide sites staan op `pieterrvds.github.io` en delen dus de opslag van de browser en de login. Daarom: de service worker van de kopie gebruikt eigen caches met het voorvoegsel `levelup2-` en wist alleen die (`sw.js`); de taal voor meldingen staat in `levelup2-prefs` (`i18n.js`). Geef een nieuwe cache altijd dat voorvoegsel.
+- Wat hieronder staat, komt uit het origineel en geldt ook hier, behalve waar dit stuk iets anders zegt: "naar `main` pushen = live" betekent hier "naar de preview", en afspraak 4 (Pieter voert `schema.sql` uit) vervalt, want `supabase/` blijft hier onaangeroerd.
+
 
 Lees dit eerst, daarna `README.md` (daar staat elke functie in detail). Dit bestand zegt wat je niet uit de code kan afleiden: de afspraken, de stand van zaken en wat nog openstaat.
 
