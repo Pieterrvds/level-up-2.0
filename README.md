@@ -14,14 +14,47 @@ What is different from the original:
   drawings are from [Lucide](https://lucide.dev) (ISC licence; parts from Feather, MIT licence).
 - **The old shapes are gone from the code**, not just hidden: no slanted buttons, capitals or Barlow Condensed in the
   stylesheets, and the pages ask Google Fonts for Inter only. Font sizes are real sizes (see "Readable sizes").
-- The design pass follows [Unslop](https://heydamir.design/unslop) by Damir Sokolovsky (@heydamir), CC BY 4.0, in
-  its polish mode: the direction is the existing site.
+- **The design pass** (see "The design pass of the copy" right below) follows
+  [Unslop](https://heydamir.design/unslop) by Damir Sokolovsky (@heydamir), CC BY 4.0, in its polish mode: the
+  direction is the existing site. The lint of [Hallmark](https://github.com/Nutlope/hallmark) checked the result.
+
+## The design pass of the copy
+The pages, the navigation, the three looks and their colours are the ones of the original. What changed, and the
+rules that keep it that way:
+- **One scale.** Font sizes come from 12, 13, 14, 15, 16, 18, 20, 24, 28, 32, 36, 40 px and up; line heights from
+  1.05, 1.15, 1.3, 1.4, 1.5, 1.6; spacing sits on a 4 px grid (2, 6, 10 and 14 px only inside small controls);
+  corners are 4, 6, 8, 12, 16, 24 px or a pill. Headings and labels are semibold (600); only the word LEVEL-UP, the
+  podium numbers and a few figures stay bold. Nothing is smaller than 12 px.
+- **Section names say what they are:** How it works, Trainings, The coaches, High scores, Schedule (they used to
+  start with "Level 1 ·" to "Level 5 ·", which read as a player's level).
+- **Text colours.** Gold and green as text use `--gold-ink` and `--ok-ink`: the same colour in the dark looks, a
+  deeper shade in the light look (`look.css`, "contrast in the light look"). There, a text in someone's own colour
+  (level, trainer, kind of product) is mixed with the ink colour, and what stands on the dark main colour is white.
+  The edge of a text field is `--field-line` (3 to 1 against its surroundings). The notification badge is a deeper
+  red, so its white number is readable. A tinted block (an hour in the week board, a class, a coach's weekly hours)
+  mixes its colour with `--tint-base`: black in the dark looks, white in the light look, where these blocks used to
+  be dark with dark text. Status labels on a bright fill (confirmed, pending) have dark text in the light look.
+- **Motion.** One easing (`cubic-bezier(0.22, 1, 0.36, 1)`), durations of 0.12 to 0.5 s. Only what is loading or
+  live repeats (the loading dots and texts, the typing dots, the "Live" tag, the mascot in the demo, the rays of the
+  promotion screen). The confetti on the podium falls three times, the swipe hints nudge three times. With "reduce
+  motion" nothing repeats or slides (`look.css`, last rule).
+- **Details.** No coloured glow around XP bars, switches and picked items. One focus ring (2 px in the main colour,
+  2 px off). Filter tabs are one rounded group with the chosen tab as a pill (the trainer filter above the schedule
+  keeps its own shape). The arrow of a select is a chevron (`--ico-select`). The three social buttons are calm tiles
+  with the logo in colour. Photos do not zoom on hover.
+- **Copy.** Short confirmations have no exclamation mark ("Request sent"); the mascot and the celebrations keep
+  theirs, that is his voice. The words that rotate in the title are written "CrossFit", not in capitals.
+- **Shop on a phone:** the search field and the sort list each take a full line (the search text was cut off), the
+  three promises are a list, the XP labels are pills.
+- **Small faults of the original, fixed on the way:** the three steps of the fridge also stood in the title block of
+  the normal shop (a rule further down showed them again); the form under "My hours" had labels and fields of 20 px,
+  now on the scale of every other form; the three lines in an hour of the week board were squeezed, which cut the
+  tails of letters; a select with its own background lost its arrow.
 
 ## Pages
 - `index.html`: home page: "Up next" card with the next open sessions, how it works + XP table, trainings, coaches with trainer levels and high scores, weekly booking schedule (on phones a strip of 7 days, one day at a time), contact (one address line, small social buttons; on phones the form opens on request). Coach cards show the open hours in the coming 7 days on the photo ("Only 2 spots left this week") and their specialties as chips. Section intros are one short sentence, no "Read more" buttons. The old "Highlights" pop-up is gone (its posters stay in `img/highlights/`; the cycling one is the picture of a cycling class). Behind the hero: a black-and-white CrossFit box, `img/hero-box.jpg` (`hero-box-small.jpg` on phones), Unsplash photo `photo-1623874514711-0f321325f318` under the free Unsplash licence (commercial use allowed, no credit required)
   Sections in order: How it works, Trainings, The coaches (one row that scrolls sideways, arrow buttons on a
-  computer), High scores, Reviews, Schedule, Contact, Questions. (The names no longer start with "Level 1 ·",
-  "Level 2 ·" …: that read as a player's level.)
+  computer), High scores, Reviews, Schedule, Contact, Questions.
 - `shop.html`: the web shop (see "The web shop"): supplements, merch, tools, fuel (drinks and bars) and limited drops, with departments, search, product pages, a bag in the header and pickup or delivery. Every €1 spent = 10 XP, and complete sets unlock achievements. Checkout via PayPal; each order is emailed to the LEVEL-UP inbox (FormSubmit) and the buyer gets an automatic confirmation. `shop.html?fridge` is the fridge mode behind the QR code on the fridge (see Shop below).
 - `profile.html`: **your page and your account in one**, and the page of any other member or coach (see "Member pages"). On your own page only you see the tabs, four of them: My page (what others see), My sessions (sessions, group classes, packs), Progress (rewards, achievements, ranks, body stats, likes, inventory) and Settings (notifications first, then account, health check); trainers also get Coach. `profile.html#rewards` (or any section id such as `#packs`) opens that tab, and the links of the earlier tabs (`#shop`, `#body`, `#settings`) still land right (`TAB_ALIAS` in `profile.js`). Sign-up is one step (name, email, password); body stats are filled in later in their own tab.
 - `chat.html`: private chat between a player and a coach (see "Chat"); a phone has it as a page of `index.html`
@@ -112,7 +145,7 @@ The bar has five tabs; two of them depend on who looks (`initTabBar` in `game.js
   pay, and what to know (free cancellation until …).
 - Until the account is loaded, the browser's memory of the last visit decides the bar (`levelup.fy`: "1" a member,
   "c" a coach), so it does not change shape while loading.
-- Small things that came with it: the high scores say "4e, 5e" in Dutch; the labels "Level 4 ·" and "Level 5 ·" are
+- Small things that came with it: the high scores say "4e, 5e" in Dutch; the section labels are
   hidden above Scores and Book on a phone; the hours in the booking list fit their boxes. (The mascot's speech
   bubble on For you may lie over the greeting for a moment: Pieter is fine with that.)
 
@@ -147,7 +180,7 @@ The bar has five tabs; two of them depend on who looks (`initTabBar` in `game.js
     edge of the screen (the phone's own back gesture).
   - "Reduce motion": nothing follows the finger; a clear swipe or a tap changes the page at once.
 - The menu (☰) sits at the **top right** in the header, with **My profile** at the top (and Contact).
-- Section descriptions (and the price cards in Level 5 · Schedule) sit behind a "Read more" button; elements marked
+- Section descriptions (and the price cards in Schedule) sit behind a "Read more" button; elements marked
   `data-more` in `index.html` are hidden on phones until it's tapped.
 - Shorter home page: one main button, two upcoming sessions, the steps and classes as swipe rows, the XP table and
   the map behind a button, the schedule as a compact week (only days with open hours, times as small buttons).
@@ -416,7 +449,7 @@ One trainer, several players (HIIT, CrossFit WOD, bootcamp …). Tables `class_s
   admin.html → Group classes (`class_create`, once or every week for 4/8/12 weeks). Only the admin can change the price
   and the trainer fee. A class can't overlap the trainer's other classes or 1:1 sessions, and while it runs the
   trainer's 1:1 hours are blocked on the schedule (`slot_status`, `book_session`).
-- **A card per kind on the home page:** under "Level 2 · Choose your training" every kind of group class (by its
+- **A card per kind on the home page:** under "Choose your training" every kind of group class (by its
   name: Social run club, Ring gymnastics …) has its own card, before the personal trainings. The kind is made by
   the first class with that name (`class_kinds`, filled by `class_create`/`class_update`) and shows as long as a
   class of that name is planned or was held in the last 30 days (`class_kinds()`). The card shows the next date and
@@ -515,7 +548,7 @@ profile), a row of kettlebells (`img/book-bg-small.jpg`: by Heidi Erickson) and 
 own in `<main>` (`.view-photo[data-photo]`), so a page slides away together with its photo (`openSlide` in `game.js`);
 the cards on For you are dark glass so the photo shimmers through.
 How dark it all is sits in one place, at the top of that block in `style.css`: `--photo-o` (how strong the photo
-shows) and `--layer-o` / `--layer-alt-o` (how solid the sections over it are). Level 1 · How it works is an animated demo on a loop (`#howto`, `howItWorks` in `script.js`, `.hx-…` in `style.css`):
+shows) and `--layer-o` / `--layer-alt-o` (how solid the sections over it are). How it works is an animated demo on a loop (`#howto`, `howItWorks` in `script.js`, `.hx-…` in `style.css`):
 six scenes (profile +50 XP, pick a coach, book an hour, train and level up, climb the high scores, the shop) in
 14 seconds, with an XP bar that follows the real XP rules, a mouse that clicks what gets clicked (a touch dot on
 touch screens) and a mascot: the gymnast of the celebration (`levelup-celebrate.js`, loaded the first time the
@@ -570,6 +603,8 @@ Supabase sends them. Its built-in sender only delivers to the addresses of the S
 2 emails an hour, so for real clients set up your own sender once: Supabase → Authentication → Emails → SMTP Settings
 (e.g. Brevo, free: 300 emails a day). Also check Authentication → URL Configuration: Site URL
 `https://pieterrvds.github.io/LEVEL-UP-/` and redirect URL `https://pieterrvds.github.io/LEVEL-UP-/**`.
+(That is the original site. The address of this copy is not in that list, so a link from a sign-up mail opens the
+original; add `https://pieterrvds.github.io/level-up-2.0/**` there only if the copy has to take over.)
 The log-in form has "Resend the confirmation email"; send limits show a clear message.
 
 ## The gym room: places and rentals

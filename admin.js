@@ -2420,11 +2420,11 @@ function printQrLabels(kind) {
         body { margin: 0; font-family: Arial, sans-serif; color: #000; }
         .sheet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
         .label { box-sizing: border-box; height: 68mm; padding: 4mm 4mm 3mm; border: 0.3mm dashed #999; text-align: center; break-inside: avoid; display: grid; grid-template-rows: auto auto 1fr auto; justify-items: center; }
-        .name { font: italic 900 13pt "Arial Black", Arial, sans-serif; line-height: 1.1; }
-        .price { font: 900 15pt "Arial Black", Arial, sans-serif; margin-top: 1mm; }
+        .name { font: 700 13pt Arial, Helvetica, sans-serif; line-height: 1.15; }
+        .price { font: 700 15pt Arial, Helvetica, sans-serif; margin-top: 1mm; }
         .qr { width: 34mm; align-self: center; } .qr svg { width: 100%; height: auto; display: block; }
         .how { font-size: 8pt; color: #333; }
-        .brand { font: italic 900 7pt "Arial Black", Arial, sans-serif; letter-spacing: 1px; }
+        .brand { font: 700 7pt Arial, Helvetica, sans-serif; }
       </style></head><body>
       <div class="sheet">${items.map((i) => `
         <div class="label">
@@ -2451,21 +2451,21 @@ function printFridgePoster() {
     w.document.write(`<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>LEVEL-UP frigo</title>
       <style>
         @page { size: A4; margin: 14mm; }
-        body { font-family: "Arial Black", Arial, sans-serif; text-align: center; color: #000; margin: 0; }
+        body { font-family: Arial, Helvetica, sans-serif; text-align: center; color: #000; margin: 0; }
         img.logo { width: 34mm; margin-top: 4mm; }
-        h1 { font-size: 34pt; margin: 4mm 0 0; font-style: italic; letter-spacing: 1px; }
+        h1 { font-size: 34pt; margin: 4mm 0 0; }
         .sub { font-family: Arial, sans-serif; font-size: 15pt; margin: 2mm 0 6mm; }
         .qr { width: 105mm; margin: 0 auto; }
         .qr svg { width: 100%; height: auto; display: block; }
         ol { font-family: Arial, sans-serif; font-size: 13pt; text-align: left; width: 120mm; margin: 6mm auto; }
         table { margin: 4mm auto 0; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 13pt; }
         td { padding: 1.5mm 6mm; border-bottom: 1px solid #ccc; } td:last-child { text-align: right; font-weight: bold; }
-        .xp { margin-top: 6mm; font-size: 14pt; }
+        .xp { margin-top: 6mm; font-size: 14pt; font-weight: 700; }
         .url { font-family: Arial, sans-serif; font-size: 9pt; color: #555; margin-top: 4mm; }
         .en { font-family: Arial, sans-serif; font-size: 10pt; color: #444; margin: 2mm 0 0; }
       </style></head><body>
       <img class="logo" src="${base}img/app/icon-512.png" alt="">
-      <h1>PAK HET. TIK HET AAN.</h1>
+      <h1>Pak het. Tik het aan.</h1>
       <p class="sub">Scan, tik aan wat je neemt, betaal meteen of zet het op je rekening.</p>
       <div class="qr">${qrSvg(FRIDGE_URL, 10)}</div>
       <ol><li>Scan de code en log in</li><li>Tik aan wat je neemt</li><li>Zet het op je rekening en betaal aan de balie, of betaal meteen</li></ol>

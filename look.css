@@ -10,7 +10,8 @@
    remembered per browser ("levelup.theme", look.js).
    ========================================================= */
 :root { --radius: 12px; }
-h1, h2, h3, .section-title, .auth-title, .fy-hello { letter-spacing: -0.02em !important; font-weight: 600 !important; }
+h1, h2, .section-title, .auth-title, .fy-hello { letter-spacing: -0.02em !important; font-weight: 600 !important; }
+h3 { letter-spacing: 0 !important; font-weight: 600 !important; } /* small heads: no tighter spacing under 16 px */
 .title, .list-day-head, .list-trainer { letter-spacing: -0.013em !important; font-weight: 700 !important; }
 /* only the heading's own words are set tighter: a smaller label inside it is not */
 :is(h1, h2, h3, .section-title, .auth-title, .fy-hello, .title, .list-day-head, .list-trainer) * { letter-spacing: 0; }
@@ -82,8 +83,9 @@ dialog::backdrop { background: rgba(10, 16, 13, 0.45) !important; backdrop-filte
 .filter-name, .status-chip, .hs-you, .hs-pod-lvl, .item-tag, .list-day-head em, .pay-tag, .chat-row-top time, .chat-meta, .chat-bot-tag, .ag-kind, .tm-photo span, .kind-tag, .mw-kind, .kind-photo-tag { font-size: 12px !important; }
 
 /* the filter above the trainings and the "today / tomorrow" label: pills, like every other choice */
-.class-filters .filter-tabs { border-radius: 999px !important; padding: 4px; gap: 2px; }
-.class-filters .filter-tabs button { border-radius: 999px !important; border: 0 !important; }
+/* filter tabs (not the trainer filter above the schedule): one rounded group, the chosen tab a pill */
+.filter-tabs:not(.schedule-toolbar .filter-tabs) { border-radius: 24px !important; padding: 4px; gap: 2px; }
+.filter-tabs:not(.schedule-toolbar .filter-tabs) button { border-radius: 999px !important; border: 0 !important; box-shadow: none !important; }
 .list-day-head em { border-radius: 999px !important; padding: 4px 10px !important; }
 
 /* the row of coach faces under "next free sessions": the faces keep their place, the text takes what is left */
@@ -235,7 +237,7 @@ html[data-theme="light"] .btn-ghost:hover { --btn-bg: #ffffff; --btn-fg: var(--t
 html[data-theme="light"] .btn-danger { --btn-bg: #fbe6e6; --btn-fg: #b42f2f; }
 html[data-theme="light"] input,
 html[data-theme="light"] select,
-html[data-theme="light"] textarea { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--line) !important; }
+html[data-theme="light"] textarea { background-color: #ffffff !important; color: var(--text) !important; border: 1px solid var(--field-line) !important; }
 html[data-theme="light"] .tabbar { background: #ffffff !important; border-top: 1px solid var(--line) !important; }
 html[data-theme="light"] .tabbar > a,
 html[data-theme="light"] .tabbar > button { color: var(--muted) !important; }
@@ -285,7 +287,7 @@ html[data-theme="light"] .lang-switch button[aria-pressed="true"],
 html[data-theme="light"] .coach-tabs button[aria-selected="true"] {
   color: var(--text) !important; background: #ffffff !important; box-shadow: 0 1px 3px rgba(19, 33, 27, 0.12) !important; }
 html[data-theme="light"] .filter-tabs button[aria-selected="true"] { color: #ffffff !important; }
-html[data-theme="light"] .schedule-toolbar .filter-tabs button[aria-selected="true"] { color: var(--text) !important; }
+@media (max-width: 640px) { html[data-theme="light"] .schedule-toolbar .filter-tabs button[aria-selected="true"] { color: var(--text) !important; } }
 html[data-theme="light"] /* switches: grey when off,
 html[data-theme="light"] green when on,
 html[data-theme="light"] the knob always white */
@@ -300,27 +302,43 @@ html[data-theme="light"] .hud a[href^="shop.html"] { background: #ffffff !import
 html[data-theme="light"] .chat-msg.mine p { background: #12261d !important; color: #ffffff !important; border: 0 !important; }
 html[data-theme="light"] .chat-msg:not(.mine) p { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--line) !important; }
 html[data-theme="light"] .chat-send { background: #12261d !important; color: #ffffff !important; border: 0 !important; }
+html[data-theme="light"] .chat-list { background: var(--bg-alt); }
+html[data-theme="light"] .chat-row.active :is(time, .chat-row-last) { color: var(--text); } /* was a grey veil that dimmed the names */
 html[data-theme="light"] .mp-kicker { color: var(--muted) !important; }
 html[data-theme="light"] .week-btn { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--line) !important; }
 html[data-theme="light"] :is(h1, h2, h3) { text-shadow: none !important; }
 html[data-theme="light"] .xp-banner > span:not(.xp-rate) { background: #ffffff !important; color: var(--muted) !important; border: 1px solid var(--line) !important; }
-html[data-theme="light"] .xp-banner .xp-rate { color: #ffffff !important; }
+html[data-theme="light"] .xp-banner .xp-rate { color: #1a1300 !important; }
 html[data-theme="light"] .step-no { color: #ffffff !important; }
 
 /* contrast in the light look: every text at least 4.5 to 1 on its background (3 to 1 for large text).
    Text in gold or green uses a deeper shade (--gold-ink, --ok-ink), pink and red are a shade deeper; a text in someone's own colour
    (level, trainer, kind of product) is mixed with the ink colour. */
-html[data-theme="light"] { --gold-ink: #8a6400; --ok-ink: #0f7a4d; --heart: #c2336a; --red: #c23434; }
-html[data-theme="light"] :is(.slot-state, .list-trainer b, .filter-name) { color: color-mix(in srgb, var(--c, var(--text)) 45%, var(--text)); }
+html[data-theme="light"] { --tint-base: #ffffff; --field-line: #8b958e; --gold-ink: #8a6400; --ok-ink: #0f7a4d; --heart: #c2336a; --red: #c23434; }
+html[data-theme="light"] :is(.slot-state, .list-trainer b, .filter-name) { color: color-mix(in srgb, var(--c, var(--text)) 40%, var(--text)); }
 html[data-theme="light"] .hs-lvl { color: color-mix(in srgb, var(--tier, var(--text)) 45%, var(--text)); }
-html[data-theme="light"] .item-type { color: color-mix(in srgb, var(--rarity, var(--text)) 45%, var(--text)); }
+html[data-theme="light"] .item-type { color: color-mix(in srgb, var(--rarity, var(--text)) 35%, var(--text)); }
 html[data-theme="light"] :is(.rank-state, .fy-lanes li.me .fy-place, .mw-kind) { color: color-mix(in srgb, var(--level, var(--text)) 55%, var(--text)); }
 html[data-theme="light"] :is(.fy-class p, .fy-price, .cat-text small) { color: var(--muted); }
 html[data-theme="light"] .coach-switch.on .cs-text b { color: var(--ok-ink); }
 html[data-theme="light"] .streak-chip { color: #8a4a12; }
 html[data-theme="light"] .hx-xp { background: var(--inset); }
+html[data-theme="light"] { --ico-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313211b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+html[data-theme="light"] .cat-text b { color: #ffffff; } /* on a photo with a dark shade */
+html[data-theme="light"] .shop-search input { background-color: transparent !important; border: 0 !important; }
+html[data-theme="light"] .hx-row .hx-heart { color: #ffffff; }
 html[data-theme="light"] :is(.review-face, .list-day-head em, .chat-bot-tag, .chat-row-plus, .chat-row-badge, .hx-chip, .lvy-fab i, .cat-count,
-  .slot.class-mine .slot-state, .slot.mine .slot-state, .status-chip) { color: #ffffff; }
+  .slot.class-mine .slot-state, .slot.mine .slot-state) { color: #ffffff; }
+html[data-theme="light"] .status-chip { color: #ffffff; }
+html[data-theme="light"] .status-chip:is(.pending, .confirmed, .completed) { color: #10130f; } /* dark text on the bright fills */
+html[data-theme="light"] .tm-danger { color: var(--red); }
+html[data-theme="light"] .coach-switch-mini { background: var(--inset); }
+html[data-theme="light"] .coach-switch-mini.on b { color: var(--ok-ink); }
+html[data-theme="light"] .press-start { opacity: 1; }
+html[data-theme="light"] .fridge-steps li:last-child b { color: #1a1300; }
+html[data-theme="light"] .tag-off { color: #f0c24a; }
+html[data-theme="light"] .week-hours-day.empty { opacity: 1; }
+html[data-theme="light"] .pl-help strong { color: var(--text) !important; }
 
 /* ===== The midnight look: deep indigo, a soft gradient from lavender blue to cyan ===== */
 html[data-theme="midnight"] {
@@ -328,7 +346,7 @@ html[data-theme="midnight"] {
   --text: #eef0fa; --muted: #a3a9c6;
   --accent: #8e9bff; --accent-rgb: 142, 155, 255; --accent-dim: #6f7be0; --accent-dim-rgb: 111, 123, 224; --accent-deep: #2a2f55; --accent-hover: #a9b3ff;
   --glow: linear-gradient(90deg, #8e9bff, #4fd8f5);   /* the main button, the XP bars, your own chat bubbles */
-  --btn2-bg: #20243a; --btn2-line: #6e76a6;
+  --btn2-bg: #20243a; --btn2-line: #6e76a6; --field-line: #6e76a6;
   --tier-0: #4fe0c0; --tier-1: #5ab6ff; --tier-2: #9b8cff; --tier-3: #ff8f6b; --tier-4: #ff6ba8; --tier-5: #ffc857;
   --level-rgb: 79, 224, 192;
   --ok: #4fe0c0; --ok-rgb: 79, 224, 192; --gold: #ffb86b; --heart: #ff7aa8; --red: #ff6b7a;
@@ -380,6 +398,7 @@ html[data-theme="midnight"] .nav-shop { background: var(--gold) !important; colo
 /* ===== Icons (icons.js): one set of line icons. An icon takes the size and the colour of the words next to it. ===== */
 :root {
   --ico-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --ico-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c5cad6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); /* the arrow of a select: a background image, so it carries its own colour */
   --ico-chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
   --ico-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   --ico-hourglass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 22h14'/%3E%3Cpath d='M5 2h14'/%3E%3Cpath d='M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22'/%3E%3Cpath d='M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2'/%3E%3C/svg%3E");
@@ -409,6 +428,10 @@ html[data-theme="midnight"] .nav-shop { background: var(--gold) !important; colo
 .fy-ico, .quest-class-ico, .mp-act-ico, .list-group-icon, .plan-option > i { color: var(--muted); }
 .gc-check .ico { width: 22px; height: 22px; stroke-width: 2.5; }
 .list-hint b .ico { width: 1.1em; height: 1.1em; stroke-width: 3; }
+
+/* numbers that stand under each other or count up keep their width */
+:is(.price, .hs-score, .hs-pod-score, .hs-potm-xp, .home-top-xp, .kpi-value, td.num, .log-xp, .bonus-xp, .hero-stats strong, .price-card strong,
+  .trainer-admin-stats strong, .co-tile b, .xp-chip, .fy-plus, .hx-num, .slot-time, time) { font-variant-numeric: tabular-nums; }
 
 /* less motion for who asks for it: nothing loops, nothing slides */
 @media (prefers-reduced-motion: reduce) {

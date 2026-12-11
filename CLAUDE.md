@@ -8,6 +8,24 @@
 - Beide sites staan op `pieterrvds.github.io` en delen dus de opslag van de browser en de login. Daarom: de service worker van de kopie gebruikt eigen caches met het voorvoegsel `levelup2-` en wist alleen die (`sw.js`); de taal voor meldingen staat in `levelup2-prefs` (`i18n.js`). Geef een nieuwe cache altijd dat voorvoegsel.
 - Wat hieronder staat, komt uit het origineel en geldt ook hier, behalve waar dit stuk iets anders zegt: "naar `main` pushen = live" betekent hier "naar de preview", en afspraak 4 (Pieter voert `schema.sql` uit) vervalt, want `supabase/` blijft hier onaangeroerd.
 
+### Ontwerpregels van de kopie (11 december 2026)
+
+De ontwerpronde staat beschreven in `README.md` ("The design pass of the copy"). Wat een volgende chat moet aanhouden:
+
+- **Eén schaal:** lettergroottes 12, 13, 14, 15, 16, 18, 20, 24, 28, 32 px en hoger; regelhoogtes 1.05, 1.15, 1.3, 1.4, 1.5, 1.6; afstanden op een raster van 4 px (2, 6, 10 en 14 px alleen in kleine knoppen en labels); rondingen 4, 6, 8, 12, 16, 24 px of een pil. Koppen en labels zijn 600, niet 700.
+- **Tekstkleuren:** goud en groen als tekst = `var(--gold-ink)` en `var(--ok-ink)` (in de lichte stijl een diepere tint), nooit `var(--gold)` of `var(--ok)` als tekstkleur. De rand van een invulveld = `var(--field-line)`. Een getint blok (uur, les) mengt zijn kleur met `var(--tint-base)` (zwart in de donkere stijlen, wit in de lichte), nooit met `#000`. Een `select` krijgt `background-color`, niet `background` (anders verdwijnt zijn pijltje). Tekst in iemands eigen kleur (level, trainer, soort product) krijgt in de lichte stijl een regel in het blok "contrast in the light look" van `look.css`.
+- **Beweging:** één curve (`cubic-bezier(0.22, 1, 0.36, 1)`), 0,12 tot 0,5 s. Niets knippert, zweeft of pulseert zonder einde, behalve wat laadt of live is. Geen gekleurde gloed.
+- **Iconen:** alleen uit `icons.js` (Lucide). Een icoon midden in een tekst breekt de vertaalsleutel: zet het ervoor of erna, of vertaal met `tr()`.
+- **Teksten:** geen uitroepteken in gewone bevestigingen; de mascotte en de feestmomenten ("Level up!") houden het hunne.
+- **Niet aangepast, bewust:** de kleuren van de drie stijlen, het verloop op de hoofdknop, de pilvormen, de gekleurde streep links op sessiekaarten (de kleur van de trainer), de kleine titel boven elke sectiekop, de foto's, de mascotte en `levelup-celebrate.js`.
+
+### Stand van de kopie
+
+- Gedaan: veilig naast het origineel, één set iconen, echte lettergroottes en de oude vormen uit de css, de ontwerpronde over alle pagina's (home, profiel, shop, chat, admin), nagekeken met de lint van Hallmark.
+- **Pieter moet nog:** GitHub Pages aanzetten voor deze repository (Settings → Pages → branch `main`), anders bestaat het adres van de preview niet.
+- Nagekeken tegen een nagebouwde databank (lokale Postgres met de echte `schema.sql` en verzonnen gegevens), in de drie stijlen op 360, 390 en 1280 px. **Niet nagekeken:** de echte Supabase, echte telefoons en Safari, echte meldingen en mails, en schermen waarvoor de testgegevens niets hadden (een open productpagina in de shop, uitverkoop, een lopende betaling).
+- Let op, gedeeld domein: wie op de kopie meldingen aanzet, maakt een extra abonnement in de echte databank; het adres van de kopie staat niet bij de redirect-adressen van Supabase, dus een link uit een bevestigingsmail opent het origineel.
+
 
 Lees dit eerst, daarna `README.md` (daar staat elke functie in detail). Dit bestand zegt wat je niet uit de code kan afleiden: de afspraken, de stand van zaken en wat nog openstaat.
 
@@ -80,8 +98,8 @@ Recent afgewerkt en live:
 - Uren instellen: "Wat geef je?" is verplicht. Een nieuw uur wordt pas opgeslagen als de coach (of de admin) kiest wat er gegeven wordt, ook bij het slepen in de weekplanner.
 - Opruimen: wat voorbij is en geen geld draagt, verdwijnt na 2 weken (`_tidy_old`, `tidy_days` in `app_config`): geannuleerde lessen zonder betaling, groepschats zonder les, voorbije extra uren en vrije dagen; de lijst voorbije lessen van een coach gaat 2 weken terug. Afgewerkte lessen en sessies, betalingen, XP en privégesprekken blijven altijd.
 - Klassement: de lijst onder het podium bevat alle spelers (tot 200); op de computer scrolt ze binnen het bord, op de telefoon staat ze volledig in de pagina.
-- Level 3 (coaches): de kaarten sorteren zichzelf (`sortTeam`): actief eerst, hoogste level vooraan, afwezig achteraan.
-- Level 2 en boeken sorteren mee: trainingskaarten waarvan minstens één coach actief is, staan eerst (`activeFirst` in `script.js`, level telt niet); in de filter boven het boekingsrooster en op het rooster zelf staan actieve trainers eerst (`byActive` in `schedule.js`).
+- De coaches (homepagina): de kaarten sorteren zichzelf (`sortTeam`): actief eerst, hoogste level vooraan, afwezig achteraan.
+- Trainingen en boeken sorteren mee: trainingskaarten waarvan minstens één coach actief is, staan eerst (`activeFirst` in `script.js`, level telt niet); in de filter boven het boekingsrooster en op het rooster zelf staan actieve trainers eerst (`byActive` in `schedule.js`).
 - Trainingskaarten: alle kaarten behalve boksen, Muay Thai en social run gebruiken een Unsplash-foto uit `img/trainings/` (fotografen in README).
 - Prijzen: een 1-op-1-uur kost €50 (was €60), de trainer krijgt €45 en €5 blijft bij het platform; de eerste sessie is gratis (`intro_price` 0; de trainer krijgt dan toch €45, dus die €45 draagt Pieter); pakketten 5 voor €240 en 10 voor €470. De waarden staan in `app_config`; `schema.sql` zet ze alleen om waar nog de oude standaard stond.
 - Zaal: alleen wat in de grote zaal zelf gebeurt, telt voor de zaal. Een 1-op-1-uur of groepsles op een andere plaats mag met alles overlappen. In de grote zaal kunnen 3 personal trainers tegelijk een sessie geven (`room_places`, was 2); een groepsles in de zaal neemt de hele zaal.
@@ -106,7 +124,6 @@ Bewust uitgesteld (niet over beginnen tenzij hij het vraagt):
 
 Open verbeterpunten die voorgesteld maar nog niet gevraagd zijn:
 
-- Sectienamen zoals "Level 2 · Trainingen" zijn onduidelijk voor nieuwkomers (op de telefoon staan ze niet meer boven Boeken en Klassement).
 - De dagenrij in het boekingsschema toont cijfers zonder uitleg.
 - Echte foto's en reviews in plaats van stockfoto's; privacytekst en bewaartermijnen laten nalezen (gezondheidsantwoorden, geboortedag).
 - Shop: producten beheren zonder code (naam, tekst, foto, varianten toevoegen in Admin) bestaat nog niet: nieuwe artikelen komen in `ITEMS` (`game.js`) en in `shop_items` (`schema.sql`).

@@ -125,7 +125,7 @@
 @media (max-width: 420px) { .trainer-admin-stats { gap: 6px; } .trainer-admin-stats div { padding: 8px 6px; } .trainer-admin-stats .kpi-label { font-size: 0.75rem; line-height: 1.5; } }
 .trainer-admin-stats strong { font-size: 1.5rem; }
 .meter-row { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
-.meter { display: block; height: 10px; background: color-mix(in srgb, var(--c) 22%, #000); }
+.meter { display: block; height: 10px; background: color-mix(in srgb, var(--c) 22%, var(--tint-base)); }
 .meter i { display: block; height: 100%; background: var(--c); }
 .meter-value { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .trainer-next { margin: 0; font-size: 0.875rem; }
@@ -198,7 +198,7 @@
 
 .price-editor { margin: 16px 0 8px; }
 .price-editor summary { cursor: pointer; font-family: var(--sans); font-size: 0.8125rem; color: var(--accent); padding: 8px 0; line-height: 1.3; font-weight: 600; }
-.price-input { width: 90px; padding: 6px 8px; color: var(--text); background: var(--inset); border: 1px solid var(--line); font: inherit; }
+.price-input { width: 90px; padding: 6px 8px; color: var(--text); background: var(--inset); border: 1px solid var(--field-line); font: inherit; }
 .price-input:focus { border-color: var(--accent); outline: none; }
 .todo-panel { border-color: var(--gold); }
 .todo-panel ol { margin: 0 0 12px; padding-left: 1.3rem; display: grid; gap: 6px; }
@@ -289,7 +289,7 @@
 .shop-row-main > *, .shop-row-sale > *, .shop-row input, .shop-row select { min-width: 0; }
 .shop-row select { min-height: 40px; padding: 6px 32px 6px 8px; font-size: 0.875rem; width: 100%; }
 .shop-row-sale .switch-field > span { white-space: normal; }
-.status-chip.sale { color: #fff; background: #ff3b3b; }
+.status-chip.sale { color: #fff; background: #d92c2c; }
 .bulk-sale, .announce-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; align-items: end; padding: 12px; background: var(--inset); border: 1px solid var(--line); }
 .announce-form { grid-template-columns: minmax(180px, 1.2fr) minmax(200px, 2fr) 150px auto; }
 .bulk-sale label, .announce-form label { display: grid; gap: 4px; min-width: 0; font-family: var(--sans); font-size: 0.75rem; font-weight: 600; color: var(--muted); }
