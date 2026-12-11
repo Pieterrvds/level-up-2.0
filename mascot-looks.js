@@ -86,7 +86,7 @@
       paint(c, oval(2.2, -45.6, 1.7, 1.7), "#ff6b8b", "#b23a55", 0.8);
     } },
 
-    cake: { up: 42, down: 0, side: 0, name: "Birthday cake", say: ["Happy birthday, {0}! 🎂", "It's your day, {0}. One rep for every year?", "Hip hip hooray for {0}!"], draw(c) {
+    cake: { up: 42, down: 0, side: 0, name: "Birthday cake", say: ["Happy birthday, {0}!", "It's your day, {0}. One rep for every year?", "Hip hip hooray for {0}!"], draw(c) {
       paint(c, oval(0, -15.9, 14.6, 2.5), "#fbfaf6", "#b9b2a8", 1); // the plate
       const sponge = box(-11.6, -25.4, 23.2, 9.6, 2.6);
       paint(c, sponge, "#f3cf96", "#a8763a", 1.2);
@@ -422,7 +422,7 @@
       paint(c, oval(0.2, 7.6, 3.9, 3.7), "#e8202c", "#8c101c", 1); glow(c, oval(-1.1, 6.2, 1.3, 1), "#ffffff", 0.85);
     } },
 
-    laurel: { up: 28, down: 0, side: 0, name: "Laurel wreath", say: ["{0} years with LEVEL-UP today. Respect! 🏆", "Another year stronger. Thanks for training with us.", "Champion of showing up!"], draw(c) {
+    laurel: { up: 28, down: 0, side: 0, name: "Laurel wreath", say: ["{0} years with LEVEL-UP today. Respect!", "Another year stronger. Thanks for training with us.", "Champion of showing up!"], draw(c) {
       const gold = "#f1c34a";
       [-1, 1].forEach((s) => {
         stroke(c, `M ${s * 15.4} 0.6 C ${s * 19.6} -9, ${s * 16.6} -20.6, ${s * 5.6} -25.6`, "#9c6b0e", 1.1);

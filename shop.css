@@ -313,7 +313,7 @@ body.no-scroll { overflow: hidden; }
   box-shadow: var(--shadow-sm); line-height: 1.9; font-style: italic; font-weight: 800;
 }
 .drop-timer { margin: 0; font-family: var(--display); font-size: 0.6rem; color: var(--gold); text-transform: uppercase; line-height: 1.9; font-style: italic; font-weight: 800; }
-.drop-timer::before { content: "⏳ "; }
+.drop-timer::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: 5px; vertical-align: -0.2em; background: currentColor; -webkit-mask: var(--ico-hourglass) center / contain no-repeat; mask: var(--ico-hourglass) center / contain no-repeat; }
 .item-card.sold-out .item-media { filter: grayscale(1) brightness(0.6); }
 .item-card.sold-out:hover { transform: none; border-color: var(--line); }
 .add-btn:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -399,7 +399,7 @@ body.no-scroll { overflow: hidden; }
 .was-price { margin-left: 6px; font-size: 0.8em; font-weight: 500; color: var(--muted); text-decoration: line-through; }
 .item-card.on-sale .price { color: #ff6b6b; }
 .sale-timer { color: #ff6b6b; }
-.sale-timer::before { content: "🔥 "; }
+.sale-timer::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: 5px; vertical-align: -0.2em; background: currentColor; -webkit-mask: var(--ico-flame) center / contain no-repeat; mask: var(--ico-flame) center / contain no-repeat; }
 .xp-banner .sale-chip { padding: 6px 10px; font: 800 0.85rem var(--sans); color: #fff; background: #ff3b3b; border: 1px solid #ff3b3b; cursor: pointer; }
 .xp-banner .sale-chip:hover { filter: brightness(1.12); }
 

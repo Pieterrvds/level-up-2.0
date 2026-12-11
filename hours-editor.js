@@ -19,7 +19,7 @@ window.LevelUpHours = (() => {
     .map((h) => `<option value="${h}" ${h === selected ? "selected" : ""}>${hh(h)}</option>`).join("");
   const slotLabel = (b) => `${LevelUp.parseDate(b.date).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })} · ${hh(b.hour)}`;
   // what is given in the hours, and a mark while a new kind of training waits for the admin
-  const what = (r) => `${r.activity ? ` <i class="hours-what" data-no-i18n>${esc(r.activity)}</i>` : ""}${r.location ? ` <i class="hours-what" data-no-i18n>📍 ${esc(LevelUp.shortPlace(r.location))}</i>` : ""}${r.pending ? ` <span class="hours-wait" title="Waiting for approval">⏳</span>` : ""}`;
+  const what = (r) => `${r.activity ? ` <i class="hours-what" data-no-i18n>${esc(r.activity)}</i>` : ""}${r.location ? ` <i class="hours-what" data-no-i18n>${ico("map-pin")} ${esc(LevelUp.shortPlace(r.location))}</i>` : ""}${r.pending ? ` <span class="hours-wait" title="Waiting for approval">${ico("hourglass")}</span>` : ""}`;
   const NEW_KIND = "__new";
   const PLAIN = "__pt"; // plain personal training (stored as no kind)
   // The choices for "What do you give?". A new block starts with nothing chosen: the hours can only be saved once
@@ -29,8 +29,8 @@ window.LevelUpHours = (() => {
     if (given && !kinds.some((k) => k.key === LevelUp.kindKey(given))) kinds.push({ key: LevelUp.kindKey(given), title: given });
     return `${fresh ? `<option value="" disabled selected hidden>Choose…</option>` : ""}
       <option value="${PLAIN}" ${!fresh && !given ? "selected" : ""}>Personal training</option>
-      ${kinds.map((k) => `<option value="${esc(k.title)}" ${given && k.key === LevelUp.kindKey(given) ? "selected" : ""} data-no-i18n>${esc(k.title)}${k.pending ? " ⏳" : ""}</option>`).join("")}
-      ${LevelUp.getTrainingKinds() ? `<option value="${NEW_KIND}">＋ A new kind of training…</option>` : ""}`;
+      ${kinds.map((k) => `<option value="${esc(k.title)}" ${given && k.key === LevelUp.kindKey(given) ? "selected" : ""} data-no-i18n>${esc(k.title)}</option>`).join("")}
+      ${LevelUp.getTrainingKinds() ? `<option value="${NEW_KIND}">A new kind of training…</option>` : ""}`;
   }
   // "Where?": the standard place (the big room), a place this trainer used before, or another one
   const OTHER = "__other";
@@ -39,7 +39,7 @@ window.LevelUpHours = (() => {
     if (given && !mine.includes(given)) mine.push(given);
     return `<option value="" ${given ? "" : "selected"} data-no-i18n>${esc(LevelUp.defaultPlace())}</option>
       ${mine.map((m) => `<option value="${esc(m)}" ${m === given ? "selected" : ""} data-no-i18n>${esc(m)}</option>`).join("")}
-      <option value="${OTHER}">＋ Another place…</option>`;
+      <option value="${OTHER}">Another place…</option>`;
   }
   function readWhere(form) {
     const v = form.elements.place.value;
@@ -107,7 +107,7 @@ window.LevelUpHours = (() => {
       const key = LevelUp.dateKey(d);
       const hrs = LevelUp.trainerHours(trainerId, key);
       const booked = (h) => opts.bookings().some((b) => b.trainerId === trainerId && b.date === key && b.hour === h && isUpcoming(b));
-      if (hrs.length) preview.push(`<li><strong>${d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</strong> ${hrs.map((h) => booked(h) ? `<mark title="Booked or requested">🔒 ${hh(h)}</mark>` : hh(h)).join(" · ")}</li>`);
+      if (hrs.length) preview.push(`<li><strong>${d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</strong> ${hrs.map((h) => booked(h) ? `<mark title="Booked or requested">${ico("lock")} ${hh(h)}</mark>` : hh(h)).join(" · ")}</li>`);
     }
 
     el.innerHTML = `
@@ -125,9 +125,9 @@ window.LevelUpHours = (() => {
             ${blocks.map((r) => {
               const locked = lostBookings(view, trainerId, rows().filter((x) => x.id !== r.id));
               return `<span class="hours-chip${r.id === view.editId ? " editing" : ""}${locked.length ? " locked" : ""}" style="--c:${t.chartColor}">
-                <button type="button" class="hours-chip-edit" data-hours-edit="${r.id}" title="${locked.length ? `Booked: ${esc(locked.map(slotLabel).join(", "))}` : "Change or move"}">${locked.length ? "🔒 " : ""}${hh(r.start)}–${hh(r.end)}${what(r)}</button>
+                <button type="button" class="hours-chip-edit" data-hours-edit="${r.id}" title="${locked.length ? `Booked: ${esc(locked.map(slotLabel).join(", "))}` : "Change or move"}">${locked.length ? `${ico("lock")} ` : ""}${hh(r.start)}–${hh(r.end)}${what(r)}</button>
                 ${locked.length ? `<span class="hours-chip-lock" title="${plural(locked.length, "booking")} in these hours">${locked.length}</span>`
-                  : `<button type="button" class="hours-chip-del" data-hours-delete="${r.id}" aria-label="Delete ${DAY_NAMES[d]} ${hh(r.start)}–${hh(r.end)}">✕</button>`}
+                  : `<button type="button" class="hours-chip-del" data-hours-delete="${r.id}" aria-label="Delete ${DAY_NAMES[d]} ${hh(r.start)}–${hh(r.end)}">${ico("x")}</button>`}
               </span>`;
             }).join("") || `<span class="muted small">closed</span>`}
           </div>`;
@@ -198,7 +198,7 @@ window.LevelUpHours = (() => {
 
       <h3 class="panel-sub">Bookable in the next 2 weeks</h3>
       ${preview.length ? `<ul class="hours-preview">${preview.join("")}</ul>` : `<p class="muted small">No open hours in the next 2 weeks.</p>`}
-      <p class="muted small">🔒 Hours with a booking or request are locked: you can make them longer, but not remove, shorten or move them away from a booked hour, and you can't close that date. Cancel or move the session first.</p>`;
+      <p class="muted small">${ico("lock")} Hours with a booking or request are locked: you can make them longer, but not remove, shorten or move them away from a booked hour, and you can't close that date. Cancel or move the session first.</p>`;
     syncForm(el);
   }
 
@@ -258,8 +258,8 @@ window.LevelUpHours = (() => {
       view.editId = null;
       view.draft = null;
       LevelUp.toast(waits
-        ? { title: "Sent for approval", text: "Players see these hours once the admin has approved the new training", icon: "⏳" }
-        : { title: "Hours saved", text: `${LevelUp.trainerById(view.trainerId).short}: the schedule is updated`, icon: "🕒", tone: "green" });
+        ? { title: "Sent for approval", text: "Players see these hours once the admin has approved the new training", icon: "hourglass" }
+        : { title: "Hours saved", text: `${LevelUp.trainerById(view.trainerId).short}: the schedule is updated`, icon: "clock", tone: "green" });
       rerender(view);
     } catch (err) {
       error.textContent = err.message;

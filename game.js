@@ -395,16 +395,16 @@ const LevelUp = (() => {
       desc: "Numbered Season 1 hoodie with the gold pull-up logo. Only made once: when it's gone, it's gone."
     },
     // Fuel: drinks and bars from the fridge at the gym (shop.html?fridge, the QR code on the fridge)
-    { id: "shake", name: "Protein shake", price: 3.5, category: "fuel", type: "Fuel", rarity: "common", art: "🥤", img: "img/shop/shake.jpg", perks: ["+25 g protein"], desc: "Ready-to-drink protein shake, cold from the fridge. Recovery starts now." },
-    { id: "recovery", name: "Recovery shake", price: 4, category: "fuel", type: "Fuel", rarity: "common", art: "🥛", img: "img/shop/recovery.jpg", perks: ["Carbs + protein"], desc: "Carbs and protein in one bottle, for after a long or hard session." },
-    { id: "bar", name: "Protein bar", price: 2.5, category: "fuel", type: "Fuel", rarity: "common", art: "🍫", img: "img/shop/bar.jpg", perks: ["+20 g protein"], desc: "Protein bar for before or after the session." },
-    { id: "pudding", name: "Protein pudding", price: 2.5, category: "fuel", type: "Fuel", rarity: "common", art: "🍮", img: "img/shop/pudding.jpg", perks: ["+20 g protein"], desc: "Creamy protein pudding with a spoon in the lid." },
-    { id: "energy", name: "Energy drink", price: 2.5, category: "fuel", type: "Fuel", rarity: "common", art: "⚡", img: "img/shop/energy.jpg", perks: ["+Energy"], desc: "A sugar-free energy drink to get going." },
-    { id: "coldbrew", name: "Cold brew coffee", price: 2.5, category: "fuel", type: "Fuel", rarity: "common", art: "☕", img: "img/shop/coldbrew.jpg", perks: ["+Focus"], desc: "Cold coffee in a can, black and without sugar." },
-    { id: "sportsdrink", name: "Sports drink", price: 2.5, category: "fuel", type: "Fuel", rarity: "common", art: "🧃", img: "img/shop/sportsdrink.jpg", perks: ["+Electrolytes"], desc: "Isotonic sports drink for during a long session." },
-    { id: "water", name: "Water", price: 1.5, category: "fuel", type: "Fuel", rarity: "common", art: "💧", img: "img/shop/water.jpg", perks: ["+Hydration"], desc: "Bottle of still water." },
-    { id: "gel", name: "Energy gel", price: 2, category: "fuel", type: "Fuel", rarity: "common", art: "🍯", img: "img/shop/gel.jpg", perks: ["+25 g carbs"], desc: "Fast carbs in a sachet, for the last part of a long effort." },
-    { id: "nuts", name: "Nut mix", price: 2, category: "fuel", type: "Fuel", rarity: "common", art: "🥜", img: "img/shop/nuts.jpg", perks: ["Unsalted"], desc: "A small bag of unsalted nuts for in between." }
+    { id: "shake", name: "Protein shake", price: 3.5, category: "fuel", type: "Fuel", rarity: "common", art: "cup-soda", img: "img/shop/shake.jpg", perks: ["+25 g protein"], desc: "Ready-to-drink protein shake, cold from the fridge. Recovery starts now." },
+    { id: "recovery", name: "Recovery shake", price: 4, category: "fuel", type: "Fuel", rarity: "common", art: "milk", img: "img/shop/recovery.jpg", perks: ["Carbs + protein"], desc: "Carbs and protein in one bottle, for after a long or hard session." },
+    { id: "bar", name: "Protein bar", price: 2.5, category: "fuel", type: "Fuel", rarity: "common", art: "candy", img: "img/shop/bar.jpg", perks: ["+20 g protein"], desc: "Protein bar for before or after the session." },
+    { id: "pudding", name: "Protein pudding", price: 2.5, category: "fuel", type: "Fuel", rarity: "common", art: "cookie", img: "img/shop/pudding.jpg", perks: ["+20 g protein"], desc: "Creamy protein pudding with a spoon in the lid." },
+    { id: "energy", name: "Energy drink", price: 2.5, category: "fuel", type: "Fuel", rarity: "common", art: "zap", img: "img/shop/energy.jpg", perks: ["+Energy"], desc: "A sugar-free energy drink to get going." },
+    { id: "coldbrew", name: "Cold brew coffee", price: 2.5, category: "fuel", type: "Fuel", rarity: "common", art: "coffee", img: "img/shop/coldbrew.jpg", perks: ["+Focus"], desc: "Cold coffee in a can, black and without sugar." },
+    { id: "sportsdrink", name: "Sports drink", price: 2.5, category: "fuel", type: "Fuel", rarity: "common", art: "glass-water", img: "img/shop/sportsdrink.jpg", perks: ["+Electrolytes"], desc: "Isotonic sports drink for during a long session." },
+    { id: "water", name: "Water", price: 1.5, category: "fuel", type: "Fuel", rarity: "common", art: "droplet", img: "img/shop/water.jpg", perks: ["+Hydration"], desc: "Bottle of still water." },
+    { id: "gel", name: "Energy gel", price: 2, category: "fuel", type: "Fuel", rarity: "common", art: "droplet", img: "img/shop/gel.jpg", perks: ["+25 g carbs"], desc: "Fast carbs in a sachet, for the last part of a long effort." },
+    { id: "nuts", name: "Nut mix", price: 2, category: "fuel", type: "Fuel", rarity: "common", art: "nut", img: "img/shop/nuts.jpg", perks: ["Unsalted"], desc: "A small bag of unsalted nuts for in between." }
   ];
   // Until the server's shop list is in, only the gear that was always on sale shows
   const CORE_ITEMS = ["tshirt", "hoodie", "parallettes", "bands"];
@@ -419,16 +419,16 @@ const LevelUp = (() => {
   const CART_KEY = "levelup.cart.v1";
 
   const ACHIEVEMENTS = [
-    { id: "new_player", icon: "★", title: "New player", desc: "Create your player profile.", xp: 50 },
-    { id: "stats_saved", icon: "♥", title: "Know your numbers", desc: "Set your body stats.", xp: 25 },
-    { id: "checkins_4", icon: "◷", title: "On track", desc: "Do a weekly check-in in 4 different weeks.", xp: 150 },
-    { id: "first_session", icon: "✓", title: "First session", desc: "Complete your first session with a trainer.", xp: 100 },
-    { id: "sessions_5", icon: "⛨", title: "Regular", desc: "Complete 5 sessions with a trainer.", xp: 250 },
-    { id: "full_party", icon: "♞", title: "Full squad", desc: "Complete sessions with 3 different trainers.", xp: 200 },
-    { id: "first_loot", icon: "◆", title: "First buy", desc: "Buy your first item.", xp: 100, shop: true },
-    { id: "full_drip", icon: "▣", title: "Full drip", desc: "Own the T-shirt and the hoodie.", xp: 150, shop: true },
-    { id: "home_gym", icon: "⚒", title: "Home gym", desc: "Own the parallettes and the resistance bands.", xp: 150, shop: true },
-    { id: "collector", icon: "✦", title: "Collector", desc: "Own 8 different items from the shop.", xp: 300, shop: true }
+    { id: "new_player", icon: "star", title: "New player", desc: "Create your player profile.", xp: 50 },
+    { id: "stats_saved", icon: "heart", title: "Know your numbers", desc: "Set your body stats.", xp: 25 },
+    { id: "checkins_4", icon: "calendar-check", title: "On track", desc: "Do a weekly check-in in 4 different weeks.", xp: 150 },
+    { id: "first_session", icon: "check", title: "First session", desc: "Complete your first session with a trainer.", xp: 100 },
+    { id: "sessions_5", icon: "shield", title: "Regular", desc: "Complete 5 sessions with a trainer.", xp: 250 },
+    { id: "full_party", icon: "users", title: "Full squad", desc: "Complete sessions with 3 different trainers.", xp: 200 },
+    { id: "first_loot", icon: "shopping-bag", title: "First buy", desc: "Buy your first item.", xp: 100, shop: true },
+    { id: "full_drip", icon: "shirt", title: "Full drip", desc: "Own the T-shirt and the hoodie.", xp: 150, shop: true },
+    { id: "home_gym", icon: "dumbbell", title: "Home gym", desc: "Own the parallettes and the resistance bands.", xp: 150, shop: true },
+    { id: "collector", icon: "gem", title: "Collector", desc: "Own 8 different items from the shop.", xp: 300, shop: true }
   ];
 
   // ---------- Helpers ----------
@@ -670,23 +670,23 @@ const LevelUp = (() => {
         const before = seen[b.id];
         if (before !== "pending" || b.status === "pending") return;
         const t = trainerById(b.trainerId);
-        if (b.status === "confirmed") toast({ title: "Session confirmed", text: `${t.short} · ${formatSlot(b.date, b.hour)}`, icon: "✓", tone: "green" });
-        if (b.status === "declined") toast({ title: "Request declined", text: `${t.short} can't make it. Pick another hour.`, icon: "✕" });
-        if (b.status === "expired") toast({ title: "Request expired", text: `${t.short} didn't answer in time. Pick another hour.`, icon: "⌛" });
+        if (b.status === "confirmed") toast({ title: "Session confirmed", text: `${t.short} · ${formatSlot(b.date, b.hour)}`, icon: "check", tone: "green" });
+        if (b.status === "declined") toast({ title: "Request declined", text: `${t.short} can't make it. Pick another hour.`, icon: "x" });
+        if (b.status === "expired") toast({ title: "Request expired", text: `${t.short} didn't answer in time. Pick another hour.`, icon: "hourglass" });
       });
     }
     write(key, now);
     const packKey = `levelup.packStatus.${player.id}`;
     const seenPacks = read(packKey, null);
     if (seenPacks) player.packs.forEach((pk) => {
-      if (seenPacks[pk.id] === "requested" && pk.status === "paid") toast({ title: "Pack active", text: `${pk.size} session credits ready to use`, icon: "★", tone: "green" });
+      if (seenPacks[pk.id] === "requested" && pk.status === "paid") toast({ title: "Pack active", text: `${pk.size} session credits ready to use`, icon: "star", tone: "green" });
     });
     write(packKey, Object.fromEntries(player.packs.map((pk) => [pk.id, pk.status])));
     const rewardKey = `levelup.vouchers.${player.id}`;
     const seenVouchers = read(rewardKey, null);
     if (seenVouchers) player.rewards.vouchers.filter((v) => !seenVouchers.includes(v.id)).forEach((v) => {
       toast({ title: v.source === "legend" ? "Legend reward!" : v.source === "champion" ? "Champion reward!" : "Free session earned!",
-        text: v.hoodie ? "A free 1:1 session + a LEVEL-UP hoodie" : "A free 1:1 session is waiting for you", icon: "🎁", tone: "green" });
+        text: v.hoodie ? "A free 1:1 session + a LEVEL-UP hoodie" : "A free 1:1 session is waiting for you", icon: "gift", tone: "green" });
     });
     write(rewardKey, player.rewards.vouchers.map((v) => v.id));
   }
@@ -840,7 +840,7 @@ const LevelUp = (() => {
     if (m.refundStatus === "manual") return "Refund at the HQ";
     if (m.refundStatus === "due" || m.refundStatus === "processing") return "Refund on its way";
     if (m.payStatus === "refunded") return "Refunded";
-    if (m.payStatus === "paid") return m.payMethod === "online" ? "Paid online ✓" : "Paid ✓";
+    if (m.payStatus === "paid") return m.payMethod === "online" ? "Paid online" : "Paid";
     if (m.status === "awaiting_payment") return "Payment not finished";
     if (["cancelled", "waitlist"].includes(m.status)) return "";
     return "Pay at the class";
@@ -1085,9 +1085,9 @@ const LevelUp = (() => {
 
   // ---------- Rewards: a free 1:1 session every LOYALTY_SESSIONS sessions, and at Champion and Legend ----------
   const REWARD_SOURCES = {
-    loyalty: { title: "Loyalty card", icon: "🎟" },
-    champion: { title: "Champion rank", icon: "♛" },
-    legend: { title: "Legend rank", icon: "★" }
+    loyalty: { title: "Loyalty card", icon: "ticket" },
+    champion: { title: "Champion rank", icon: "crown" },
+    legend: { title: "Legend rank", icon: "star" }
   };
   const voucherOpen = (v) => !v.bookingId && new Date(v.expiresAt) > new Date();
   const availableVouchers = (p = player) => (p?.rewards?.vouchers || []).filter(voucherOpen)
@@ -1100,7 +1100,7 @@ const LevelUp = (() => {
 
   // Short description of what a booking costs, for rows and emails
   function priceLabel(b) {
-    if (b.priceType === "reward") return "free session 🎁";
+    if (b.priceType === "reward") return "free session";
     if (b.priceType === "pack") return "pack credit";
     if (b.priceType === "intro") return Number(b.price) > 0 ? `${euro(b.price)} first session` : "free first session";
     if (b.kind === "duo") return `${euro(b.price)} duo${b.partner ? ` with ${b.partner}` : ""}`;
@@ -1242,10 +1242,10 @@ const LevelUp = (() => {
     if (!r) return "";
     const n = Number(r.likes) || 0;
     const label = `${n} like${n === 1 ? "" : "s"}`;
-    if (r.isMe) return n ? `<span class="like-badge mine ${size}" title="${label}" aria-label="${label}"><span aria-hidden="true">♥</span>${n}</span>` : "";
+    if (r.isMe) return n ? `<span class="like-badge mine ${size}" title="${label}" aria-label="${label}"><span aria-hidden="true">${ico("heart")}</span>${n}</span>` : "";
     const id = r.userId || "";
     return `<button type="button" class="like-badge ${size} ${r.liked ? "liked" : ""}" data-like="${esc(id)}" data-like-name="${esc(r.name)}"
-      aria-pressed="${r.liked}" aria-label="${r.liked ? `You liked ${esc(r.name)} this week` : `Like ${esc(r.name)}`} (${label})"><span aria-hidden="true">♥</span>${n || ""}</button>`;
+      aria-pressed="${r.liked}" aria-label="${r.liked ? `You liked ${esc(r.name)} this week` : `Like ${esc(r.name)}`} (${label})"><span aria-hidden="true">${ico("heart")}</span>${n || ""}</button>`;
   }
   function eachLikeTarget(userId, fn) {
     [leaderboard, leaderboardMonth].forEach((rows) => (rows || []).forEach((r) => { if (r.userId === userId) fn(r); }));
@@ -1258,7 +1258,7 @@ const LevelUp = (() => {
     let already = false;
     eachLikeTarget(userId, (r) => { already = already || r.liked; });
     if (already) {
-      toast({ title: "Already liked this week", text: `You can like ${name} again on Monday.`, icon: "♥", tone: "gold" });
+      toast({ title: "Already liked this week", text: `You can like ${name} again on Monday.`, icon: "heart", tone: "gold" });
       return;
     }
     likeBusy = true;
@@ -1267,10 +1267,10 @@ const LevelUp = (() => {
     try {
       const res = await call("give_like", { p_to: userId });
       eachLikeTarget(userId, (r) => { r.likes = Number(res?.likes) || r.likes; });
-      toast({ title: "Like sent", text: `${name} gets a heart from you ❤️`, icon: "♥", tone: "green" });
+      toast({ title: "Like sent", text: `${name} gets a heart from you`, icon: "heart", tone: "green" });
     } catch (err) {
       eachLikeTarget(userId, (r) => { r.liked = false; r.likes = Math.max(0, r.likes - 1); });
-      toast({ title: "No like sent", text: err.message, icon: "!", tone: "gold" });
+      toast({ title: "No like sent", text: err.message, icon: "circle-alert", tone: "gold" });
     } finally {
       likeBusy = false;
       emit();
@@ -1832,7 +1832,7 @@ const LevelUp = (() => {
   }
   function paintNotify() {
     notifyDialog.innerHTML = `
-      <button type="button" class="dialog-close" data-close aria-label="Close">✕</button>
+      <button type="button" class="dialog-close" data-close aria-label="Close">${ico("x")}</button>
       <p class="section-kicker">Your phone</p>
       <h2 class="auth-title" id="notifyTitle">Notifications</h2>
       ${notifyHtml()}
@@ -1846,18 +1846,18 @@ const LevelUp = (() => {
     box.disabled = true;
     try {
       if (box.hasAttribute("data-push-device")) {
-        if (on) { await enablePush(); toast({ title: "Notifications on", text: "A test message is on its way", icon: "🔔", tone: "green" }); }
-        else { await disablePush(); toast({ title: "Notifications off", text: "This phone won't get LEVEL-UP messages anymore", icon: "🔕" }); }
+        if (on) { await enablePush(); toast({ title: "Notifications on", text: "A test message is on its way", icon: "bell", tone: "green" }); }
+        else { await disablePush(); toast({ title: "Notifications off", text: "This phone won't get LEVEL-UP messages anymore", icon: "bell-off" }); }
       } else if (box.hasAttribute("data-push-chat")) {
         await setPushChat(on);
-        toast({ title: on ? "Chat notifications on" : "Chat notifications off", text: on ? "You hear it when a message comes in." : "New messages still show in the chat.", icon: on ? "💬" : "🔕", tone: "green" });
+        toast({ title: on ? "Chat notifications on" : "Chat notifications off", text: on ? "You hear it when a message comes in." : "New messages still show in the chat.", icon: on ? "message-circle" : "bell-off", tone: "green" });
       } else {
         await setPushNews(on);
-        toast({ title: on ? "News notifications on" : "News notifications off", text: on ? "You hear about new classes and deals." : "You only get messages about your own sessions.", icon: on ? "🔔" : "🔕", tone: "green" });
+        toast({ title: on ? "News notifications on" : "News notifications off", text: on ? "You hear about new classes and deals." : "You only get messages about your own sessions.", icon: on ? "bell" : "bell-off", tone: "green" });
       }
     } catch (err) {
       box.checked = !on;
-      toast({ title: "That didn't work", text: err.message, icon: "!" });
+      toast({ title: "That didn't work", text: err.message, icon: "circle-alert" });
     } finally {
       box.disabled = false;
       emit();
@@ -1874,7 +1874,7 @@ const LevelUp = (() => {
   // A small "turn on notifications" prompt, only when it can work and isn't on yet
   function pushCalloutHtml(text) {
     if (!player || pushStatus !== "off") return "";
-    return `<div class="push-callout"><span aria-hidden="true">🔔</span><p>${esc(text)}</p>
+    return `<div class="push-callout"><span aria-hidden="true">${ico("bell")}</span><p>${esc(text)}</p>
       <button type="button" class="btn btn-small btn-primary" data-push-on>Turn on</button></div>`;
   }
 
@@ -1907,14 +1907,14 @@ const LevelUp = (() => {
         <label class="health-notes" ${prev?.hasRisk ? "" : "hidden"}>You answered yes: tell your trainer a bit more (what, since when, what to avoid)
           <textarea name="notes" rows="3" maxlength="600" placeholder="e.g. old knee injury on the left, no jumping">${esc(prev?.notes || "")}</textarea>
         </label>
-        <p class="health-advice" ${prev?.hasRisk ? "" : "hidden"}>⚠ With a yes answer we advise you to check with your doctor before your first session.</p>
+        <p class="health-advice" ${prev?.hasRisk ? "" : "hidden"}>${ico("triangle-alert")} With a yes answer we advise you to check with your doctor before your first session.</p>
         <label class="health-consent"><input type="checkbox" name="consent" required>
           <span>I answered honestly. I train at my own risk, follow my trainer's instructions and tell my trainer when my health changes. LEVEL-UP only uses these answers to train me safely.</span>
         </label>
         <p class="health-privacy small-text muted">Read how we handle your data: <a href="privacy.html" target="_blank" rel="noopener" class="text-link">Privacy policy</a></p>
         <label>Your full name (as signature)<input type="text" name="name" maxlength="80" required autocomplete="name"></label>
         <p class="form-error" role="alert"></p>
-        <button type="submit" class="btn btn-primary btn-block">Save and continue ▶</button>
+        <button type="submit" class="btn btn-primary btn-block">Save and continue</button>
       </form>`;
   }
 
@@ -1932,7 +1932,7 @@ const LevelUp = (() => {
   function healthFlagHtml(health) {
     if (!health) return `<details class="health-flag missing"><summary>No health questionnaire yet</summary></details>`;
     if (!health.hasRisk) return "";
-    return `<details class="health-flag"><summary>⚠ Health info</summary>
+    return `<details class="health-flag"><summary>${ico("triangle-alert")} Health info</summary>
       <ul>${healthYes(health).map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
       ${health.notes ? `<p>“${esc(health.notes)}”</p>` : ""}
     </details>`;
@@ -1985,7 +1985,7 @@ const LevelUp = (() => {
     if (b.refundStatus === "manual") return "Refund at the HQ";
     if (b.refundStatus === "due" || b.refundStatus === "processing") return "Refund on its way";
     if (b.payStatus === "refunded") return "Refunded";
-    if (b.payStatus === "paid") return b.payMethod === "online" ? "Paid online ✓" : "Paid at the HQ ✓";
+    if (b.payStatus === "paid") return b.payMethod === "online" ? "Paid online" : "Paid at the HQ";
     if (b.status === "awaiting_payment") return "Payment not finished";
     if (["declined", "expired", "cancelled"].includes(b.status)) return "";
     return "Pay at the HQ";
@@ -2004,7 +2004,7 @@ const LevelUp = (() => {
       ? player.packs.find((pk) => pk.id === id)?.status === "paid"
       : type === "class" ? myClass()?.mine.payStatus === "paid"
       : ["paid"].includes(player.bookings.find((b) => b.id === id)?.payStatus);
-    toast({ title: "Checking your payment…", text: "One moment", icon: "€" });
+    toast({ title: "Checking your payment…", text: "One moment", icon: "euro" });
     celebrateHolds.add("payment"); // the purchase celebration waits until the payment is checked
     setTimeout(() => holdCelebrations("payment", false), 30000); // never keep it waiting for good
     const gaveUp = () => (type === "booking" && player.bookings.find((b) => b.id === id)?.status === "expired")
@@ -2017,17 +2017,17 @@ const LevelUp = (() => {
     emit();
     if (isPaid()) {
       if (type === "class") {
-        toast({ title: "Payment received", text: `You're in: ${myClass()?.title || "group class"}`, icon: "✓", tone: "green" });
+        toast({ title: "Payment received", text: `You're in: ${myClass()?.title || "group class"}`, icon: "check", tone: "green" });
       } else if (type === "pack") {
         const pk = player.packs.find((x) => x.id === id);
         notifyPack({ ...pk, name: player.name, email: player.email }, "paid");
-        toast({ title: "Payment received", text: `${pk.size} session credits are active`, icon: "★", tone: "green" });
+        toast({ title: "Payment received", text: `${pk.size} session credits are active`, icon: "star", tone: "green" });
       } else {
         const b = player.bookings.find((x) => x.id === id);
-        toast({ title: "Payment received", text: b.status === "pending" ? `Request sent to ${trainerById(b.trainerId).short}` : "Thanks!", icon: "✓", tone: "green" });
+        toast({ title: "Payment received", text: b.status === "pending" ? `Request sent to ${trainerById(b.trainerId).short}` : "Thanks!", icon: "check", tone: "green" });
       }
     } else {
-      toast({ title: "Payment not completed", text: "Try again from your profile, or pay at the headquarters.", icon: "✕" });
+      toast({ title: "Payment not completed", text: "Try again from your profile, or pay at the headquarters.", icon: "x" });
     }
   }
 
@@ -2122,7 +2122,7 @@ const LevelUp = (() => {
     const booking = await call("reward_session", { p_id: id });
     await Promise.all([refreshPlayer({ announce: true }), loadCoachBookings(), loadTrainerStats(), loadLeaderboard()]);
     const trainer = trainerById(booking.trainerId);
-    toast({ title: "Session rewarded", text: `${booking.name} · +${booking.xp} XP with ${trainer.short}`, icon: "★", tone: "green" });
+    toast({ title: "Session rewarded", text: `${booking.name} · +${booking.xp} XP with ${trainer.short}`, icon: "star", tone: "green" });
     emit();
     return booking;
   }
@@ -2131,7 +2131,7 @@ const LevelUp = (() => {
     const booking = await call("mark_no_show", { p_id: id });
     await Promise.all([refreshPlayer(), loadCoachBookings()]);
     notifyBooking({ ...booking, hour: Number(booking.hour) }, "no_show");
-    toast({ title: "Marked as no-show", text: `${booking.name} · charged ${euro(booking.price)}`, icon: "✕" });
+    toast({ title: "Marked as no-show", text: `${booking.name} · charged ${euro(booking.price)}`, icon: "x" });
     emit();
     return booking;
   }
@@ -2454,7 +2454,7 @@ const LevelUp = (() => {
       if (event === "SIGNED_IN") {
         const fresh = Date.now() - new Date(player.createdAt).getTime() < 10 * 60e3;
         toast(fresh
-          ? { title: "Player created", text: `${player.name} · LVL ${levelFromXp(player.xp)} · ${player.xp} XP`, icon: "★" }
+          ? { title: "Player created", text: `${player.name} · LVL ${levelFromXp(player.xp)} · ${player.xp} XP`, icon: "star" }
           : { title: "Welcome back", text: `${player.name} · LVL ${levelFromXp(player.xp)}` });
       }
     }
@@ -2535,13 +2535,13 @@ const LevelUp = (() => {
     const box = document.createElement("dialog");
     box.className = "auth-dialog coach-dialog";
     box.innerHTML = `
-      <button type="button" class="dialog-close" data-close aria-label="Close">✕</button>
+      <button type="button" class="dialog-close" data-close aria-label="Close">${ico("x")}</button>
       <p class="section-kicker">Admin inbox</p>
       <h2 class="auth-title">${pending.length} new trainer application${pending.length === 1 ? "" : "s"}</h2>
       <ul class="coach-list">${pending.map((a) => `
         <li class="coach-item"><div><p class="coach-who">${esc(a.name)}</p><p class="muted">${esc(a.role || "Personal trainer")}</p></div></li>`).join("")}
       </ul>
-      <div class="btn-row"><a href="admin.html#applications" class="btn btn-primary btn-small">Review in admin ▶</a></div>`;
+      <div class="btn-row"><a href="admin.html#applications" class="btn btn-primary btn-small">Review in admin</a></div>`;
     document.body.appendChild(box);
     box.addEventListener("click", (event) => {
       if (event.target === box || event.target.closest("[data-close]")) box.close();
@@ -2592,14 +2592,14 @@ const LevelUp = (() => {
       <li class="coach-item">
         <div>
           <p class="coach-who">${esc(b.name)}</p>
-          ${b.series && b.series.status === "requested" ? `<p class="weekly-line"><span class="weekly-chip">🔁 Weekly</span> <span>${seriesText(b.series)}</span> · <span>${seriesUntil(b.series)}</span></p>` : ""}
+          ${b.series && b.series.status === "requested" ? `<p class="weekly-line"><span class="weekly-chip">${ico("repeat")} Weekly</span> <span>${seriesText(b.series)}</span> · <span>${seriesUntil(b.series)}</span></p>` : ""}
           <p class="muted">${b.series && b.series.status === "requested" ? "First session: " : ""}${formatSlot(b.date, b.hour)}${b.note ? ` · “${esc(b.note)}”` : ""}</p>
           <p class="form-error" role="alert"></p>
         </div>
         <div class="coach-actions">${actions(b)}</div>
       </li>`;
     coachDialog.innerHTML = `
-      <button type="button" class="dialog-close" data-close aria-label="Close">✕</button>
+      <button type="button" class="dialog-close" data-close aria-label="Close">${ico("x")}</button>
       <p class="section-kicker">Coach inbox · ${esc(trainerById(player.trainerId).name)}</p>
       <h2 class="auth-title" id="coachTitle">${requests.length ? `${requests.length} new booking request${requests.length === 1 ? "" : "s"}` : `${rewards.length} session${rewards.length === 1 ? "" : "s"} to settle`}</h2>
       ${requests.length ? `
@@ -2622,7 +2622,7 @@ const LevelUp = (() => {
   // Pure CSS shows it only when loading takes longer than ~0.35 s and hides it by itself after
   // 12 s as a safety net; here it gets the real progress and is closed as soon as the data is in.
   const BOOT_TIPS = [
-    "Every 20 sessions = a free 1:1 session 🎁",
+    "Every 20 sessions = a free 1:1 session",
     "Cancel for free up to 24 hours before your session",
     "Your first session is free",
     "Train with a friend: a duo session is €80 for the two of you",
@@ -2759,7 +2759,7 @@ const LevelUp = (() => {
   // The conversations live on the server (chat_* in schema.sql); chat.html shows them. Every page keeps
   // the unread badge up to date (tab bar, header) and pops up a notice when a new message comes in.
   // A push notification (sw.js) wakes the page up right away; otherwise it checks every 20 seconds.
-  const CHAT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
+  const CHAT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>';
   let chatUnread = 0;
   let chatTimer = null;
   let chatActiveThread = null; // set by chat.js while a conversation is on screen
@@ -2956,7 +2956,7 @@ const LevelUp = (() => {
     if (!player) { openAuth("login"); return; }
     if (player.trainerId === trainerId) { gotoChat(); return; }
     if (t && t.linked === false) {
-      toast({ title: `${t.short} isn't on the chat yet`, text: "Book a session or send a message to Pieter.", icon: "💬", tone: "green" });
+      toast({ title: `${t.short} isn't on the chat yet`, text: "Book a session or send a message to Pieter.", icon: "message-circle", tone: "green" });
       return;
     }
     gotoChat({ coach: trainerId });
@@ -3086,7 +3086,7 @@ const LevelUp = (() => {
   let toastBusy = false;
   let toastEl;
 
-  function toast({ title, text, icon = "★", tone = "gold" }) {
+  function toast({ title, text, icon = "star", tone = "gold" }) {
     toastQueue.push({ title, text, icon, tone });
     if (!toastBusy) nextToast();
   }
@@ -3105,7 +3105,7 @@ const LevelUp = (() => {
     }
     toastEl.dataset.tone = item.tone;
     toastEl.innerHTML = `
-      <span class="toast-icon" aria-hidden="true">${esc(item.icon)}</span>
+      <span class="toast-icon" aria-hidden="true">${icoAny(item.icon, "star")}</span>
       <div><p class="toast-title">${esc(item.title)}</p><p class="toast-text">${esc(item.text)}</p></div>`;
     requestAnimationFrame(() => toastEl.classList.add("show"));
     setTimeout(() => {
@@ -3127,9 +3127,9 @@ const LevelUp = (() => {
       if (achievement) {
         toast({ title: "Achievement unlocked", text: `${achievement.title} · +${achievement.xp} XP`, icon: achievement.icon });
       } else if (entry.amount > 0) {
-        toast({ title: `+${entry.amount} XP`, text: entry.reason, icon: "▲", tone: "green" });
+        toast({ title: `+${entry.amount} XP`, text: entry.reason, icon: "arrow-up", tone: "green" });
       } else {
-        toast({ title: `${entry.amount} XP`, text: entry.reason, icon: "▼", tone: "gold" });
+        toast({ title: `${entry.amount} XP`, text: entry.reason, icon: "arrow-down", tone: "gold" });
       }
     });
     const startLevel = levelFromXp(before.xp);
@@ -3137,7 +3137,7 @@ const LevelUp = (() => {
     if (endLevel > startLevel) {
       const rank = rankFor(endLevel);
       const rankUp = rankFor(startLevel).title !== rank.title;
-      if (!rankUp) toast({ title: "Level up!", text: `You reached LVL ${endLevel}`, icon: "⬆" }); // a new rank gets the promotion screen
+      if (!rankUp) toast({ title: "Level up!", text: `You reached LVL ${endLevel}`, icon: "arrow-up" }); // a new rank gets the promotion screen
     }
   }
 
@@ -3267,12 +3267,12 @@ const LevelUp = (() => {
     }
     const canShare = Boolean(navigator.canShare?.({ files: [file] }));
     dlg.innerHTML = `
-      <button type="button" class="dialog-close" data-close aria-label="Close">✕</button>
+      <button type="button" class="dialog-close" data-close aria-label="Close">${ico("x")}</button>
       <p class="section-kicker">Your player card</p>
       <h2 class="auth-title" id="shareTitle">Share my card</h2>
       <img class="share-preview" src="${url}" alt="Your LEVEL-UP player card">
       <div class="btn-row">
-        ${canShare ? `<button type="button" class="btn btn-primary" data-share-now>Share ▶</button>` : ""}
+        ${canShare ? `<button type="button" class="btn btn-primary" data-share-now>Share</button>` : ""}
         <a class="btn ${canShare ? "btn-ghost" : "btn-primary"}" href="${url}" download="levelup-player-card.png">Save image</a>
       </div>`;
     dlg.querySelector("[data-share-now]")?.addEventListener("click", () => {
@@ -3310,12 +3310,12 @@ const LevelUp = (() => {
         <p class="promo-note">New rank, new colour. Keep it up!</p>
       </div>
       <div class="promo-actions">
-        <button type="button" class="btn btn-primary" data-promo-share>Share my card ▶</button>
+        <button type="button" class="btn btn-primary" data-promo-share>Share my card</button>
         <button type="button" class="btn btn-ghost" data-promo-close>Continue</button>
       </div>`;
     const close = () => { el.classList.add("out"); setTimeout(() => el.remove(), 250); };
     el.querySelector("[data-promo-close]").addEventListener("click", close);
-    el.querySelector("[data-promo-share]").addEventListener("click", () => { close(); shareCard().catch((e) => toast({ title: "Card not made", text: e.message, icon: "✕" })); });
+    el.querySelector("[data-promo-share]").addEventListener("click", () => { close(); shareCard().catch((e) => toast({ title: "Card not made", text: e.message, icon: "x" })); });
     document.body.appendChild(el);
     el.querySelector("[data-promo-close]").focus({ preventScroll: true });
   }
@@ -3496,7 +3496,7 @@ const LevelUp = (() => {
   }
 
   // The shopping bag in the header: always in the shop, elsewhere only when something is in it
-  const BAG_ICON = `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8h13.6l1 12.2H4.2Z"/><path d="M8.8 8V6.6a3.2 3.2 0 0 1 6.4 0V8"/></svg>`;
+  const BAG_ICON = `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg>`;
   function cartButtonHtml() {
     const n = cartCount();
     const inShop = /shop\.html$/.test(location.pathname) && !new URLSearchParams(location.search).has("fridge");
@@ -3512,7 +3512,7 @@ const LevelUp = (() => {
       return;
     }
     if (!player) {
-      slot.innerHTML = `${cartButtonHtml()}${newsButtonHtml()}<button type="button" class="btn btn-small hud-login" data-auth-open="login">▶ Log in</button>`;
+      slot.innerHTML = `${cartButtonHtml()}${newsButtonHtml()}<button type="button" class="btn btn-small hud-login" data-auth-open="login">Log in</button>`;
       return;
     }
     const p = progress(player.xp);
@@ -3529,14 +3529,14 @@ const LevelUp = (() => {
         <span class="sr-only">Open your profile, level ${p.level}</span>
       </a>
       <a href="profile.html#settings" class="hud-gear" title="Settings" aria-label="Settings">${GEAR_ICON}</a>
-      ${isAdmin() ? `<a href="admin.html" class="hud-admin" title="Admin dashboard">🛠<span class="hud-admin-label"> Admin</span></a>` : ""}`;
+      ${isAdmin() ? `<a href="admin.html" class="hud-admin" title="Admin dashboard">${ico("wrench")}<span class="hud-admin-label"> Admin</span></a>` : ""}`;
   }
 
   // ---------- Celebrations: a full-screen moment for a purchase, a higher place on the high scores or a like ----------
   // The animation is levelup-celebrate.js (loaded here, once, the first time one is due). The server keeps the queue
   // (table "celebrations"); each one is claimed just before it plays, so it shows exactly once, on any device.
   // They play one after another, and never on top of a form, a dialog or a payment: then they wait.
-  const GEAR_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.7 7.7 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-2.6-1.5L14 2.6h-4l-.5 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.7 7.7 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.6 7.6 0 0 0 2.6 1.5l.5 2.5h4l.5-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3 1 2-3.4z"/></svg>`;
+  const GEAR_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>`;
   const CELEBRATE_FILE = "levelup-celebrate.js?v=1";
   const LOOKS_FILE = "mascot-looks.js?v=2";
   // ---------- What the mascot wears today (mascot-looks.js) ----------
@@ -3722,7 +3722,7 @@ const LevelUp = (() => {
   // The same items go out as notifications; here everyone sees them, also without notifications on.
   // What you've seen is remembered on this device.
   const NEWS_SEEN_KEY = "levelup.newsSeen";
-  const BELL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>';
+  const BELL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>';
   const newsSeen = () => Number(read(NEWS_SEEN_KEY, 0)) || 0;
   function newsButtonHtml() {
     const list = pricing.news || [];
@@ -3744,7 +3744,7 @@ const LevelUp = (() => {
     }
     const seen = newsSeen();
     newsDialog.innerHTML = `
-      <button type="button" class="dialog-close" data-close aria-label="Close">✕</button>
+      <button type="button" class="dialog-close" data-close aria-label="Close">${ico("x")}</button>
       <p class="section-kicker">What's new</p>
       <h2 class="auth-title" id="newsTitle">News</h2>
       ${list.length ? `<ul class="news-list">${list.map((n) => `
@@ -3768,10 +3768,10 @@ const LevelUp = (() => {
   // ---------- Login dialog ----------
   let dialog;
   const MODES = {
-    login: { title: "Welcome back", submit: "Log in ▶" },
-    signup: { title: "Create your account", submit: "Create account ▶" },
-    reset: { title: "Reset your password", submit: "Send reset link ▶" },
-    "new-password": { title: "Choose a new password", submit: "Save password ▶" }
+    login: { title: "Welcome back", submit: "Log in" },
+    signup: { title: "Create your account", submit: "Create account" },
+    reset: { title: "Reset your password", submit: "Send reset link" },
+    "new-password": { title: "Choose a new password", submit: "Save password" }
   };
 
   function buildDialog() {
@@ -3779,7 +3779,7 @@ const LevelUp = (() => {
     dialog.className = "auth-dialog";
     dialog.setAttribute("aria-labelledby", "authTitle");
     dialog.innerHTML = `
-      <button type="button" class="dialog-close" data-close aria-label="Close">✕</button>
+      <button type="button" class="dialog-close" data-close aria-label="Close">${ico("x")}</button>
       <p class="section-kicker">Your account</p>
       <h2 class="auth-title" id="authTitle">Welcome back</h2>
       <div class="auth-tabs" role="tablist">
@@ -3804,9 +3804,9 @@ const LevelUp = (() => {
         <p class="form-error" role="alert"></p>
         <p class="form-success" role="status"></p>
         <button type="button" class="text-link auth-resend" hidden>Resend the confirmation email</button>
-        <button type="submit" class="btn btn-primary btn-block auth-submit">Log in ▶</button>
+        <button type="submit" class="btn btn-primary btn-block auth-submit">Log in</button>
         <button type="button" class="link-btn auth-forgot" data-mode="reset">Forgot your password?</button>
-        <button type="button" class="link-btn auth-back">◀ Back to step 1</button>
+        <button type="button" class="link-btn auth-back">${ico("chevron-left")} Back to step 1</button>
         <button type="button" class="link-btn auth-coach signup-only">Are you a personal trainer? Apply as a coach</button>
       </form>
       <p class="auth-note">Your account is stored securely on the LEVEL-UP server. <a href="privacy.html" class="text-link">Privacy policy</a></p>`;
@@ -3857,7 +3857,7 @@ const LevelUp = (() => {
           const result = trainer
             ? await signUp({ ...data, trainerApplication: cleanApplication(data) })
             : await signUp(data);
-          if (trainer) toast({ title: "Application sent", text: "Pieter reviews it soon. You'll get an email.", icon: "✉", tone: "green" });
+          if (trainer) toast({ title: "Application sent", text: "Pieter reviews it soon. You'll get an email.", icon: "mail", tone: "green" });
           if (result.needsConfirmation) {
             form.reset();
             setMode("login");
@@ -3876,7 +3876,7 @@ const LevelUp = (() => {
           await updatePassword(data.password);
           form.reset();
           dialog.close("success");
-          toast({ title: "Password saved", text: "You're logged in with your new password.", icon: "✓", tone: "green" });
+          toast({ title: "Password saved", text: "You're logged in with your new password.", icon: "check", tone: "green" });
         } else {
           await logIn(data);
           form.reset();
@@ -3896,8 +3896,8 @@ const LevelUp = (() => {
     dialog.dataset.step = String(step);
     dialog.dataset.kind = trainer ? "trainer" : "player";
     dialog.querySelector(".auth-submit").textContent = step === 2
-      ? "Send application ▶"
-      : (trainer ? "Next: trainer application ▶" : MODES.signup.submit);
+      ? "Send application"
+      : (trainer ? "Next: trainer application" : MODES.signup.submit);
     dialog.querySelector(".auth-title").textContent = step === 2 ? "Trainer application" : MODES.signup.title;
     dialog.querySelector(".form-error").textContent = "";
   }
@@ -3930,7 +3930,7 @@ const LevelUp = (() => {
         await resendConfirmation(typed);
         dialog.querySelector(".form-error").textContent = "";
         dialog.querySelector(".form-success").textContent = `Sent again to ${typed}. It can take a few minutes; check your spam folder too.`;
-        btn.textContent = "Email sent ✓";
+        btn.textContent = "Email sent";
       } catch (err) {
         dialog.querySelector(".form-error").textContent = err.message;
         btn.disabled = false;
@@ -4047,7 +4047,7 @@ const LevelUp = (() => {
     if (isStandalone()) document.documentElement.classList.add("is-app");
 
     if (nav) {
-      nav.insertAdjacentHTML("beforeend", `<button type="button" class="nav-install" data-install-app hidden>📲 Get the app</button>`);
+      nav.insertAdjacentHTML("beforeend", `<button type="button" class="nav-install" data-install-app hidden>${ico("smartphone")} Get the app</button>`);
     }
     const refresh = () => {
       document.querySelectorAll(".nav-install").forEach((b) => { b.hidden = !canInstall(); });
@@ -4062,7 +4062,7 @@ const LevelUp = (() => {
     window.addEventListener("appinstalled", () => {
       installPrompt = null;
       document.querySelector(".app-banner")?.remove();
-      toast({ title: "App installed", text: "Find LEVEL-UP on your home screen", icon: "📲", tone: "green" });
+      toast({ title: "App installed", text: "Find LEVEL-UP on your home screen", icon: "smartphone", tone: "green" });
       refresh();
     });
     document.addEventListener("click", (event) => {
@@ -4080,13 +4080,13 @@ const LevelUp = (() => {
       try {
         if (on) {
           await enablePush();
-          toast({ title: "Notifications on", text: "A test message is on its way", icon: "🔔", tone: "green" });
+          toast({ title: "Notifications on", text: "A test message is on its way", icon: "bell", tone: "green" });
         } else {
           await disablePush();
-          toast({ title: "Notifications off", text: "This phone won't get LEVEL-UP messages anymore", icon: "🔕" });
+          toast({ title: "Notifications off", text: "This phone won't get LEVEL-UP messages anymore", icon: "bell-off" });
         }
       } catch (err) {
-        toast({ title: on ? "Couldn't turn on notifications" : "Something went wrong", text: err.message, icon: "!" });
+        toast({ title: on ? "Couldn't turn on notifications" : "Something went wrong", text: err.message, icon: "circle-alert" });
       } finally {
         btn.disabled = false;
       }
@@ -4119,30 +4119,30 @@ const LevelUp = (() => {
         if (event.target === dialog || event.target.closest("[data-close-app]")) dialog.close();
       });
     }
-    const share = `<svg class="ios-share" viewBox="0 0 24 24" aria-label="Share" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 11v10h14V11"/></svg>`;
+    const share = `<svg class="ios-share" viewBox="0 0 24 24" aria-label="Share" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg>`;
     const inApp = inAppBrowser();
     const browser = browserName();
     let steps;
     if (inApp) {
       steps = isIOS()
-        ? [`Tap <strong>⋯</strong> or Share ${share} in this screen`,
+        ? [`Tap <strong>${ico("ellipsis")}</strong> or Share ${share} in this screen`,
            `Choose <strong>Open in Safari</strong> (or Open in browser)`,
            `In Safari: tap Share ${share}, then <strong>Add to Home Screen</strong>`]
-        : [`Tap <strong>⋮</strong> at the top right of this screen`,
+        : [`Tap <strong>${ico("ellipsis-vertical")}</strong> at the top right of this screen`,
            `Choose <strong>Open in Chrome</strong> (or Open in browser)`,
-           `In Chrome: tap <strong>⋮</strong>, then <strong>Install app</strong>`];
+           `In Chrome: tap <strong>${ico("ellipsis-vertical")}</strong>, then <strong>Install app</strong>`];
     } else if (isIOS()) {
       steps = browser === "chrome-ios" || browser === "edge-ios"
         ? [`Tap Share ${share} in the address bar at the top`, `Tap <strong>Add to Home Screen</strong>`, `Tap <strong>Add</strong>`]
         : browser === "firefox-ios"
-          ? [`Tap the menu <strong>☰</strong>`, `Tap Share ${share}, then <strong>Add to Home Screen</strong>`, `Tap <strong>Add</strong>`]
+          ? [`Tap the menu <strong>${ico("menu")}</strong>`, `Tap Share ${share}, then <strong>Add to Home Screen</strong>`, `Tap <strong>Add</strong>`]
           : [`Tap Share ${share} at the bottom of Safari`, `Tap <strong>Add to Home Screen</strong>`, `Tap <strong>Add</strong>`];
     } else if (browser === "samsung") {
-      steps = [`Tap the menu <strong>☰</strong> at the bottom right`, `Tap <strong>Add page to</strong>`, `Choose <strong>Home screen</strong>`];
+      steps = [`Tap the menu <strong>${ico("menu")}</strong> at the bottom right`, `Tap <strong>Add page to</strong>`, `Choose <strong>Home screen</strong>`];
     } else if (browser === "firefox") {
-      steps = [`Open the browser menu (<strong>⋮</strong>)`, `Tap <strong>Install</strong> (or Add to Home screen)`, `Tap <strong>Add</strong>`];
+      steps = [`Open the browser menu (<strong>${ico("ellipsis-vertical")}</strong>)`, `Tap <strong>Install</strong> (or Add to Home screen)`, `Tap <strong>Add</strong>`];
     } else {
-      steps = [`Open the browser menu (<strong>⋮</strong>)`, `Tap <strong>Install app</strong> (or Add to Home screen)`, `Tap <strong>Install</strong>`];
+      steps = [`Open the browser menu (<strong>${ico("ellipsis-vertical")}</strong>)`, `Tap <strong>Install app</strong> (or Add to Home screen)`, `Tap <strong>Install</strong>`];
     }
     const pageLink = location.href.split("#")[0];
     const chromeIntent = `intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;end`;
@@ -4153,7 +4153,7 @@ const LevelUp = (() => {
         </div>`
       : "";
     dialog.innerHTML = `
-      <button type="button" class="dialog-close" data-close-app aria-label="Close">✕</button>
+      <button type="button" class="dialog-close" data-close-app aria-label="Close">${ico("x")}</button>
       <div class="app-dialog-head">
         <img src="img/app/icon-192.png" alt="" width="64" height="64">
         <div>
@@ -4168,7 +4168,7 @@ const LevelUp = (() => {
       <p class="muted small-text">Free, no app store needed.</p>
       <button type="button" class="btn ${inApp ? "btn-ghost" : "btn-primary"} btn-block" data-close-app>Got it</button>`;
     dialog.querySelector("[data-copy-link]")?.addEventListener("click", async (event) => {
-      try { await navigator.clipboard.writeText(pageLink); event.target.textContent = "Link copied ✓"; }
+      try { await navigator.clipboard.writeText(pageLink); event.target.textContent = "Link copied"; }
       catch { window.prompt("Copy this link and open it in your browser:", pageLink); }
     });
     if (!dialog.open) dialog.showModal();
@@ -4190,7 +4190,7 @@ const LevelUp = (() => {
       <img src="img/app/icon-192.png" alt="" width="44" height="44">
       <p><strong>LEVEL-UP app</strong><span>Book your trainer straight from your home screen</span></p>
       <button type="button" class="btn btn-small btn-primary" data-install-app>Install</button>
-      <button type="button" class="app-banner-close" aria-label="Not now">✕</button>`;
+      <button type="button" class="app-banner-close" aria-label="Not now">${ico("x")}</button>`;
     banner.querySelector(".app-banner-close").addEventListener("click", () => { write(key, Date.now()); banner.remove(); });
     banner.querySelector("[data-install-app]").addEventListener("click", () => { write(key, Date.now()); banner.remove(); });
     bannerPlanned = true;
@@ -4204,15 +4204,15 @@ const LevelUp = (() => {
   // The chat is chat.js in the section #chat; chat.html is the chat on a computer (a phone is sent on to #chat).
   // The menu (☰) sits at the top right, in the header. A computer has no views: there it is one long page.
   const TAB_ICONS = {
-    foryou: '<path d="M12 3l2.4 5.6L20 9.3l-4.2 3.9L17 19l-5-3-5 3 1.2-5.8L4 9.3l5.6-.7z"/>',
-    home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
-    book: '<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/>',
-    scores: '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M9 17h6"/>',
-    profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/>',
-    discover: '<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/>',
-    coach: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>'
+    foryou: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>',
+    home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    book: '<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/>',
+    scores: '<path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/>',
+    profile: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+    discover: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>',
+    coach: '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>'
   };
-  const tabIcon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">${TAB_ICONS[name]}</svg>`;
+  const tabIcon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${TAB_ICONS[name]}</svg>`;
 
   const VIEWS = ["foryou", "home", "chat", "book", "scores"];           // left to right
   const VIEW_HASH = { foryou: "foryou", home: "home", chat: "chat", book: "schedule", scores: "scores" };
@@ -4683,7 +4683,7 @@ const LevelUp = (() => {
       button.className = "lvy-fab";
       button.setAttribute("aria-label", tr("Ask Levelupy"));
       button.title = tr("Ask Levelupy");
-      button.innerHTML = `${face ? `<img src="${face}" alt="">` : "<span aria-hidden=\"true\">🤸</span>"}<i aria-hidden="true">?</i>`;
+      button.innerHTML = `${face ? `<img src="${face}" alt="">` : `<span aria-hidden="true">${ico("activity")}</span>`}<i aria-hidden="true">?</i>`;
       button.addEventListener("click", () => gotoChat({ t: ASSISTANT_ID }));
       document.body.appendChild(button);
     };

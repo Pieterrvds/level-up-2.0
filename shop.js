@@ -116,9 +116,9 @@ function endsIn(iso, what = "") {
 
 // ---------- Item art ----------
 const itemArt = (item, eager) => item.img ? `<img src="${item.img}" alt="${esc(item.name)}" ${eager ? "" : 'loading="lazy"'} width="600" height="600">`
-  : `<span class="item-emoji" aria-hidden="true">${item.art || "📦"}</span>`;
+  : `<span class="item-emoji" aria-hidden="true">${icoAny(item.art, "package")}</span>`;
 const thumbArt = (item) => item.img ? `<img src="${item.img}" alt="">`
-  : `<span class="bag-thumb"><span class="item-emoji" aria-hidden="true">${item.art || "📦"}</span></span>`;
+  : `<span class="bag-thumb"><span class="item-emoji" aria-hidden="true">${icoAny(item.art, "package")}</span></span>`;
 
 // ---------- Rendering ----------
 function renderTabs() {
@@ -233,21 +233,21 @@ function renderCategories() {
   $("categories").hidden = FRIDGE || cats.length < 2;
   grid.innerHTML = $("categories").hidden ? "" : cats.map((c) => `
     <button type="button" class="cat-tile" data-filter-go="${c.id}">
-      ${c.img ? `<img src="${c.img}" alt="" loading="lazy" width="400" height="400">` : `<span class="cat-emoji" aria-hidden="true">🥤</span>`}
+      ${c.img ? `<img src="${c.img}" alt="" loading="lazy" width="400" height="400">` : `<span class="cat-emoji" aria-hidden="true">${ico("cup-soda")}</span>`}
       <span class="cat-text"><b>${c.name}</b><small>${c.blurb}</small></span>
       <span class="cat-count">${c.n} ${c.n === 1 ? "product" : "products"}</span>
     </button>`).join("");
 }
 
 const ICONS = {
-  pin: `<path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.3" r="2.3"/>`,
-  truck: `<path d="M2.5 6.5h11v10h-11zM13.5 10h4.2l3.3 3.4v3.1h-7.5z"/><circle cx="7" cy="17.5" r="1.9"/><circle cx="17" cy="17.5" r="1.9"/>`,
-  lock: `<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/>`,
-  bolt: `<path d="M13.2 2.5 5 13.5h6l-1.2 8L18.5 10H12Z"/>`,
-  back: `<path d="M4 8.5h10.5a5 5 0 0 1 0 10H9"/><path d="M7.5 5 4 8.5 7.5 12"/>`,
-  mail: `<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>`
+  pin: `<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>`,
+  truck: `<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>`,
+  lock: `<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
+  bolt: `<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/>`,
+  back: `<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>`,
+  mail: `<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>`
 };
-const icon = (name) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+const icon = (name) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 const shipLine = () => {
   const s = shipping();
   return s.freeFrom != null ? `${euro(s.fee)} · free from ${euro(s.freeFrom)}` : euro(s.fee);
@@ -283,7 +283,7 @@ function renderFridgeInfo() {
   if (box.hidden) return;
   $("fridgeTeaser").innerHTML = fuel.slice(0, 6).map((item) => `
     <a class="fridge-thumb" href="shop.html?fridge&take=${item.id}">
-      ${item.img ? `<img src="${item.img}" alt="" loading="lazy" width="200" height="200">` : `<span class="item-emoji" aria-hidden="true">${item.art || "🥤"}</span>`}
+      ${item.img ? `<img src="${item.img}" alt="" loading="lazy" width="200" height="200">` : `<span class="item-emoji" aria-hidden="true">${icoAny(item.art, "cup-soda")}</span>`}
       <b>${esc(item.name)}</b><span>${euro(item.price)}</span>
     </a>`).join("");
 }
@@ -304,7 +304,7 @@ function renderFridgeBar() {
     <div class="fridge-bar-sum"><b>${cartQty()} × · ${euro(total)}</b>
       <small><span>+${LevelUp.orderXp(total)} XP</span> <button type="button" class="text-link link-button" data-bag-open>${player && !over ? "or pay now" : "View"}</button></small></div>
     ${player && !over
-      ? `<button type="button" class="btn btn-primary" data-tab-order ${tabBusy ? "disabled" : ""}>🧾 On my tab</button>`
+      ? `<button type="button" class="btn btn-primary" data-tab-order ${tabBusy ? "disabled" : ""}>${ico("receipt")} On my tab</button>`
       : player ? `<button type="button" class="btn btn-primary" data-bag-open>Pay now</button>`
       : `<button type="button" class="btn btn-primary" data-auth-open="login">Log in for your tab</button>`}`;
 }
@@ -336,7 +336,7 @@ function renderXpBanner() {
     FRIDGE && fuel && fuel !== top && `${esc(fuel.name)} <b>+${LevelUp.orderXp(fuel.price)} XP</b>`
   ].filter(Boolean);
   const deal = items.filter(onSale).sort((a, b) => salePct(b) - salePct(a))[0];
-  xpBanner.innerHTML = `<span class="xp-rate"><span class="coin" aria-hidden="true"></span> €1 = 10 XP</span>${deal && !FRIDGE ? `<button type="button" class="sale-chip" data-filter-go="sale">🔥 Sale: up to −${salePct(deal)}%</button>` : ""}${examples.map((e) => `<span>${e}</span>`).join("")}`;
+  xpBanner.innerHTML = `<span class="xp-rate"><span class="coin" aria-hidden="true"></span> €1 = 10 XP</span>${deal && !FRIDGE ? `<button type="button" class="sale-chip" data-filter-go="sale">${ico("flame")} Sale: up to −${salePct(deal)}%</button>` : ""}${examples.map((e) => `<span>${e}</span>`).join("")}`;
 }
 
 // Session packs that come with a free item (set in admin -> Shop)
@@ -354,8 +354,8 @@ function renderBundles() {
         <span class="price-tag">${o.size} sessions</span>
         <strong>${euro(o.price)}</strong>
         <span class="muted">${euro(o.price / o.size)} per session · save ${euro(single * o.size - o.price)}</span>
-        ${gift ? `<span class="bundle-gift">${gift.img ? `<img src="${gift.img}" alt="">` : `<span class="item-emoji" aria-hidden="true">${gift.art || "🎁"}</span>`}+ free ${esc(gift.name)}</span>` : ""}
-        <span class="text-link">Get this pack →</span>
+        ${gift ? `<span class="bundle-gift">${gift.img ? `<img src="${gift.img}" alt="">` : `<span class="item-emoji" aria-hidden="true">${icoAny(gift.art, "gift")}</span>`}+ free ${esc(gift.name)}</span>` : ""}
+        <span class="text-link">Get this pack ${ico("arrow-right")}</span>
       </a>`;
   }).join("");
 }
@@ -366,11 +366,11 @@ function renderBonuses() {
     const unlocked = Boolean(player && player.achievements[a.id]);
     return `
       <div class="bonus-card ${unlocked ? "unlocked" : ""}">
-        <span class="bonus-icon" aria-hidden="true">${unlocked ? a.icon : "?"}</span>
+        <span class="bonus-icon" aria-hidden="true">${unlocked ? icoAny(a.icon, "star") : ico("lock")}</span>
         <div>
           <h3>${a.title}</h3>
           <p>${a.desc}</p>
-          <span class="bonus-xp">${unlocked ? "✓ Unlocked" : `+${a.xp} XP`}</span>
+          <span class="bonus-xp">${unlocked ? `${ico("check")} Unlocked` : `+${a.xp} XP`}</span>
         </div>
       </div>`;
   }).join("");
@@ -405,7 +405,7 @@ function renderPlayerPanel() {
     </div>
     <p class="panel-xp">${p.into} / ${p.needed} XP · ${p.toNext} XP to LVL ${p.level + 1}</p>
     <p class="panel-owned">Items owned: <strong>${itemsOwned}</strong> · <a href="profile.html" class="text-link">View profile</a></p>
-    ${tabTotal() > 0 ? `<p class="panel-tab">🧾 Open tab: <strong>${euro(tabTotal())}</strong> · pay at the desk · <a href="profile.html#inventory" class="text-link">Details</a></p>` : ""}`;
+    ${tabTotal() > 0 ? `<p class="panel-tab">${ico("receipt")} Open tab: <strong>${euro(tabTotal())}</strong> · pay at the desk · <a href="profile.html#inventory" class="text-link">Details</a></p>` : ""}`;
 }
 
 // ---------- The product page ----------
@@ -541,7 +541,7 @@ function renderBag() {
         </div>
       </div>
       <div class="bag-line-end">
-        <button type="button" class="bag-remove" data-remove="${index}" aria-label="Remove ${esc(line.item.name)}">✕</button>
+        <button type="button" class="bag-remove" data-remove="${index}" aria-label="Remove ${esc(line.item.name)}">${ico("x")}</button>
         <strong>${euro(line.item.price * line.qty)}</strong>
       </div>
     </li>`; }).join("");
@@ -633,7 +633,7 @@ function renderTabOption(lines, total) {
   const limit = LevelUp.getPricing().tabLimit;
   const over = open + total > limit;
   bagTab.innerHTML = `
-    <button type="button" class="btn ${FRIDGE ? "btn-primary" : "btn-ghost"} btn-block" data-tab-order ${over || tabBusy ? "disabled" : ""}>🧾 Put ${euro(total)} on my tab</button>
+    <button type="button" class="btn ${FRIDGE ? "btn-primary" : "btn-ghost"} btn-block" data-tab-order ${over || tabBusy ? "disabled" : ""}>${ico("receipt")} Put ${euro(total)} on my tab</button>
     <p class="bag-tab-note">${over
       ? `Your tab is limited to ${euro(limit)}. Pay your open tab of ${euro(open)} at the desk first, or pay now below.`
       : `Pay at the desk later${open ? ` · open now: ${euro(open)}` : ""}. The XP comes when it's paid.`}</p>
@@ -697,7 +697,7 @@ function addToCart(id, size, qty = 1, quiet = false) {
   if (!item || !item.available) return false;
   const existing = cart.find((line) => line.id === id && line.size === size);
   if (existing) {
-    if (existing.qty >= MAX_QTY) { LevelUp.toast({ title: "That's the most per order", text: `${MAX_QTY} × ${item.name}`, icon: "✋", tone: "gold" }); return false; }
+    if (existing.qty >= MAX_QTY) { LevelUp.toast({ title: "That's the most per order", text: `${MAX_QTY} × ${item.name}`, icon: "hand", tone: "gold" }); return false; }
     existing.qty = Math.min(MAX_QTY, existing.qty + qty);
   } else {
     cart.push({ id, size, qty: Math.min(MAX_QTY, qty) });
@@ -706,7 +706,7 @@ function addToCart(id, size, qty = 1, quiet = false) {
   renderBag();
   bumpBag();
   if (FRIDGE) { renderItems(); return true; }
-  if (!quiet) LevelUp.toast({ title: "Added to bag", text: `${item.name}${size ? ` (${size})` : ""}`, icon: "🛍", tone: "green" });
+  if (!quiet) LevelUp.toast({ title: "Added to bag", text: `${item.name}${size ? ` (${size})` : ""}`, icon: "shopping-bag", tone: "green" });
   return true;
 }
 
@@ -1031,7 +1031,7 @@ function showTabLoot(lines, r) {
     <li><span>${line.qty}× ${esc(line.item.name)}</span><span>${euro(line.item.price * line.qty)}</span></li>`).join("");
   lootContent.innerHTML = `
     <p class="section-kicker">On your tab</p>
-    <h2 class="auth-title" id="lootTitle">Enjoy! 🧾</h2>
+    <h2 class="auth-title" id="lootTitle">Enjoy!</h2>
     <ul class="loot-items">${itemsHtml}</ul>
     <p class="loot-total">Open tab <strong>${euro(r.openTotal)}</strong></p>
     <div class="loot-reward">
@@ -1050,7 +1050,7 @@ lootContent.addEventListener("click", async (event) => {
   try {
     await LevelUp.tabCancel(undo.dataset.tabUndo);
     lootDialog.close();
-    LevelUp.toast({ title: "Removed from your tab", text: "Nothing to pay for this one.", icon: "↩", tone: "green" });
+    LevelUp.toast({ title: "Removed from your tab", text: "Nothing to pay for this one.", icon: "corner-up-left", tone: "green" });
   } catch (err) {
     undo.disabled = false;
     lootContent.querySelector(".form-error").textContent = err.message;
@@ -1083,9 +1083,9 @@ LevelUp.ready.then(() => {
     const item = itemById(take);
     if (item && item.category === "fuel" && addToCart(take, null, 1, true)) {
       document.querySelector(`.item-card[data-id="${take}"]`)?.scrollIntoView({ block: "center" });
-      LevelUp.toast({ title: "Scanned", text: item.name, icon: "✓", tone: "green" });
+      LevelUp.toast({ title: "Scanned", text: item.name, icon: "check", tone: "green" });
     } else {
-      LevelUp.toast({ title: "Not in the fridge right now", text: "Pick something else or ask at the desk.", icon: "✋", tone: "gold" });
+      LevelUp.toast({ title: "Not in the fridge right now", text: "Pick something else or ask at the desk.", icon: "hand", tone: "gold" });
     }
   }
 });

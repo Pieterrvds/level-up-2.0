@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Shop | LEVEL-UP</title>
-  <script src="i18n-nl.js?v=202612210900"></script>
-  <script src="i18n.js?v=202612210900"></script>
-  <script src="look.js?v=202612210900"></script>
+  <script src="i18n-nl.js?v=202612220900"></script>
+  <script src="i18n.js?v=202612220900"></script>
+  <script src="look.js?v=202612220900"></script>
   <meta name="description" content="The LEVEL-UP shop: supplements, merch and training tools. Pick up in Aalst or have it sent. Every euro earns XP.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LEVEL-UP">
@@ -30,9 +30,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612210900">
-  <link rel="stylesheet" href="shop.css?v=202612210900">
-  <link rel="stylesheet" href="look.css?v=202612210900">
+  <link rel="stylesheet" href="style.css?v=202612220900">
+  <link rel="stylesheet" href="shop.css?v=202612220900">
+  <link rel="stylesheet" href="look.css?v=202612220900">
   <script src="https://www.paypal.com/sdk/js?client-id=AcJLXipsreQDWPNqUNKBknNhohnvhY3QtkXKNNSk0zMkYhvPgxcF-kFYKxaTadXAAbiyW4ZOO1Fummpb&currency=EUR" defer></script>
 </head>
 <body>
@@ -82,10 +82,10 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="container shop-hero-grid">
         <div>
-          <p class="eyebrow shop-only">▸ Official store</p>
+          <p class="eyebrow shop-only">Official store</p>
           <h1 class="shop-title shop-only">Gear up. <span>Level up.</span></h1>
           <p class="lead shop-only">Supplements, merch and training tools from LEVEL-UP. Every euro earns <strong>10 XP</strong>.</p>
-          <p class="eyebrow fridge-only">▸ The fridge</p>
+          <p class="eyebrow fridge-only">The fridge</p>
           <h1 class="shop-title fridge-only">Grab it. <span>Tap it.</span></h1>
           <ol class="fridge-steps fridge-only">
             <li><b>1</b><span>Tap what you take</span></li>
@@ -146,7 +146,7 @@
           <div class="shop-tools shop-only">
             <label class="shop-search">
               <span class="sr-only">Search the shop</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
               <input type="search" id="shopSearch" placeholder="Search products…" autocomplete="off" enterkeyhint="search">
             </label>
             <label class="shop-sort">
@@ -166,7 +166,7 @@
           <button type="button" role="tab" aria-selected="false" data-filter="merch">Merch</button>
           <button type="button" role="tab" aria-selected="false" data-filter="tools">Tools</button>
           <button type="button" role="tab" aria-selected="false" data-filter="limited" hidden>Limited</button>
-          <button type="button" role="tab" aria-selected="false" data-filter="sale" hidden>🔥 Sale</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="sale" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg> Sale</button>
         </div>
         <p class="shop-count muted shop-only" id="shopCount" aria-live="polite"></p>
         <div id="itemGrid"></div>
@@ -211,7 +211,7 @@
           <li><span class="step-no">1</span><h3>Fill your bag</h3><p>Pick your products, size or flavour. The bag shows what you pay and the XP you earn.</p></li>
           <li><span class="step-no">2</span><h3>Choose pickup or delivery</h3><p>Pick up at the gym for free. Delivery shows in your bag when it is available.</p></li>
           <li><span class="step-no">3</span><h3>Pay safely</h3><p>Pay with PayPal or card. You get a confirmation by email.</p></li>
-          <li><span class="step-no">★</span><h3>Level up</h3><p>Logged in? Your XP and items land on your profile right away.</p></li>
+          <li><span class="step-no"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg></span><h3>Level up</h3><p>Logged in? Your XP and items land on your profile right away.</p></li>
         </ol>
       </div>
     </section>
@@ -238,7 +238,7 @@
   <aside class="bag" id="bag" aria-labelledby="bagTitle" aria-hidden="true">
     <div class="bag-head">
       <h2 id="bagTitle">Your bag</h2>
-      <button type="button" class="dialog-close" id="bagClose" aria-label="Close bag">✕</button>
+      <button type="button" class="dialog-close" id="bagClose" aria-label="Close bag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
     <div class="bag-body">
       <div class="bag-ship-bar" id="bagShipBar" hidden></div>
@@ -263,18 +263,19 @@
 
   <!-- Product page: opens over the shop; the address gets ?p=<id> so it can be shared -->
   <dialog class="auth-dialog product-dialog" id="productDialog" aria-labelledby="productName">
-    <button type="button" class="dialog-close" data-close aria-label="Close">✕</button>
+    <button type="button" class="dialog-close" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     <div id="productContent"></div>
   </dialog>
 
   <!-- Order complete -->
   <dialog class="auth-dialog loot-dialog" id="lootDialog" aria-labelledby="lootTitle">
-    <button type="button" class="dialog-close" data-close aria-label="Close">✕</button>
+    <button type="button" class="dialog-close" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     <div id="lootContent"></div>
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
-  <script src="game.js?v=202612210900"></script>
-  <script src="shop.js?v=202612210900"></script>
+  <script src="icons.js?v=202612220900"></script>
+  <script src="game.js?v=202612220900"></script>
+  <script src="shop.js?v=202612220900"></script>
 </body>
 </html>

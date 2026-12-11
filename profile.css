@@ -210,8 +210,8 @@ details.application-panel[open] summary { margin-bottom: 16px; }
 .my-hours > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; cursor: pointer; list-style: none; }
 .my-hours > summary::-webkit-details-marker { display: none; }
 .my-hours > summary .panel-sub { margin: 0; color: var(--gold); }
-.my-hours > summary .panel-sub::before { content: "▶ "; }
-.my-hours[open] > summary .panel-sub::before { content: "▼ "; }
+.my-hours > summary .panel-sub::before { content: ""; display: inline-block; width: 1.1em; height: 1.1em; margin-right: 4px; vertical-align: -0.2em; background: currentColor; -webkit-mask: var(--ico-chevron-right) center / contain no-repeat; mask: var(--ico-chevron-right) center / contain no-repeat; transition: transform 0.18s; }
+.my-hours[open] > summary .panel-sub::before { transform: rotate(90deg); }
 .my-hours[open] > summary { margin-bottom: 8px; }
 .hours-editor .small { font-size: 0.8rem; }
 

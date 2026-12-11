@@ -30,8 +30,8 @@ window.LevelUpWeek = (() => {
     return out;
   }
   // (also takes rows of opening hours: they carry start, end and activity too)
-  // another place than the standard one is named: "📍 Park"
-  const placeHtml = (place) => place && place !== LevelUp.defaultPlace() ? ` <i class="mw-place" data-no-i18n>📍 ${esc(LevelUp.shortPlace(place))}</i>` : "";
+  // another place than the standard one is named, after a pin: "Park"
+  const placeHtml = (place) => place && place !== LevelUp.defaultPlace() ? ` <i class="mw-place" data-no-i18n>${ico("map-pin")} ${esc(LevelUp.shortPlace(place))}</i>` : "";
   const blocksHtml = (list) => list.map((b) =>
     `<span class="nw">${hh(b.start)}–${hh(b.end)}</span>${b.activity ? ` <i data-no-i18n>${esc(b.activity)}</i>` : ""}${placeHtml(b.place || b.location)}`).join(" · ");
 
@@ -46,7 +46,7 @@ window.LevelUpWeek = (() => {
     const busy = opts.bookings().filter((b) => BUSY.includes(b.status));
     const classes = (opts.classes() || []).filter((c) => c.status === "scheduled" && LevelUp.classCoaches(c).some((id) => ids.includes(id)));
     const who = (t) => team ? `<span class="mw-who" data-no-i18n>${esc(t.short)}</span>` : "";
-    const WAIT = `<span class="mw-wait" title="Waiting for approval">⏳</span>`;
+    const WAIT = `<span class="mw-wait" title="Waiting for approval">${ico("hourglass")}</span>`;
     let waiting = false; // something in this week is a new kind of training that the admin still has to approve
     const row = (day) => {
       const key = LevelUp.dateKey(day);
@@ -79,7 +79,7 @@ window.LevelUpWeek = (() => {
         <li class="mw-day${key === today ? " today" : ""}${past ? " past" : ""}" data-week-day="${key}">
           <div class="mw-date"><b>${fmt(day, { weekday: "short" })}</b><span>${fmt(day, { day: "numeric", month: "short" })}</span></div>
           <div class="mw-body">${items.join("") || `<p class="mw-none">Nothing planned</p>`}</div>
-          ${past ? "" : `<button type="button" class="mw-add" data-week-add="${key}" aria-label="Add">＋</button>`}
+          ${past ? "" : `<button type="button" class="mw-add" data-week-add="${key}" aria-label="Add">${ico("plus")}</button>`}
         </li>`;
     };
     const rows = days.map(row).join("");
@@ -87,20 +87,20 @@ window.LevelUpWeek = (() => {
       <div class="mw-head">
         <h3 class="panel-sub">${opts.title || "My week"}</h3>
         <div class="mw-nav">
-          <button type="button" class="week-btn" data-week-nav="-1" ${view.week <= 0 ? "disabled" : ""} aria-label="Previous week">◀</button>
+          <button type="button" class="week-btn" data-week-nav="-1" ${view.week <= 0 ? "disabled" : ""} aria-label="Previous week">${ico("chevron-left")}</button>
           <strong>${view.week === 0 ? "This week" : view.week === 1 ? "Next week" : `${fmt(days[0], { day: "numeric", month: "short" })} – ${fmt(days[6], { day: "numeric", month: "short" })}`}</strong>
-          <button type="button" class="week-btn" data-week-nav="1" ${view.week >= opts.weeks ? "disabled" : ""} aria-label="Next week">▶</button>
+          <button type="button" class="week-btn" data-week-nav="1" ${view.week >= opts.weeks ? "disabled" : ""} aria-label="Next week">${ico("chevron-right")}</button>
         </div>
-        <button type="button" class="btn btn-small btn-primary mw-plan" data-week-add="">＋ Plan something</button>
+        <button type="button" class="btn btn-small btn-primary mw-plan" data-week-add="">${ico("plus")} Plan something</button>
       </div>
       ${team ? `<div class="mw-filter" role="group" aria-label="Trainer">
         <button type="button" data-week-filter="all" aria-pressed="${view.filter === "all"}">All</button>
         ${opts.trainers.map((id) => { const t = LevelUp.trainerById(id); return `<button type="button" data-week-filter="${id}" aria-pressed="${view.filter === id}"><span class="dot" style="--c:${t.chartColor || t.color}" aria-hidden="true"></span>${esc(t.short)}</button>`; }).join("")}
       </div>` : ""}
-      <p class="muted small-text mw-help">${opts.help || "What players can book with you. Tap ＋ on a day to add something, tap a group class to see who is coming."}</p>
-      ${ids.filter((id) => !LevelUp.trainerAvailable(id)).map((id) => `<p class="mw-away">⏸ <b data-no-i18n>${esc(LevelUp.trainerById(id).short)}</b> <span>${team ? "is away: players can't book these hours now." : "You are away: players can't book these hours now."}</span></p>`).join("")}
+      <p class="muted small-text mw-help">${opts.help || "What players can book with you. Tap + on a day to add something, tap a group class to see who is coming."}</p>
+      ${ids.filter((id) => !LevelUp.trainerAvailable(id)).map((id) => `<p class="mw-away">${ico("pause")} <b data-no-i18n>${esc(LevelUp.trainerById(id).short)}</b> <span>${team ? "is away: players can't book these hours now." : "You are away: players can't book these hours now."}</span></p>`).join("")}
       <ul class="mw-days${team ? " mw-team" : ""}">${rows}</ul>
-      ${waiting ? `<p class="muted small-text mw-wait-note">⏳ <span>${team ? "A new kind of training that waits for your approval: players don't see it yet." : "A new kind of training: players see it once the admin has approved it."}</span></p>` : ""}`;
+      ${waiting ? `<p class="muted small-text mw-wait-note">${ico("hourglass")} <span>${team ? "A new kind of training that waits for your approval: players don't see it yet." : "A new kind of training: players see it once the admin has approved it."}</span></p>` : ""}`;
   }
 
   function paint(view) {
@@ -129,19 +129,19 @@ window.LevelUpWeek = (() => {
     const team = ids.length > 1;
     const day = date ? LevelUp.parseDate(date) : null;
     const option = (what, icon, label, note) => `
-      <button type="button" class="plan-option" data-plan="${what}"><i aria-hidden="true">${icon}</i><span><b>${label}</b><small>${note}</small></span></button>`;
+      <button type="button" class="plan-option" data-plan="${what}"><i aria-hidden="true">${ico(icon)}</i><span><b>${label}</b><small>${note}</small></span></button>`;
     return `
-      <button type="button" class="dialog-close" data-close aria-label="Close">✕</button>
+      <button type="button" class="dialog-close" data-close aria-label="Close">${ico("x")}</button>
       <h2 id="planTitle">What do you want to plan?</h2>
       ${day ? `<p class="plan-day">${fmt(day, { weekday: "long", day: "numeric", month: "long" })}</p>` : ""}
       ${team ? `<p class="plan-group"><span>Trainer</span></p>
         <div class="mw-filter plan-who" role="group" aria-label="Trainer">${ids.map((id) => { const t = LevelUp.trainerById(id); return `<button type="button" data-plan-trainer="${id}" aria-pressed="${trainerId === id}"><span class="dot" style="--c:${t.chartColor || t.color}" aria-hidden="true"></span>${esc(t.short)}</button>`; }).join("")}</div>` : ""}
       <p class="plan-group"><span class="kind-tag">1:1</span> <span>Personal training</span></p>
-      ${option("weekly", "🔁", "Fixed hours, every week", team ? "The hours players can book this trainer each week, and what is given in them" : day ? `Players can book you every ${fmt(day, { weekday: "long" })}` : "The hours players can book you each week")}
-      ${option("open", "➕", "Extra hours on one day", team ? "Open up one date, on top of the fixed hours" : "Open up one date, on top of your fixed hours")}
-      ${option("closed", "🌴", "Day off", "Close one date, or a few hours of it")}
+      ${option("weekly", "repeat", "Fixed hours, every week", team ? "The hours players can book this trainer each week, and what is given in them" : day ? `Players can book you every ${fmt(day, { weekday: "long" })}` : "The hours players can book you each week")}
+      ${option("open", "plus", "Extra hours on one day", team ? "Open up one date, on top of the fixed hours" : "Open up one date, on top of your fixed hours")}
+      ${option("closed", "tree-palm", "Day off", "Close one date, or a few hours of it")}
       <p class="plan-group"><span class="kind-tag">Group</span> <span>Group training</span></p>
-      ${option("class", "👥", "Group class", team ? "Boxing, dance, yoga …: once or every week, players sign up" : "Once or every week: players sign up, you see who is coming")}
+      ${option("class", "users", "Group class", team ? "Boxing, dance, yoga …: once or every week, players sign up" : "Once or every week: players sign up, you see who is coming")}
       <p class="form-error" role="alert"></p>`;
   }
   function openPlan(view, date) {

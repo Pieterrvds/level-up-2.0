@@ -9,7 +9,7 @@
 // the caches of the original site ("levelup-…") are never touched.
 // Bump VERSION to clear this copy's old caches.
 const PREFIX = "levelup2-";
-const VERSION = `${PREFIX}v1`;
+const VERSION = `${PREFIX}v2`;
 const PREFS = `${PREFIX}prefs`; // the language the site last used; kept across versions
 const PRECACHE = ["offline.html", "i18n-nl.js", "i18n.js", "img/app/icon-192.png", "img/app/badge-96.png"];
 

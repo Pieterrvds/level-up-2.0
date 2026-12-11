@@ -110,7 +110,7 @@
           </div>
           <p class="muted small" data-room-total></p>
           <p class="form-error" role="alert">${esc(st.formError)}</p>
-          <div class="btn-row"><button type="submit" class="btn btn-primary">Add rental ▶</button></div>
+          <div class="btn-row"><button type="submit" class="btn btn-primary">Add rental</button></div>
         </form>
       </section>`;
   }
@@ -134,7 +134,7 @@
           ${r.contact || r.note ? `<small class="muted">${esc([r.contact, r.note].filter(Boolean).join(" · "))}</small>` : ""}</span>
         <span class="room-money"><b>${euro(r.total)}</b> <small class="muted">${r.hours} h × ${euro(r.price)}</small></span>
         <span class="room-acts">
-          <button type="button" class="btn btn-small ${r.paidAt ? "btn-ghost" : "btn-primary"}" data-room-paid="${r.id}" data-on="${r.paidAt ? "0" : "1"}">${r.paidAt ? "Paid ✓" : "Mark paid"}</button>
+          <button type="button" class="btn btn-small ${r.paidAt ? "btn-ghost" : "btn-primary"}" data-room-paid="${r.id}" data-on="${r.paidAt ? "0" : "1"}">${r.paidAt ? `Paid ${ico("check")}` : "Mark paid"}</button>
           ${r.past ? "" : `<button type="button" class="btn btn-small btn-ghost" data-room-cancel="${r.id}" ${r.seriesId ? `data-series="1"` : ""}>Cancel</button>`}
         </span>
       </li>`;
@@ -218,12 +218,12 @@
       if (form.id === "roomForm") {
         st.formError = "";
         const r = await LevelUp.adminRentalAdd(values);
-        LevelUp.toast({ title: r.created === 1 ? "Rental added" : `${r.created} rentals added`, text: r.skipped ? `${r.skipped} week${r.skipped === 1 ? "" : "s"} skipped: the room was not free` : "The room is blocked for those hours", icon: "🔑", tone: "green" });
+        LevelUp.toast({ title: r.created === 1 ? "Rental added" : `${r.created} rentals added`, text: r.skipped ? `${r.skipped} week${r.skipped === 1 ? "" : "s"} skipped: the room was not free` : "The room is blocked for those hours", icon: "key-round", tone: "green" });
         st.draft = null;
       } else {
         st.settingsError = "";
         await LevelUp.adminRoomSettings(values);
-        LevelUp.toast({ title: "Saved", text: "The room's settings are up to date.", icon: "✓", tone: "green" });
+        LevelUp.toast({ title: "Saved", text: "The room's settings are up to date.", icon: "check", tone: "green" });
       }
       st.busy = false;
       await load();
@@ -251,7 +251,7 @@
       else if (all) await LevelUp.adminRentalPaid(all.dataset.roomPaidAll, true, true);
       else {
         const n = await LevelUp.adminRentalCancel(cancel.dataset.roomCancel, series);
-        LevelUp.toast({ title: n === 1 ? "Rental cancelled" : `${n} rentals cancelled`, text: "Those hours are free again", icon: "✕" });
+        LevelUp.toast({ title: n === 1 ? "Rental cancelled" : `${n} rentals cancelled`, text: "Those hours are free again", icon: "x" });
       }
     } catch (err) {
       alert(err.message);

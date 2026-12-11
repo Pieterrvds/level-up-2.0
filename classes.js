@@ -68,7 +68,7 @@ window.LevelUpClasses = (() => {
       const status = c.status === "cancelled" ? `<span class="status-chip declined">Cancelled</span>`
         : c.status === "done" ? `<span class="status-chip completed">Finished</span>`
         : c.canFinish ? `<span class="status-chip pending">To finish</span>`
-        : c.pending ? `<span class="status-chip pending" title="Players see this class once the admin has approved this new kind of training">⏳ Waiting for approval</span>` : "";
+        : c.pending ? `<span class="status-chip pending" title="Players see this class once the admin has approved this new kind of training">${ico("hourglass")} Waiting for approval</span>` : "";
       return `
         <li class="gc-card ${open ? "open" : ""} ${st.editing === c.id ? "gc-editing" : ""} ${c.status}" style="--c:${t?.color || "#7cff6b"}" data-gc="${c.id}">
           <div class="gc-top">
@@ -79,12 +79,12 @@ window.LevelUpClasses = (() => {
               <div class="gc-meter" style="--fill:${fill}%"><span class="gc-bar" aria-hidden="true"><i></i></span>
                 <span><b>${c.taken}</b>/${c.capacity} signed up${c.waitlist ? ` · ${c.waitlist} waitlist` : ""}${c.status === "done" ? ` · ${c.present} present` : ""}${c.unpaid ? ` · <span class="gc-warn">${c.unpaid} to pay (${euro(c.unpaidTotal)})</span>` : ""}</span>
               </div>
-              ${admin && c.refunds?.length ? `<p class="gc-refunds">⚠ Give back by hand: ${c.refunds.map((r) => `${esc(r.name)} ${euro(r.price)} <button type="button" class="link-btn" data-gc-refunded="${r.id}">Done</button>`).join(" · ")}</p>` : ""}
+              ${admin && c.refunds?.length ? `<p class="gc-refunds">${ico("triangle-alert")} Give back by hand: ${c.refunds.map((r) => `${esc(r.name)} ${euro(r.price)} <button type="button" class="link-btn" data-gc-refunded="${r.id}">Done</button>`).join(" · ")}</p>` : ""}
             </div>
             <div class="gc-actions">
-              ${c.status !== "cancelled" ? `<button type="button" class="btn btn-small ${c.canFinish || (started && c.status === "scheduled") ? "btn-primary" : ""}" data-gc-roster="${c.id}" aria-expanded="${open}">${open ? "Close list ▲" : started ? "Tick off ▼" : "Who's coming ▼"}</button>` : ""}
-              ${c.chatId && c.chatOpen ? `<a class="btn btn-small btn-ghost" href="chat.html?t=${encodeURIComponent(c.chatId)}">💬 Chat</a>` : ""}
-              ${c.status === "scheduled" ? `<button type="button" class="btn btn-small btn-ghost" data-gc-edit="${c.id}" aria-expanded="${st.editing === c.id}">✎ Change</button>` : ""}
+              ${c.status !== "cancelled" ? `<button type="button" class="btn btn-small caret ${c.canFinish || (started && c.status === "scheduled") ? "btn-primary" : ""}" data-gc-roster="${c.id}" aria-expanded="${open}">${open ? "Close list" : started ? "Tick off" : "Who's coming"}</button>` : ""}
+              ${c.chatId && c.chatOpen ? `<a class="btn btn-small btn-ghost" href="chat.html?t=${encodeURIComponent(c.chatId)}">${ico("message-circle")} Chat</a>` : ""}
+              ${c.status === "scheduled" ? `<button type="button" class="btn btn-small btn-ghost" data-gc-edit="${c.id}" aria-expanded="${st.editing === c.id}">${ico("pencil")} Change</button>` : ""}
               ${c.status === "scheduled" && !started ? `<button type="button" class="btn btn-small btn-ghost" data-gc-cancel="${c.id}">Cancel</button>` : ""}
             </div>
           </div>
@@ -111,10 +111,10 @@ window.LevelUpClasses = (() => {
             </div>
             ${pays ? `<button type="button" class="gc-pay ${p.payStatus === "paid" ? "paid" : ""}" data-gc-paid="${p.id}" data-paid="${p.payStatus === "paid"}"
                 ${p.payMethod === "online" && p.payStatus === "paid" ? "disabled" : ""} aria-pressed="${p.payStatus === "paid"}">
-                ${p.payStatus === "paid" ? (p.payMethod === "online" ? "Paid online ✓" : "Paid ✓") : `To pay ${euro(p.price)}`}</button>` : `<span class="gc-pay paid">Free</span>`}
+                ${p.payStatus === "paid" ? (p.payMethod === "online" ? `Paid online ${ico("check")}` : `Paid ${ico("check")}`) : `To pay ${euro(p.price)}`}</button>` : `<span class="gc-pay paid">Free</span>`}
             <button type="button" class="gc-check ${present ? "on" : ""}" data-gc-mark="${p.id}" data-present="${present}" aria-pressed="${present}"
               ${canCheck && ["booked", "attended", "no_show", "late_cancel", "awaiting_payment"].includes(p.status) ? "" : "disabled"}
-              aria-label="${esc(p.name)} present">${present ? "✓" : ""}</button>
+              aria-label="${esc(p.name)} present">${present ? ico("check") : ""}</button>
           </li>`;
       };
       const presentCount = people.filter((p) => p.status === "attended").length;
@@ -124,7 +124,7 @@ window.LevelUpClasses = (() => {
           ${people.length ? `<ul class="gc-people">${people.map(row).join("")}</ul>` : `<p class="muted">Nobody signed up yet.</p>`}
           ${waiting.length ? `<p class="gc-sub">Waitlist</p><ul class="gc-people waiting">${waiting.map((p, i) => `
             <li class="gc-person">${LevelUp.avatarHtml({ name: p.name, avatar: p.avatar })}<div class="gc-person-main"><p><b data-no-i18n>${esc(p.name)}</b> <span class="muted">#${i + 1}</span></p></div>
-              <button type="button" class="gc-check" data-gc-mark="${p.id}" data-present="false" ${canCheck ? "" : "disabled"} aria-label="${esc(p.name)} came anyway">＋</button></li>`).join("")}</ul>` : ""}
+              <button type="button" class="gc-check" data-gc-mark="${p.id}" data-present="false" ${canCheck ? "" : "disabled"} aria-label="${esc(p.name)} came anyway">${ico("plus")}</button></li>`).join("")}</ul>` : ""}
           <p class="form-error" role="alert">${esc(st.error)}</p>
           <div class="gc-roster-foot">
             <span class="muted small">${presentCount}/${people.length} present${r.unpaid ? ` · ${r.unpaid} still to pay (${euro(r.unpaidTotal)})` : ""}</span>
@@ -154,7 +154,7 @@ window.LevelUpClasses = (() => {
           ${admin && trainers.length > 1 && (!(st.list || []).length || st.list.some((x) => "coTrainers" in x)) ? `<fieldset class="gc-co"><legend>Also with (optional)</legend>
             ${trainers.map((t) => `<label><input type="checkbox" name="coTrainers" value="${t.id}" ${co.includes(t.id) ? "checked" : ""}> <span data-no-i18n>${esc(t.short)}</span></label>`).join("")}
             <small class="muted">More trainers on one class. The trainer above leads it and gets the fee.</small></fieldset>` : ""}
-          ${d.fromHours ? `<p class="gc-from-hours">↪ <span>These 1:1 hours${d.fromLabel ? ` (<span data-no-i18n>${esc(d.fromLabel)}</span>)` : ""} become a group class: the hours themselves are removed when you plan it.</span></p>` : ""}
+          ${d.fromHours ? `<p class="gc-from-hours">${ico("corner-up-right")} <span>These 1:1 hours${d.fromLabel ? ` (<span data-no-i18n>${esc(d.fromLabel)}</span>)` : ""} become a group class: the hours themselves are removed when you plan it.</span></p>` : ""}
           <datalist id="gcPresets">${[...new Set([...LevelUp.kindChoices().filter((k) => !k.pending).map((k) => k.title), ...PRESETS])].map((p) => `<option value="${esc(p)}">`).join("")}</datalist>
           ${c ? "" : `<div class="new-kind gc-new-kind" data-gc-newkind hidden>
             <p class="new-kind-title">A new kind of training</p>
@@ -182,11 +182,11 @@ window.LevelUpClasses = (() => {
           <label>Note for the players (optional)<input name="note" maxlength="300" placeholder="Bring a towel and water · level: everyone welcome" value="${esc(c?.note || "")}"></label>
           <label class="gc-announce gc-room"><input type="checkbox" name="usesRoom" ${(c ? c.usesRoom !== false : true) ? "checked" : ""}> <span>This class is in the gym room and needs all of it <small class="muted">(untick for a class outside, like a run: the room then stays free for 1:1 sessions)</small></span></label>
           ${c ? `<p class="muted small">${c.taken ? `${c.taken} signed up: they get a message when the day, hour, place, name or trainer changes.` : "Nobody signed up yet."}${admin ? " A new price counts for who signs up from now on." : ""}</p>`
-            : `<label class="gc-announce"><input type="checkbox" name="announce" checked> <span>📣 Tell all members: news behind the bell and a notification, with your note in it</span></label>
+            : `<label class="gc-announce"><input type="checkbox" name="announce" checked> <span>${ico("megaphone")} Tell all members: news behind the bell and a notification, with your note in it</span></label>
           <p class="muted small">Classes with the same name share one group chat (e.g. every "Hyrox" class uses the Hyrox chat).</p>`}
           <p class="form-error" role="alert">${esc(st.error)}</p>
           <div class="btn-row">
-            <button type="submit" class="btn btn-primary">${c ? "Save changes" : "Plan class ▶"}</button>
+            <button type="submit" class="btn btn-primary">${c ? "Save changes" : "Plan class"}</button>
             <button type="button" class="btn btn-ghost btn-small" ${c ? `data-gc-edit="${c.id}"` : "data-gc-new"}>Cancel</button>
           </div>
         </form>`;
@@ -224,10 +224,10 @@ window.LevelUpClasses = (() => {
           ${part === "all" ? finishHtml : ""}
           ${upcoming.length ? `<p class="gc-sub">${later.length ? `The next ${SOON_DAYS} days` : "Upcoming"}</p><ul class="gc-list">${soon.map(classCard).join("")}</ul>`
             : st.creating ? "" : `<p class="muted">No group classes planned. Plan one: players see it on the schedule and sign up right away.</p>`}
-          ${later.length ? `<button type="button" class="btn btn-ghost btn-small history-btn" data-gc-later aria-expanded="${st.showLater}">${st.showLater ? "Hide later classes ▲" : `Later · ${later.length} ▼`}</button>
+          ${later.length ? `<button type="button" class="btn btn-ghost btn-small history-btn caret" data-gc-later aria-expanded="${st.showLater}">${st.showLater ? "Hide later classes" : `Later · ${later.length}`}</button>
             ${st.showLater ? `<ul class="gc-list">${later.map(classCard).join("")}</ul>` : ""}` : ""}
           ${openMoney.length ? `<p class="gc-sub">Money still open</p><ul class="gc-list">${openMoney.map(classCard).join("")}</ul>` : ""}
-          ${past.length ? `<button type="button" class="btn btn-ghost btn-small history-btn" data-gc-past aria-expanded="${st.showPast}">${st.showPast ? "Hide past classes ▲" : `Past classes · ${past.length} ▼`}</button>
+          ${past.length ? `<button type="button" class="btn btn-ghost btn-small history-btn caret" data-gc-past aria-expanded="${st.showPast}">${st.showPast ? "Hide past classes" : `Past classes · ${past.length}`}</button>
             ${st.showPast ? `<ul class="gc-list">${past.map(classCard).join("")}</ul>` : ""}` : ""}`}`;
       el.querySelectorAll("form.gc-form").forEach((form) => {
         form.addEventListener("submit", form.dataset.gcEditForm ? onEdit : onCreate);
@@ -260,7 +260,7 @@ window.LevelUpClasses = (() => {
       try {
         await LevelUp.classUpdate(form.dataset.gcEditForm, { ...Object.fromEntries(new FormData(form)), usesRoom: form.elements.usesRoom.checked,
           ...(admin ? { coTrainers: new FormData(form).getAll("coTrainers") } : {}) });
-        LevelUp.toast({ title: "Class changed", text: "Who signed up got a message if the day, hour or place changed", icon: "✎", tone: "green" });
+        LevelUp.toast({ title: "Class changed", text: "Who signed up got a message if the day, hour or place changed", icon: "pencil", tone: "green" });
         st.editing = null;
         await load();
         LevelUp.refreshCoach();
@@ -287,10 +287,10 @@ window.LevelUpClasses = (() => {
         const r = await LevelUp.classCreate({ ...fields, announce: form.elements.announce.checked, usesRoom: form.elements.usesRoom.checked });
         const n = r.created.length;
         LevelUp.loadTrainingKinds();
-        if (r.pending && n) LevelUp.toast({ title: "Sent for approval", text: "Players see the class once the admin has approved this new kind of training", icon: "⏳" });
+        if (r.pending && n) LevelUp.toast({ title: "Sent for approval", text: "Players see the class once the admin has approved this new kind of training", icon: "hourglass" });
         else LevelUp.toast({ title: n === 1 ? "Class planned" : `${n} classes planned`,
           text: r.skipped ? `${r.skipped} week${r.skipped === 1 ? "" : "s"} skipped (clash or too soon)`
-            : r.announced != null ? `Everyone got the news · ${r.announced} notification${r.announced === 1 ? "" : "s"} sent` : "Players can sign up now", icon: "👥", tone: "green" });
+            : r.announced != null ? `Everyone got the news · ${r.announced} notification${r.announced === 1 ? "" : "s"} sent` : "Players can sign up now", icon: "users", tone: "green" });
         LevelUp.loadPricing();
         if (n && st.draft?.fromHours) { // the 1:1 hours this class came from go
           try { await LevelUp.deleteOpeningHours(st.draft.fromHours); }
@@ -355,7 +355,7 @@ window.LevelUpClasses = (() => {
         const missing = r ? r.people.filter((p) => ["booked", "awaiting_payment"].includes(p.status)).length : 0;
         if (!confirm(missing ? `${missing} ${missing === 1 ? "person isn't" : "people aren't"} ticked off: they count as no-show. Finish the class?` : "Finish the class?")) return;
         await withRoster(LevelUp.classFinish(t.dataset.gcFinish));
-        LevelUp.toast({ title: "Class finished", text: "Your coaching XP is in", icon: "★", tone: "green" });
+        LevelUp.toast({ title: "Class finished", text: "Your coaching XP is in", icon: "star", tone: "green" });
         await load();
         LevelUp.refreshCoach(); // earnings and XP on the page
         return;
@@ -368,7 +368,7 @@ window.LevelUpClasses = (() => {
         const series = later && confirm("Also cancel the next classes of this weekly series?");
         try {
           const r = await LevelUp.classCancel(c.id, reason, series);
-          LevelUp.toast({ title: r.cancelled === 1 ? "Class cancelled" : `${r.cancelled} classes cancelled`, text: "The players got a message", icon: "✕" });
+          LevelUp.toast({ title: r.cancelled === 1 ? "Class cancelled" : `${r.cancelled} classes cancelled`, text: "The players got a message", icon: "x" });
         } catch (err) { alert(err.message); }
         await load();
         LevelUp.refreshCoach();

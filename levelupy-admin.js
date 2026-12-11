@@ -78,7 +78,7 @@
     event.preventDefault();
     if (mascotBusy) return;
     mascotBusy = true;
-    try { mascot = await LevelUp.adminMascotSet(new FormData(event.target).get("email")); mascotError = ""; LevelUp.toast({ title: "Levelupy has his own account", text: "His first post is up", icon: "🎉", tone: "green" }); }
+    try { mascot = await LevelUp.adminMascotSet(new FormData(event.target).get("email")); mascotError = ""; LevelUp.toast({ title: "Levelupy has his own account", text: "His first post is up", icon: "party-popper", tone: "green" }); }
     catch (err) { mascotError = err.message; }
     mascotBusy = false;
     const old = box?.querySelector("#lvAccount");
@@ -93,7 +93,7 @@
     try {
       mascot = what === "post" ? await LevelUp.adminMascotPost() : await LevelUp.adminMascotClear();
       mascotError = "";
-      LevelUp.toast(what === "post" ? { title: "Posted", text: "It's on the start screen of the members", icon: "📸", tone: "green" } : { title: "Stopped", text: "He no longer posts", icon: "✓" });
+      LevelUp.toast(what === "post" ? { title: "Posted", text: "It's on the start screen of the members", icon: "camera", tone: "green" } : { title: "Stopped", text: "He no longer posts", icon: "check" });
     } catch (err) { mascotError = err.message; }
     mascotBusy = false;
     const old = box?.querySelector("#lvAccount");

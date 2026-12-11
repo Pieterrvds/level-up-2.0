@@ -306,8 +306,8 @@
 /* Long panels (reviews, messages to everyone) are closed until you click their title */
 .admin-fold > summary { cursor: pointer; list-style: none; margin-bottom: 0; }
 .admin-fold > summary::-webkit-details-marker { display: none; }
-.admin-fold > summary h2::after { content: " ▸"; color: var(--muted); }
-.admin-fold[open] > summary h2::after { content: " ▾"; }
+.admin-fold > summary h2::after { content: ""; display: inline-block; width: 0.9em; height: 0.9em; margin-left: 6px; vertical-align: -0.1em; color: var(--muted); background: currentColor; -webkit-mask: var(--ico-chevron-right) center / contain no-repeat; mask: var(--ico-chevron-right) center / contain no-repeat; transition: transform 0.18s; }
+.admin-fold[open] > summary h2::after { transform: rotate(90deg); }
 .admin-fold[open] > summary { margin-bottom: 16px; }
 .admin-fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .fold-info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }

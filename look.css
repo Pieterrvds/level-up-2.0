@@ -197,6 +197,7 @@ html[data-theme="light"] {
   --frame: #e1e5de; --shadow: 0 10px 30px rgba(19, 33, 27, 0.10); --shadow-sm: 0 1px 2px rgba(19, 33, 27, 0.06), 0 2px 8px rgba(19, 33, 27, 0.04);
   --photo-o: 0; color-scheme: light;
 }
+html[data-theme="light"] { --ico-check-on-accent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2523ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); --ico-chat-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%252313211b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E"); }
 html[data-theme="light"] body { background: var(--bg) !important; color: var(--text); }
 html[data-theme="light"] /* no photos behind text */
 .view-photo::before,
@@ -268,7 +269,7 @@ html[data-theme="light"] .review-admin-face { color: #ffffff !important; }
 html[data-theme="light"] .day-pill.on { color: #ffffff !important; background: var(--accent) !important; }
 html[data-theme="light"] .day-pill.on * { color: #ffffff !important; }
 html[data-theme="light"] .time-chip.mine::after,
-html[data-theme="light"] .time-chip.done::after { color: var(--accent) !important; background: #ffffff !important; }
+html[data-theme="light"] .time-chip.done::after { background: #ffffff var(--ico-check-dark) center / 11px no-repeat !important; }
 html[data-theme="light"] /* tab groups: a grey track,
 html[data-theme="light"] the chosen tab a white pill (as in LEVEL-UP movement) */
 .auth-tabs,
@@ -364,3 +365,35 @@ html[data-theme="midnight"] input.switch:checked { background: var(--glow) !impo
 html[data-theme="midnight"] input.switch:checked::after { background: #0d0f1a !important; }
 html[data-theme="midnight"] .nav-shop { background: var(--gold) !important; color: #0d0f1a !important; border-color: transparent !important; }
 
+
+/* ===== Icons (icons.js): one set of line icons. An icon takes the size and the colour of the words next to it. ===== */
+:root {
+  --ico-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --ico-chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+  --ico-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --ico-hourglass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 22h14'/%3E%3Cpath d='M5 2h14'/%3E%3Cpath d='M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22'/%3E%3Cpath d='M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2'/%3E%3C/svg%3E");
+  --ico-flame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4'/%3E%3C/svg%3E");
+  /* drawn in a fixed colour, for a small round badge with its own background */
+  --ico-check-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%25230d0f1a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --ico-check-on-accent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%25230d0f1a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --ico-chat-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2523eef0fa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E");
+}
+.ico { display: inline-block; width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.24em; }
+.ico.fill { fill: currentColor; }
+.btn .ico, .tag .ico, .badge .ico { width: 1.15em; height: 1.15em; }
+/* a button that opens and closes something: a small arrow that turns when it is open */
+.caret::after { content: ""; display: inline-block; flex: none; width: 1.1em; height: 1.1em; margin-left: 6px; vertical-align: -0.2em; background: currentColor;
+  -webkit-mask: var(--ico-chevron-down) center / contain no-repeat; mask: var(--ico-chevron-down) center / contain no-repeat; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+.btn.caret::after { margin-left: 0; }
+.caret[aria-expanded="true"]::after, details[open] > summary.caret::after, details[open] > summary .caret::after { transform: rotate(180deg); }
+/* hearts and stars are solid, like the signs they replace; the crown and the cup of the high scores are gold */
+.like-badge .ico, .chat-heart .ico, .mp-heart .ico, .mp-like .ico, .like-total .ico, .hx-heart .ico, .step-no .ico { fill: currentColor; }
+.stars { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; }
+.stars i { display: inline-flex; gap: 2px; }
+.stars .ico, .star-pick .ico { width: 1em; height: 1em; }
+.hs-crown, .hs-star { color: var(--gold); }
+.hs-crown { filter: none !important; }
+.toast-icon { display: grid; place-items: center; }
+.fy-ico, .quest-class-ico, .mp-act-ico, .list-group-icon, .plan-option > i { color: var(--muted); }
+.gc-check .ico { width: 22px; height: 22px; stroke-width: 2.5; }
+.list-hint b .ico { width: 1.1em; height: 1.1em; stroke-width: 3; }

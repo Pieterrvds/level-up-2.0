@@ -122,7 +122,7 @@ document.addEventListener("click", (event) => {
     const next = x.sessions?.[0];
     return `
       <article class="class-card ${x.group ? "class-card-kind" : ""}" data-training="${esc(x.id)}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="${esc(x.title)}: ${esc(tr("more info"))}">
-        <div class="class-media" style="--img:url('${esc(x.img)}')${x.pos ? `; --pos:${x.pos}` : ""}">${x.group ? `<span class="class-flag">👥 Group class</span>` : ""}</div>
+        <div class="class-media" style="--img:url('${esc(x.img)}')${x.pos ? `; --pos:${x.pos}` : ""}">${x.group ? `<span class="class-flag">${ico("users")} Group class</span>` : ""}</div>
         <div class="class-body">
           <div class="class-head"><h3 ${x.group || x.own ? "data-no-i18n" : ""}>${esc(x.title)}</h3><span class="badge">${esc(x.badge)}</span></div>
           ${x.group ? `<p class="class-next">${next
@@ -133,9 +133,9 @@ document.addEventListener("click", (event) => {
           ${who.length ? `<div class="class-coach"><span class="coach-faces">${faces(coaches)}</span><span>Coached by <strong data-no-i18n>${esc(who.join(", ").replace(/, ([^,]*)$/, " & $1"))}</strong></span></div>` : ""}
           <div class="class-actions">
             ${x.group
-              ? `<button type="button" class="btn btn-small btn-primary" data-training-open="${esc(x.id)}">${next ? "Sign up ▶" : "More info ▶"}</button>`
-              : ready(x.trainers).length ? `<a href="#schedule" class="btn btn-small btn-primary" data-book-trainer="${esc(ready(x.trainers).includes(x.trainer) ? x.trainer : ready(x.trainers)[0])}">Book this training ▶</a>`
-              : `<span class="coach-away-note">⏸ <span>Away for now</span></span>`}
+              ? `<button type="button" class="btn btn-small btn-primary" data-training-open="${esc(x.id)}">${next ? "Sign up" : "More info"}</button>`
+              : ready(x.trainers).length ? `<a href="#schedule" class="btn btn-small btn-primary" data-book-trainer="${esc(ready(x.trainers).includes(x.trainer) ? x.trainer : ready(x.trainers)[0])}">Book this training</a>`
+              : `<span class="coach-away-note">${ico("pause")} <span>Away for now</span></span>`}
             <span class="class-more" aria-hidden="true">More info ›</span>
           </div>
         </div>
@@ -148,7 +148,7 @@ document.addEventListener("click", (event) => {
     const tab = (group, id, label, extra = "") => `<button type="button" role="tab" data-class-${group}="${esc(id)}" aria-selected="${state[group] === id}">${extra}${label}</button>`;
     filters.innerHTML = `
       <div class="filter-tabs" role="tablist" aria-label="Kind of training">
-        ${tab("kind", "all", "All")}${tab("kind", "group", "👥 Group classes")}${tab("kind", "personal", "Personal training")}
+        ${tab("kind", "all", "All")}${tab("kind", "group", "Group classes", ico("users"))}${tab("kind", "personal", "Personal training")}
       </div>
       <div class="filter-tabs class-filter-trainers" role="tablist" aria-label="Trainer">
         ${tab("trainer", "all", "All trainers")}${withTraining.map((t) => tab("trainer", t.id, `<span data-no-i18n>${esc(t.short)}</span>`, `<img src="${esc(t.img)}" alt="">`)).join("")}
@@ -166,7 +166,7 @@ document.addEventListener("click", (event) => {
     grid.classList.toggle("collapsed", !state.open);
     toggle.hidden = cards.length <= 3;
     toggle.setAttribute("aria-expanded", String(state.open));
-    toggle.textContent = state.open ? "Show fewer trainings ▲" : `See all ${cards.length} trainings ▼`;
+    toggle.textContent = state.open ? "Show fewer trainings" : `See all ${cards.length} trainings`;
     if (dialog?.open && current) fill(current); // an open window follows (places taken, your own sign-up)
   }
 
@@ -196,7 +196,7 @@ document.addEventListener("click", (event) => {
     dialog.querySelector("#trainingContent").innerHTML = `
       <div class="training-photo" style="--img:url('${esc(x.img)}')${x.pos ? `; --pos:${x.pos}` : ""}"></div>
       <div class="training-body">
-        <p class="section-kicker">${x.group ? "👥 Group class" : "Personal training · 1:1"}</p>
+        <p class="section-kicker">${x.group ? `${ico("users")} Group class` : "Personal training · 1:1"}</p>
         <h2 id="trainingTitle" ${x.group || x.own ? "data-no-i18n" : ""}>${esc(x.title)}</h2>
         <p class="training-about" ${x.ownText ? "data-no-i18n" : ""}>${esc(x.about)}</p>
         ${x.points ? `<ul class="training-points">${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
@@ -214,10 +214,10 @@ document.addEventListener("click", (event) => {
           <h3 class="training-sub">Coming up</h3>
           ${x.sessions.length ? `<ul class="training-dates">${x.sessions.slice(0, 5).map((c) => `
             <li><span><b>${esc(when(c))}</b><small>${c.taken}/${c.capacity} · ${esc(c.location)}</small></span>
-              <button type="button" class="btn btn-small ${c.mine ? "btn-ghost" : "btn-primary"}" data-training-class="${esc(c.id)}">${c.mine ? "You're in ✓" : c.taken >= c.capacity ? "Waitlist ▶" : "Sign up ▶"}</button></li>`).join("")}</ul>`
+              <button type="button" class="btn btn-small ${c.mine ? "btn-ghost" : "btn-primary"}" data-training-class="${esc(c.id)}">${c.mine ? `${ico("check")} You're in` : c.taken >= c.capacity ? "Waitlist" : "Sign up"}</button></li>`).join("")}</ul>`
             : `<p class="muted">No date planned right now. New dates show here and on the schedule, and you get a notification.</p>`}`
-          : ready(x.trainers).length ? `<div class="btn-row"><a href="#schedule" class="btn btn-primary" data-book-trainer="${esc(ready(x.trainers).includes(x.trainer) ? x.trainer : ready(x.trainers)[0])}" data-training-close>Book this training ▶</a></div>`
-          : `<p class="coach-away-note">⏸ <span>Away for now</span></p>`}
+          : ready(x.trainers).length ? `<div class="btn-row"><a href="#schedule" class="btn btn-primary" data-book-trainer="${esc(ready(x.trainers).includes(x.trainer) ? x.trainer : ready(x.trainers)[0])}" data-training-close>Book this training</a></div>`
+          : `<p class="coach-away-note">${ico("pause")} <span>Away for now</span></p>`}
       </div>`;
   }
   function open(id) {
@@ -225,7 +225,7 @@ document.addEventListener("click", (event) => {
       dialog = document.createElement("dialog");
       dialog.className = "auth-dialog training-dialog";
       dialog.setAttribute("aria-labelledby", "trainingTitle");
-      dialog.innerHTML = `<button type="button" class="dialog-close" data-close aria-label="Close">✕</button><div id="trainingContent"></div>`;
+      dialog.innerHTML = `<button type="button" class="dialog-close" data-close aria-label="Close">${ico("x")}</button><div id="trainingContent"></div>`;
       document.body.appendChild(dialog);
       dialog.addEventListener("click", (event) => {
         if (event.target === dialog || event.target.closest("[data-close], [data-training-close]")) { dialog.close(); return; }
@@ -262,12 +262,12 @@ function foldToggle(buttonId, targetId, openText, closedText) {
   button.addEventListener("click", () => {
     const open = target.classList.toggle("open");
     button.setAttribute("aria-expanded", String(open));
-    button.textContent = open ? openText : closedText;
+    (button.querySelector("span") || button).textContent = open ? openText : closedText; // the words; an icon before them stays
   });
 }
-foldToggle("xpToggle", "levels", "Hide the XP table ▲", "How does XP work? ▼");
-foldToggle("mapToggle", "hqMap", "📍 Hide map", "📍 Show map");
-foldToggle("formToggle", "contactForm", "✉ Hide the form ▲", "✉ Send us a message ▼");
+foldToggle("xpToggle", "levels", "Hide the XP table", "How does XP work?");
+foldToggle("mapToggle", "hqMap", "Hide map", "Show map");
+foldToggle("formToggle", "contactForm", "Hide the form", "Send us a message");
 
 // ===== Level 1: the XP table comes alive =====
 // When the table shows (scrolled into view, or opened on a phone) its rows slide in one after the other, the
@@ -281,7 +281,7 @@ foldToggle("formToggle", "contactForm", "✉ Hide the form ▲", "✉ Send us a 
     li.style.setProperty("--i", i);
     const chip = li.querySelector(".xp-chip");
     const plain = /^\+(\d+)$/.exec(chip.textContent.trim());          // "+50": a number that can count up
-    chip.dataset.gain = plain ? `+${plain[1]} XP` : "★";               // what floats up from the chip on its turn
+    chip.dataset.gain = plain ? `+${plain[1]} XP` : "";                // what floats up from the chip on its turn (a number only)
     if (plain) chip.setAttribute("data-no-i18n", "");
     return { chip, to: plain ? Number(plain[1]) : null, i };
   });
@@ -587,7 +587,7 @@ foldToggle("formToggle", "contactForm", "✉ Hide the form ▲", "✉ Send us a 
     if (n === 2) coach()?.classList.add("picked");
     if (n === 3) { el.slot.classList.add("picked"); el.ticket.classList.add("show"); }
     if (n === 5) { board(AFTER, "175"); el.up.classList.add("show"); el.heart.classList.add("show"); }
-    if (n === 6) { el.buy.classList.add("done"); el.buy.textContent = "✓"; el.chip6.classList.add("show"); }
+    if (n === 6) { el.buy.classList.add("done"); el.buy.innerHTML = ico("check"); el.chip6.classList.add("show"); }
     setXp(XP_END[n - 1], true);
   }
   // what happens when, per scene (ms after the scene starts)
@@ -605,7 +605,7 @@ foldToggle("formToggle", "contactForm", "✉ Hide the form ▲", "✉ Send us a 
       at(1150, () => el.up.classList.add("show"));
       at(1500, () => el.heart.classList.add("show"));
     },
-    6: () => { at(60, () => cursor.to(el.buy, 470)); at(560, () => cursor.click(el.buy)); at(670, () => { el.buy.classList.add("done"); el.buy.textContent = "✓"; }); at(820, () => el.chip6.classList.add("show")); at(1180, () => fly(el.chip6, 210)); at(1300, () => mascot.rep()); }
+    6: () => { at(60, () => cursor.to(el.buy, 470)); at(560, () => cursor.click(el.buy)); at(670, () => { el.buy.classList.add("done"); el.buy.innerHTML = ico("check"); }); at(820, () => el.chip6.classList.add("show")); at(1180, () => fly(el.chip6, 210)); at(1300, () => mascot.rep()); }
   };
 
   function stop(keepMascot = false) {
@@ -751,7 +751,7 @@ foldToggle("formToggle", "contactForm", "✉ Hide the form ▲", "✉ Send us a 
 // ---------- Reviews: approved reviews (hidden until there is one) ----------
 // One row of cards; when they don't all fit next to each other it glides to the left like the trainings and
 // the coaches (loopRows below). A review marked as an example says so, and doesn't count in the average.
-const stars = (n) => `<span class="stars" aria-label="${n} out of 5 stars">${"★".repeat(n)}<i>${"★".repeat(5 - n)}</i></span>`;
+const stars = (n) => `<span class="stars" aria-label="${n} out of 5 stars">${ico("star", "fill").repeat(n)}<i>${ico("star", "fill").repeat(5 - n)}</i></span>`;
 let reviewsHtml = "";
 function renderReviews() {
   const section = document.getElementById("reviews");
@@ -818,7 +818,7 @@ function renderFaq() {
 document.addEventListener("levelup:change", renderFaq);
 LevelUp.ready.then(renderFaq);
 
-// ===== Sideways rows with ◀ ▶ buttons (the coaches): one card per click =====
+// ===== Sideways rows with previous/next buttons (the coaches): one card per click =====
 document.querySelectorAll("[data-row-nav]").forEach((nav) => {
   const row = document.querySelector(nav.dataset.rowNav);
   if (!row) return;

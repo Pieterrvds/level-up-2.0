@@ -173,7 +173,6 @@ a { color: inherit; }
 }
 .nav a:hover, .nav a.active { color: var(--text); }
 .nav a.active { border-color: var(--accent-dim); }
-.nav a.active::before { content: '▸ '; color: var(--accent); }
 
 .nav .nav-shop {
   color: #000;
@@ -736,7 +735,7 @@ a { color: inherit; }
 .about-more .section-title { margin-bottom: 14px; }
 .about-points { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; color: var(--muted); }
 .about-points li { position: relative; padding-left: 24px; }
-.about-points li::before { content: "▸"; position: absolute; left: 2px; color: var(--accent); }
+.about-points li::before { content: ""; position: absolute; left: 6px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .about-points b { color: var(--text); }
 @media (max-width: 700px) { /* phones: just the demo under the section label */
   .about-more { display: none; }
@@ -832,7 +831,7 @@ a { color: inherit; }
 .hx-coach { position: relative; display: grid; justify-items: center; gap: 6px; padding: 10px 12px; min-width: 84px; background: var(--inset); border: 2px solid var(--line); border-radius: 14px; }
 .hx-coach img { width: 56px; height: 56px; object-fit: cover; object-position: center 20%; border-radius: 50%; }
 .hx-coach b { font-size: 0.8rem; }
-.hx-coach::after { content: "✓"; position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; color: #000; background: var(--accent); border-radius: 50%; opacity: 0; transform: scale(0.3); transition: opacity 0.15s, transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.hx-coach::after { content: ""; position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; background: var(--accent) var(--ico-check-on-accent) center / 14px no-repeat; border-radius: 50%; opacity: 0; transform: scale(0.3); transition: opacity 0.15s, transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1); }
 .hx-coach.picked { border-color: var(--accent); box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.35); transition: border-color 0.2s, box-shadow 0.3s; }
 .hx-coach.picked::after { opacity: 1; transform: none; }
 
@@ -1089,7 +1088,7 @@ a { color: inherit; }
 .training-about { margin: 0; font-size: 1.02rem; line-height: 1.6; }
 .training-points { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .training-points li { position: relative; padding-left: 22px; color: var(--muted); }
-.training-points li::before { content: "▸"; position: absolute; left: 2px; color: var(--accent); }
+.training-points li::before { content: ""; position: absolute; left: 6px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .training-stats { max-width: 420px; }
 .training-stats li { grid-template-columns: 96px 1fr; }
 .training-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -1420,7 +1419,7 @@ textarea { resize: vertical; min-height: 130px; }
 .board-date { font-family: var(--display); font-size: 0.8rem; line-height: 1.9; font-size-adjust: 0.82; font-size-adjust: cap-height 1.09; font-style: italic; font-weight: 800; }
 .board-col.today .board-head { background: var(--accent-deep); }
 .board-col.today .board-day { color: var(--text); }
-.board-col.today .board-date::after { content: " ●"; color: var(--accent); font-size: 0.5rem; vertical-align: middle; }
+.board-col.today .board-date::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 5px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
 .board-hour {
   display: flex;
   align-items: flex-start;
@@ -2104,7 +2103,7 @@ textarea { resize: vertical; min-height: 130px; }
     position: absolute; top: -8px; right: -6px; display: grid; place-items: center; width: 18px; height: 18px;
     font-size: 0.7rem; font-weight: 800; line-height: 1; text-decoration: none; border: 2px solid var(--bg);
   }
-  .time-chip.mine::after, .time-chip.done::after { content: "✓"; color: #000; background: var(--text); }
+  .time-chip.mine::after, .time-chip.done::after { content: ""; background: var(--text) var(--ico-check-dark) center / 11px no-repeat; }
   .time-chip.requested::after { content: "…"; color: #000; background: var(--gold); }
 }
 
@@ -3510,7 +3509,7 @@ body.fy-open #mpHero { display: none; }
 body.fy-open .lvy-fab { display: none; }
 @media print { .lvy-fab { display: none; } }
 /* the mascot on the start screen says he can be tapped for a chat */
-.fy-mascot.can-chat::after { content: "💬"; position: absolute; right: 6px; bottom: 8px; display: grid; place-items: center; width: 26px; height: 26px; font-size: 0.8rem; background: var(--inset); border: 1px solid var(--level); border-radius: 50%; }
+.fy-mascot.can-chat::after { content: ""; position: absolute; right: 6px; bottom: 8px; width: 26px; height: 26px; background: var(--inset) var(--ico-chat-badge) center / 14px no-repeat; border: 1px solid var(--level); border-radius: 50%; }
 
 /* ---------- A first booking: the three steps at the top of the window ----------
    The step you are on is written out; the others are a number (or a tick when done). */

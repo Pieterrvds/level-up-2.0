@@ -60,7 +60,7 @@ function classState(c) {
 function classBadge(c) {
   const st = classState(c);
   if (st === "cancelled") return "Cancelled";
-  if (st === "class-mine") return c.mine.status === "awaiting_payment" ? "Not paid yet" : "You're in ✓";
+  if (st === "class-mine") return c.mine.status === "awaiting_payment" ? "Not paid yet" : "You're in";
   if (st === "class-wait") return `Waitlist #${c.mine.waitPos}`;
   if (st === "class-done") return "Done";
   if (st === "past") return "Closed";
@@ -73,8 +73,8 @@ function classButton(c, cls = "slot") {
     <button type="button" class="${cls} class-slot ${st}" style="--c:${t?.color || "#7cff6b"};--fill:${Math.min(100, (c.taken / c.capacity) * 100).toFixed(0)}%"
       data-class="${c.id}" aria-label="${esc(c.title)} with ${esc(LevelUp.coachNames(LevelUp.classCoaches(c)))}, ${c.time}, ${c.taken} of ${c.capacity} places, ${classBadge(c)}">
       <span class="slot-time">${c.time}</span>
-      <span class="slot-name">👥 ${esc(c.title)}</span>
-      <span class="slot-state">${classBadge(c)}</span>
+      <span class="slot-name">${ico("users")} ${esc(c.title)}</span>
+      <span class="slot-state">${classBadge(c)}${st === "class-mine" && c.mine.status !== "awaiting_payment" ? ico("check") : ""}</span>
       <i class="class-fill" aria-hidden="true"></i>
     </button>`;
 }
@@ -90,7 +90,7 @@ function rentalBlock(r, hour, past) {
   return `
     <div class="slot taken rental ${r.kind} ${past ? "past" : ""}" title="${r.name ? esc(r.name) : "Room rented out"} · ${rentalSpan(r)}">
       <span class="slot-time">${pad(hour)}:00</span>
-      <span class="slot-name"><span aria-hidden="true">🔑</span> ${rentalName(r)}</span>
+      <span class="slot-name">${ico("key-round")} ${rentalName(r)}</span>
       <span class="slot-state">${rentalWhat(r)} · ${rentalSpan(r)}</span>
     </div>`;
 }
@@ -204,10 +204,10 @@ function renderBoard() {
           itemCount++;
           const { state } = slotState(t, day.key, hour, now);
           if (state !== "past") openCount++;
-          const label = { free: `Book ${t.short}`, requested: "Requested…", mine: "Confirmed ✓", done: "Done ✓", taken: "Booked", past: "Closed" }[state];
+          const label = { free: `Book ${t.short}`, requested: "Requested…", mine: "Confirmed", done: "Done", taken: "Booked", past: "Closed" }[state];
           const what = LevelUp.hourActivity(t.id, day.key, hour); // what this trainer gives in this hour (boxing, yoga …), when set
           const place = LevelUp.hourPlace(t.id, day.key, hour);     // and where; another place than the standard one shows on the hour
-          const away = place !== LevelUp.defaultPlace() ? ` · <span data-no-i18n>📍 ${esc(LevelUp.shortPlace(place))}</span>` : "";
+          const away = place !== LevelUp.defaultPlace() ? ` · <span data-no-i18n>${ico("map-pin")} ${esc(LevelUp.shortPlace(place))}</span>` : "";
           return `
             <button type="button" class="slot ${state === "requested" ? "mine requested" : state}" style="--c:${t.color}"
               data-trainer="${t.id}" data-date="${day.key}" data-hour="${hour}"
@@ -216,7 +216,7 @@ function renderBoard() {
               <span class="slot-time">${pad(hour)}:00</span>
               <span class="slot-name">${esc(t.short)}</span>
               <span class="slot-what">${what ? `<span data-no-i18n>${esc(what)}</span>` : `<span>Personal training</span>`}${away}</span>
-              <span class="slot-state">${state === "free" ? `+${LevelUp.SESSION_XP} XP` : label}</span>
+              <span class="slot-state">${state === "free" ? `+${LevelUp.SESSION_XP} XP` : label}${state === "mine" || state === "done" ? ico("check") : ""}</span>
             </button>`;
         }).join("");
 
@@ -244,7 +244,7 @@ function renderBoard() {
 
   renderWeekList(days, trainers, now, todayKey);
   weekBoard.innerHTML = hourColumn + dayColumns
-    + (anyOpen ? "" : `<p class="board-week-empty">No open hours left this week.${weekOffset < LevelUp.BOOKING_WEEKS_AHEAD - 1 ? " Tap ▶ for next week." : ""}</p>`);
+    + (anyOpen ? "" : `<p class="board-week-empty">No open hours left this week.${weekOffset < LevelUp.BOOKING_WEEKS_AHEAD - 1 ? " Tap the arrow for next week." : ""}</p>`);
   weekBoard.classList.toggle("signed-in", Boolean(player));
 }
 
@@ -274,13 +274,13 @@ function renderWeekList(days, trainers, now, todayKey) {
       return [...byWhat].map(([k, chips]) => { const [what, place] = k.split("\n"); return `
         <div class="list-row" style="--c:${t.color}">
           <span class="list-trainer"><img src="${t.img}" alt="" data-coach="${t.id}"><b>${esc(t.short)}</b>${what ? `<small class="list-what" data-no-i18n>${esc(what)}</small>` : `<small class="list-what">Personal training</small>`}</span>
-          <p class="list-place" data-no-i18n>📍 ${esc(place)}</p>
+          <p class="list-place" data-no-i18n>${ico("map-pin")} ${esc(place)}</p>
           <div class="list-times">${chips}</div>
         </div>`; }).join("");
     }).join("");
     const groupRows = groups.map((g) => `
       <div class="list-row list-group">
-        <span class="list-trainer"><span class="list-group-icon" aria-hidden="true">👥</span><b>Group</b></span>
+        <span class="list-trainer"><span class="list-group-icon" aria-hidden="true">${ico("users")}</span><b>Group</b></span>
         <p class="list-group-text"><b>${timeText(g.start)}</b> ${esc(g.title)}${g.location ? ` · ${esc(g.location)}` : ""}</p>
       </div>`).join("");
     const dayClasses = shownClasses(day.key).filter((c) => classState(c) !== "past");
@@ -290,7 +290,7 @@ function renderWeekList(days, trainers, now, todayKey) {
       </div>`).join("");
     const rentalRows = LevelUp.roomBlocksOn(day.key).filter((r) => LevelUp.slotStart(day.key, r.end - 1).getTime() + 3600e3 > now.getTime()).map((r) => `
       <div class="list-row list-group list-rental">
-        <span class="list-trainer"><span class="list-group-icon" aria-hidden="true">🔑</span><b>Room</b></span>
+        <span class="list-trainer"><span class="list-group-icon" aria-hidden="true">${ico("key-round")}</span><b>Room</b></span>
         <p class="list-group-text"><b>${rentalSpan(r)}</b> ${rentalName(r)} · <span>${rentalWhat(r)}</span></p>
       </div>`).join("");
     if (!rows && !groupRows && !classRows && !rentalRows) return { day, html: "", open: 0 };
@@ -305,7 +305,7 @@ function renderWeekList(days, trainers, now, todayKey) {
   });
   const withContent = blocks.filter((b) => b.html);
   if (!withContent.length) {
-    weekList.innerHTML = `<p class="list-empty">No open hours left this week.${weekOffset < LevelUp.BOOKING_WEEKS_AHEAD - 1 ? " Tap ▶ for next week." : ""}</p>`;
+    weekList.innerHTML = `<p class="list-empty">No open hours left this week.${weekOffset < LevelUp.BOOKING_WEEKS_AHEAD - 1 ? " Tap the arrow for next week." : ""}</p>`;
     return;
   }
   if (!withContent.some((b) => b.day.key === listDay)) listDay = (withContent.find((b) => b.open) || withContent[0]).day.key;
@@ -372,7 +372,7 @@ function renderQuestBoard() {
     return `
     <li>
       <button type="button" class="quest-item quest-class" style="--c:${t?.color || "#7cff6b"}" data-class="${nextClass.id}">
-        <span class="quest-class-ico" aria-hidden="true">👥</span>
+        <span class="quest-class-ico" aria-hidden="true">${ico("users")}</span>
         <span class="quest-info">
           <span class="quest-when">${nextClass.day.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })} · ${nextClass.time}</span>
           <span class="quest-who">${esc(nextClass.title)} · ${classOpenPlaces(nextClass)} place${classOpenPlaces(nextClass) === 1 ? "" : "s"} left</span>
@@ -420,7 +420,7 @@ let firstFlow = false; // a first booking: account, health check, request (the w
 function stepsHtml(now) {
   if (!firstFlow) return "";
   return `<ol class="book-steps" aria-label="Steps">${["Account", "Health check", "Request"].map((label, i) =>
-    `<li class="${i + 1 < now ? "done" : i + 1 === now ? "now" : ""}"${i + 1 === now ? ' aria-current="step"' : ""}><b>${i + 1 < now ? "✓" : i + 1}</b><span>${label}</span></li>`).join("")}</ol>`;
+    `<li class="${i + 1 < now ? "done" : i + 1 === now ? "now" : ""}"${i + 1 === now ? ' aria-current="step"' : ""}><b>${i + 1 < now ? ico("check") : i + 1}</b><span>${label}</span></li>`).join("")}</ol>`;
 }
 function openSlot(slot) {
   pendingSlot = slot;
@@ -442,7 +442,7 @@ function resumeSlot() {
   const start = LevelUp.slotStart ? LevelUp.slotStart(slot.date, slot.hour) : null;
   const taken = LevelUp.findBooking(slot.trainerId, slot.date, slot.hour);
   if ((start && start < new Date()) || (taken && !taken.mine)) {
-    LevelUp.toast({ title: "That hour is gone", text: "Pick another hour in the schedule.", icon: "🕒" });
+    LevelUp.toast({ title: "That hour is gone", text: "Pick another hour in the schedule.", icon: "clock" });
     LevelUp.goView?.("book");
     return;
   }
@@ -478,7 +478,7 @@ function renderBookingDialog(message = "") {
       </div>
     </div>
     <p class="booking-when">${when}</p>
-    <p class="booking-where"><b>${LevelUp.hourActivity(trainerId, date, hour) ? `<span data-no-i18n>${esc(LevelUp.hourActivity(trainerId, date, hour))}</span>` : "Personal training"}</b> · <span data-no-i18n>📍 ${esc(LevelUp.hourPlace(trainerId, date, hour))}</span></p>
+    <p class="booking-where"><b>${LevelUp.hourActivity(trainerId, date, hour) ? `<span data-no-i18n>${esc(LevelUp.hourActivity(trainerId, date, hour))}</span>` : "Personal training"}</b> · <span data-no-i18n>${ico("map-pin")} ${esc(LevelUp.hourPlace(trainerId, date, hour))}</span></p>
     ${booking?.mine ? "" : player
       ? `<p class="booking-price">1 hour with ${esc(trainer.short)}</p>`
       : `<p class="booking-price"><strong>${LevelUp.getPricing().introPrice > 0 ? LevelUp.euro(LevelUp.getPricing().introPrice) : "Free"}</strong> · your first session: 1 hour, 1:1 with ${esc(trainer.short)} · after that <strong>${LevelUp.euro(LevelUp.priceFor(trainerId))}</strong></p>`}`;
@@ -488,7 +488,7 @@ function renderBookingDialog(message = "") {
     const own = LevelUp.playerBookings().find((b) => b.id === booking.id);
     bookingContent.innerHTML = `
       <p class="section-kicker">Your session</p>
-      <h2 class="auth-title" id="bookingTitle">${booking.status === "awaiting_payment" ? "Waiting for payment" : booking.status === "pending" ? "Waiting for confirmation" : "Confirmed ✓"}</h2>
+      <h2 class="auth-title" id="bookingTitle">${booking.status === "awaiting_payment" ? "Waiting for payment" : booking.status === "pending" ? "Waiting for confirmation" : "Confirmed"}</h2>
       ${trainerCard}
       <p class="status-line">${booking.status === "awaiting_payment"
         ? `<span class="status-chip pending">Not paid</span> Finish the payment to send the request to ${esc(trainer.short)}. The hour is held for a few minutes.`
@@ -496,7 +496,7 @@ function renderBookingDialog(message = "") {
         ? `<span class="status-chip pending">Pending</span> ${esc(trainer.short)} still has to confirm this session.`
         : `<span class="status-chip confirmed">Confirmed</span> ${esc(trainer.short)} will reward your +${own?.xp ?? LevelUp.SESSION_XP} XP after the session.`}</p>
       ${own ? `<p class="booking-price">${own.kind === "duo" ? "Duo session" : "1:1 session"} · <strong>${esc(LevelUp.priceLabel(own))}</strong>${LevelUp.payLabel(own) ? ` · ${esc(LevelUp.payLabel(own))}` : ""}</p>` : ""}
-      ${own && LevelUp.canPayOnline(own) ? `<button type="button" class="btn btn-primary btn-block" id="payNow">Pay ${LevelUp.euro(own.price)} online ▶</button>` : ""}
+      ${own && LevelUp.canPayOnline(own) ? `<button type="button" class="btn btn-primary btn-block" id="payNow">Pay ${LevelUp.euro(own.price)} online</button>` : ""}
       ${own?.note ? `<p class="booking-note-view">“${esc(own.note)}”</p>` : ""}
       ${own && LevelUp.isLateCancel(own) ? `<p class="booking-warning">Starts in less than ${LevelUp.FREE_CANCEL_HOURS} hours: cancelling now is charged in full (${LevelUp.euro(own.price)}).</p>` : ""}
       <p class="form-error" role="alert">${esc(message)}</p>
@@ -578,7 +578,7 @@ function renderBookingDialog(message = "") {
         </label>
         <p class="form-error" role="alert">${esc(message)}</p>
         <div class="booking-reward"><span class="xp-chip">+${LevelUp.SESSION_XP} XP</span><span>after the session, rewarded by ${esc(trainer.short)}</span></div>
-        <button type="submit" class="btn btn-primary btn-block" id="bookSubmit">Send booking request ▶</button>
+        <button type="submit" class="btn btn-primary btn-block" id="bookSubmit">Send booking request</button>
       </form>
       <p class="auth-note">Free cancellation up to ${LevelUp.FREE_CANCEL_HOURS} hours before.</p>` : `
       <div class="booking-login">
@@ -632,12 +632,12 @@ function bookingOptions(trainerId) {
   return `
     ${vouchers.length ? `
       <label class="reward-use"><input type="checkbox" name="useReward" checked>
-        <span><strong>🎁 Use a free session</strong>
+        <span><strong>${ico("gift")} Use a free session</strong>
         <small>${vouchers.length === 1 ? "You have 1 free session" : `You have ${vouchers.length} free sessions`} · use by ${LevelUp.shortDate(vouchers[0].expiresAt)} · 1:1 only</small></span></label>` : ""}
     <fieldset class="kind-picker">
       <legend>Session</legend>
       <label class="kind-option"><input type="radio" name="kind" value="solo" checked>
-        <span><strong>1:1</strong><span class="kind-price" data-solo-price>${soloText}</span>${vouchers.length ? `<span class="kind-price" data-solo-free hidden>Free 🎁 <small>your reward</small></span>` : ""}</span></label>
+        <span><strong>1:1</strong><span class="kind-price" data-solo-price>${soloText}</span>${vouchers.length ? `<span class="kind-price" data-solo-free hidden>Free ${ico("gift")} <small>your reward</small></span>` : ""}</span></label>
       <label class="kind-option"><input type="radio" name="kind" value="duo">
         <span><strong>Duo</strong><span class="kind-price">${euro(duo.price)} <small>for the two of you</small></span></span></label>
     </fieldset>`;
@@ -685,10 +685,10 @@ function updateSubmitLabel() {
     free.hidden = !usesReward("solo");
     form.querySelector("[data-solo-price]").hidden = !free.hidden;
   }
-  document.getElementById("bookSubmit").textContent = weekly ? "Send weekly request ▶"
+  document.getElementById("bookSubmit").textContent = weekly ? "Send weekly request"
     : pays && form.elements.pay?.value === "online"
-    ? `Pay ${LevelUp.euro(q.price)} & send request ▶`
-    : usesReward(kind) ? "Book my free session ▶" : "Send booking request ▶";
+    ? `Pay ${LevelUp.euro(q.price)} & send request`
+    : usesReward(kind) ? "Book my free session" : "Send booking request";
 }
 
 bookingDialog.addEventListener("change", (event) => {
@@ -715,7 +715,7 @@ function showPaymentFailed(booked, message) {
     <p class="form-error" role="alert">${esc(message)}</p>
     <p>Your hour is held for a few minutes. Pay at the headquarters (${esc(LevelUp.HQ_ADDRESS)}) instead and your request goes to the trainer right away.</p>
     <div class="btn-row">
-      <button type="button" class="btn btn-primary" id="payHqInstead">Pay at the headquarters instead ▶</button>
+      <button type="button" class="btn btn-primary" id="payHqInstead">Pay at the headquarters instead</button>
       <button type="button" class="btn btn-ghost btn-small" id="retryOnline">Try online again</button>
     </div>`;
   document.getElementById("payHqInstead").addEventListener("click", async (event) => {
@@ -746,7 +746,7 @@ function showBooked(booked) {
     <p class="booking-price">${booked?.priceType === "pack"
       ? "Paid with <strong>1 pack credit</strong>. A declined request gives it back."
       : booked?.priceType === "reward"
-      ? "This is your <strong>free session</strong> 🎁. A declined request gives it back."
+      ? "This is your <strong>free session</strong>. A declined request gives it back."
       : booked?.priceType === "intro" && !(Number(booked.price) > 0)
       ? "<strong>Your first session is free.</strong> <span>Nothing to pay.</span>"
       : `<span>Price:</span> <strong>${esc(LevelUp.priceLabel(booked || { price: LevelUp.priceFor(trainer.id) }))}</strong>. <span>${LevelUp.getPricing().onlinePayments ? `You pay on the spot (${esc(LevelUp.HQ_ADDRESS)}) or online from your profile.` : `You pay on the spot: ${esc(LevelUp.HQ_ADDRESS)}.`}</span>`} <span>Free cancellation up to ${LevelUp.FREE_CANCEL_HOURS} hours before.</span></p>
@@ -824,7 +824,7 @@ function renderClassDialog(message = "") {
       </div>
     </div>
     <p class="booking-when">${dateText} · ${c.time}–${endText}</p>
-    <p class="class-where">📍 ${esc(c.location)}</p>
+    <p class="class-where">${ico("map-pin")} ${esc(c.location)}</p>
     <div class="class-meter" style="--fill:${Math.min(100, (c.taken / c.capacity) * 100).toFixed(0)}%">
       <span class="class-meter-bar" aria-hidden="true"><i></i></span>
       <span class="class-meter-text"><b>${c.taken}</b> of ${c.capacity} places taken${c.waitlist ? ` · ${c.waitlist} on the waitlist` : ""}${left && left <= 3 && st === "class-open" ? ` · <strong>only ${left} left</strong>` : ""}</span>
@@ -844,8 +844,8 @@ function renderClassDialog(message = "") {
   // Your own place: status, pay, chat, sign out
   if (c.mine && !["cancelled"].includes(c.mine.status)) {
     const m = c.mine;
-    const title = { booked: "You're in ✓", awaiting_payment: "Waiting for payment", waitlist: `On the waitlist (#${m.waitPos})`,
-                    attended: "Present ✓", no_show: "Missed", late_cancel: "Signed out late" }[m.status] || "Your place";
+    const title = { booked: "You're in", awaiting_payment: "Waiting for payment", waitlist: `On the waitlist (#${m.waitPos})`,
+                    attended: "Present", no_show: "Missed", late_cancel: "Signed out late" }[m.status] || "Your place";
     const line = {
       booked: `<span class="status-chip confirmed">Signed up</span> See you there! Your +${c.xp} XP comes when ${esc(t?.short || "your trainer")} ticks you off.`,
       awaiting_payment: `<span class="status-chip pending">Not paid</span> Finish the payment to keep your place. It's held for a few minutes.`,
@@ -863,11 +863,11 @@ function renderClassDialog(message = "") {
       ${head}
       <p class="status-line">${line}</p>
       ${LevelUp.classPayLabel(m) ? `<p class="booking-price">${esc(LevelUp.classPayLabel(m))}</p>` : ""}
-      ${LevelUp.canPayClassOnline(c) ? `<button type="button" class="btn btn-primary btn-block" id="payClass">Pay ${euro(m.price)} online ▶</button>` : ""}
+      ${LevelUp.canPayClassOnline(c) ? `<button type="button" class="btn btn-primary btn-block" id="payClass">Pay ${euro(m.price)} online</button>` : ""}
       ${late ? `<p class="booking-warning">Starts in less than ${LevelUp.getPricing().classCancelHours} hours: signing out now is charged in full (${euro(m.price)}).</p>` : ""}
       <p class="form-error" role="alert">${esc(message)}</p>
       <div class="btn-row">
-        ${c.chatId && c.chatOpen && LevelUp.classIn(c) ? `<a class="btn btn-small btn-primary" href="chat.html?t=${encodeURIComponent(c.chatId)}">💬 Group chat</a>` : ""}
+        ${c.chatId && c.chatOpen && LevelUp.classIn(c) ? `<a class="btn btn-small btn-primary" href="chat.html?t=${encodeURIComponent(c.chatId)}">${ico("message-circle")} Group chat</a>` : ""}
         ${!started ? `<a class="btn btn-ghost btn-small" href="${classCalendarLink(c)}" target="_blank" rel="noopener">Add to Google Calendar</a>` : ""}
         ${canLeave ? `<button type="button" class="btn btn-small btn-danger" id="leaveClass">${m.status === "waitlist" ? "Leave the waitlist" : "Sign out"}</button>` : ""}
       </div>`;
@@ -881,7 +881,7 @@ function renderClassDialog(message = "") {
       event.target.disabled = true;
       try {
         const r = await LevelUp.cancelClassSignup(m.id);
-        LevelUp.toast({ title: r.late ? "Signed out (charged)" : m.status === "waitlist" ? "Left the waitlist" : "Signed out", text: c.title, icon: "✓" });
+        LevelUp.toast({ title: r.late ? "Signed out (charged)" : m.status === "waitlist" ? "Left the waitlist" : "Signed out", text: c.title, icon: "check" });
         bookingDialog.close();
       } catch (err) { renderClassDialog(err.message); }
     });
@@ -908,7 +908,7 @@ function renderClassDialog(message = "") {
   }
   if (player.trainerId === c.trainerId) {
     bookingContent.innerHTML = `<p class="section-kicker">Your group class</p><h2 class="auth-title" id="bookingTitle">You lead this class</h2>${head}
-      <a class="btn btn-primary btn-block" href="profile.html#coach">Open the class list ▶</a>`;
+      <a class="btn btn-primary btn-block" href="profile.html#coach">Open the class list</a>`;
     return;
   }
   if (!LevelUp.healthValid()) {
@@ -946,13 +946,13 @@ function renderClassDialog(message = "") {
           <span><strong>Pay at the class</strong><small>Cash or Payconiq to ${esc(t?.short || "your trainer")} when you arrive</small></span></label>
       </fieldset>` : ""}
       <p class="form-error" role="alert">${esc(message)}</p>
-      <button type="submit" class="btn btn-primary btn-block" id="classSubmit">${full ? "Join the waitlist ▶" : online ? `Pay ${euro(c.price)} & sign up ▶` : "Sign up ▶"}</button>
+      <button type="submit" class="btn btn-primary btn-block" id="classSubmit">${full ? "Join the waitlist" : online ? `Pay ${euro(c.price)} & sign up` : "Sign up"}</button>
     </form>
     <p class="auth-note"><span>${c.price > 0 ? `Free sign-out up to ${LevelUp.getPricing().classCancelHours} hours before.` : "Free class: sign out any time before the start."}</span> <span>You get a reminder before it starts, and the class chat opens for everyone who signed up.</span></p>`;
   const form = document.getElementById("classForm");
   form.addEventListener("change", () => {
     const pay = form.elements.pay ? form.querySelector("[name=pay]:checked")?.value : "in_person";
-    document.getElementById("classSubmit").textContent = full ? "Join the waitlist ▶" : pay === "online" ? `Pay ${euro(c.price)} & sign up ▶` : "Sign up ▶";
+    document.getElementById("classSubmit").textContent = full ? "Join the waitlist" : pay === "online" ? `Pay ${euro(c.price)} & sign up` : "Sign up";
   });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -979,14 +979,14 @@ function showClassSignedUp(c) {
   const waiting = c.mine?.status === "waitlist";
   bookingContent.innerHTML = `
     <p class="section-kicker">Group class</p>
-    <h2 class="auth-title" id="bookingTitle">${waiting ? "You're on the waitlist" : "You're in! 🎉"}</h2>
+    <h2 class="auth-title" id="bookingTitle">${waiting ? "You're on the waitlist" : "You're in!"}</h2>
     <p class="booking-when">${esc(c.title)} · ${c.day.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })} · ${c.time}</p>
     <p>${waiting
       ? `<span>Waitlist number <strong>${c.mine.waitPos}</strong>.</span> <span>When a place opens up you're in automatically and get a notification.</span>`
       : `<span>${c.taken} of ${c.capacity} places taken.</span> ${c.price > 0 && c.mine?.payStatus !== "paid" ? `<span>Pay <strong>${LevelUp.euro(c.price)}</strong> at the class.</span>` : ""} <span>You get a reminder before it starts.</span>`}</p>
     ${LevelUp.pushCalloutHtml("Get the reminder and the class chat on this phone.")}
     <div class="btn-row">
-      ${!waiting && c.chatId ? `<a class="btn btn-small btn-primary" href="chat.html?t=${encodeURIComponent(c.chatId)}">💬 Group chat</a>` : ""}
+      ${!waiting && c.chatId ? `<a class="btn btn-small btn-primary" href="chat.html?t=${encodeURIComponent(c.chatId)}">${ico("message-circle")} Group chat</a>` : ""}
       ${!waiting ? `<a class="btn btn-small" href="${classCalendarLink(c)}" target="_blank" rel="noopener">Add to Google Calendar</a>` : ""}
       <button type="button" class="btn btn-ghost btn-small" data-close-dialog>Back to schedule</button>
     </div>`;
@@ -1126,7 +1126,7 @@ function renderTrainerStats() {
         <span class="muted">${s.sessions} session${s.sessions === 1 ? "" : "s"} · ${s.clients} player${s.clients === 1 ? "" : "s"}</span>
       </div>
       <div class="mini-xp wide" aria-hidden="true"><i style="width:${s.pct.toFixed(1)}%"></i></div>
-      <p class="trainer-availability">🕒 ${LevelUp.isReady() ? availabilityText(trainer) : "Loading…"}</p>`;
+      <p class="trainer-availability">${ico("clock")} ${LevelUp.isReady() ? availabilityText(trainer) : "Loading…"}</p>`;
   });
 }
 
@@ -1135,7 +1135,7 @@ document.addEventListener("click", (event) => {
   if (!link) return;
   if (!LevelUp.trainerAvailable(link.dataset.bookTrainer)) { // away: nothing to book
     event.preventDefault();
-    LevelUp.toast({ title: "Away for now", text: `${LevelUp.trainerById(link.dataset.bookTrainer)?.short || "This coach"} takes no bookings at the moment. Pick another coach.`, icon: "⏸" });
+    LevelUp.toast({ title: "Away for now", text: `${LevelUp.trainerById(link.dataset.bookTrainer)?.short || "This coach"} takes no bookings at the moment. Pick another coach.`, icon: "pause" });
     return;
   }
   activeTrainer = link.dataset.bookTrainer;
@@ -1200,7 +1200,7 @@ const HS_TIER_COLORS = ["#5ee6a8", "#5ab0ff", "#b18cff", "#ff9a4d", "#ff6b9d", "
 const ordinal = (n) => (window.LEVELUP_LANG === "nl" ? `${n}e` : `${n}${n % 100 >= 11 && n % 100 <= 13 ? "TH" : ["TH", "ST", "ND", "RD"][n % 10] || "TH"}`);
 
 // Player of the Month: last month's winner of the "This month" board (crowned on the 1st)
-const potmTag = (r) => r.potm ? ` <span class="hs-potm-tag" title="Player of the Month">👑 POTM</span>` : "";
+const potmTag = (r) => r.potm ? ` <span class="hs-potm-tag" title="Player of the Month">${ico("crown")} POTM</span>` : "";
 function renderPotm() {
   const box = document.getElementById("hsPotm");
   const w = LevelUp.getPlayerOfMonth?.();
@@ -1210,7 +1210,7 @@ function renderPotm() {
   const month = new Date(w.month + "T12:00:00").toLocaleDateString("en-GB", { month: "short" });
   box.innerHTML = `
     <span class="hs-potm-av-wrap" data-profile="${esc(w.userId || "")}"><span class="hs-potm-av">${w.avatarUrl ? `<img src="${esc(w.avatarUrl)}" alt="" loading="lazy" decoding="async">` : esc(w.name.trim().charAt(0).toUpperCase())}</span>${LevelUp.likeHtml(w)}</span>
-    <span class="hs-potm-text"><small>👑 Player of the Month</small><b>${esc(w.name)}${w.isMe ? " (you!)" : ""}</b></span>
+    <span class="hs-potm-text"><small>${ico("crown")} Player of the Month</small><b>${esc(w.name)}${w.isMe ? " (you!)" : ""}</b></span>
     <span class="hs-potm-xp">${Number(w.xp).toLocaleString("en-US")} XP<small>in ${esc(month)}</small></span>`;
 }
 
@@ -1256,7 +1256,7 @@ function renderHighScores() {
       const r = top[i];
       return `
         <div class="hs-pod p${i + 1} ${r.isMe ? "me" : ""}" data-profile="${esc(r.userId || "")}" title="${esc(r.name)}">${i === 0 ? HS_CONFETTI : ""}
-          <div class="hs-pod-av ${r.avatarUrl ? "photo" : ""}" style="--m:${HS_MEDALS[i]}">${i === 0 ? `<span class="hs-crown" aria-hidden="true">👑</span>` : ""}${r.avatarUrl ? `<img src="${esc(r.avatarUrl)}" alt="" loading="lazy" decoding="async">` : esc(r.name.trim().charAt(0).toUpperCase())}${LevelUp.likeHtml(r, "big")}</div>
+          <div class="hs-pod-av ${r.avatarUrl ? "photo" : ""}" style="--m:${HS_MEDALS[i]}">${i === 0 ? `<span class="hs-crown" aria-hidden="true">${ico("crown")}</span>` : ""}${r.avatarUrl ? `<img src="${esc(r.avatarUrl)}" alt="" loading="lazy" decoding="async">` : esc(r.name.trim().charAt(0).toUpperCase())}${LevelUp.likeHtml(r, "big")}</div>
           <span class="hs-pod-name">${esc(r.name)}${r.isMe ? ` <span class="hs-you">You</span>` : ""}</span>
           <span class="hs-pod-score">${score(r)}</span>
           <span class="hs-pod-lvl">LVL ${level(r)}</span>
@@ -1267,7 +1267,7 @@ function renderHighScores() {
       const tier = LevelUp.RANKS.indexOf(LevelUp.progress(r.totalXp).rank);
       return `
         <li class="hs-row ${r.isMe ? "me" : ""}" style="--c:${HS_ROW_COLORS[k % HS_ROW_COLORS.length]};--tier:${HS_TIER_COLORS[tier] || HS_TIER_COLORS[0]}">
-          <span class="hs-rank">${r.isMe ? `<b aria-hidden="true">▶</b>` : ""}${ordinal(r.place)}</span>
+          <span class="hs-rank">${r.isMe ? `<b aria-hidden="true">${ico("chevron-right")}</b>` : ""}${ordinal(r.place)}</span>
           <span class="hs-name" data-profile="${esc(r.userId || "")}"><span class="hs-av">${r.avatarUrl ? `<img class="hs-face" src="${esc(r.avatarUrl)}" alt="" loading="lazy" decoding="async">` : `<i aria-hidden="true">${esc(r.name.trim().charAt(0).toUpperCase())}</i>`}${LevelUp.likeHtml(r, "small")}</span><span>${esc(r.name)}</span>${potmTag(r)}${r.isMe ? `<span class="hs-you">You</span>` : ""}</span>
           <span class="hs-lvl">${level(r)}</span>
           <span class="hs-score">${score(r)}</span>
@@ -1289,9 +1289,9 @@ function renderHighScores() {
     msg = hsPeriod === "month" ? "Earn XP this month to get on the board." : "";
   } else {
     const ahead = rows.filter((r) => r.place < me.place).pop();
-    msg = `You're <b>#${me.place}</b>${ahead ? ` · <b>${(ahead.xp - me.xp + 1).toLocaleString("en-US")} XP</b> to pass ${esc(ahead.name)}` : " · You're the champion! 👑"}`;
+    msg = `You're <b>#${me.place}</b>${ahead ? ` · <b>${(ahead.xp - me.xp + 1).toLocaleString("en-US")} XP</b> to pass ${esc(ahead.name)}` : " · You're the champion!"}`;
   }
-  foot.innerHTML = `<span class="hs-next">${msg}</span><a href="#schedule" class="hs-coin">Book a session ▸ +${LevelUp.SESSION_XP} XP</a>`;
+  foot.innerHTML = `<span class="hs-next">${msg}</span><a href="#schedule" class="hs-coin">Book a session +${LevelUp.SESSION_XP} XP</a>`;
 }
 
 document.addEventListener("click", async (event) => {
@@ -1348,7 +1348,7 @@ function renderPriceList() {
     best && { tag: `${best.size}-session pack`, price: euro(best.price), note: `${euro(best.price / best.size)} per session` }
   ].filter(Boolean).map((c) => `
     <li class="price-card${c.featured ? " featured" : ""}"><span class="price-tag">${c.tag}</span><strong>${c.price}</strong><span>${c.note}</span></li>`).join("")
-    + `<li class="price-loyalty"><span aria-hidden="true">🎁</span><span><strong>Loyalty reward:</strong> every ${LevelUp.LOYALTY_SESSIONS} sessions your next 1:1 is free. Plus a free session at the Champion and Legend ranks.</span></li>`;
+    + `<li class="price-loyalty"><span aria-hidden="true">${ico("gift")}</span><span><strong>Loyalty reward:</strong> every ${LevelUp.LOYALTY_SESSIONS} sessions your next 1:1 is free. Plus a free session at the Champion and Legend ranks.</span></li>`;
 }
 renderPriceList();
 document.addEventListener("levelup:change", renderPriceList);

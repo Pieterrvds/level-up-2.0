@@ -132,10 +132,10 @@
     document.title = `${d.name} | LEVEL-UP`;
     const away = Boolean(d.trainerId) && !LevelUp.trainerAvailable(d.trainerId); // a coach who takes no bookings for now
     const chips = [
-      d.place ? `<span>🏆 #${d.place} on the high scores</span>` : "",
-      d.streak ? `<span>🔥 ${d.streak}-week streak</span>` : "",
-      d.potmWins ? `<span>👑 Player of the Month${d.potmWins > 1 ? ` ×${d.potmWins}` : ""}</span>` : "",
-      me && likes ? `<span>♥ ${likes} ${likes === 1 ? "like" : "likes"}</span>` : "",
+      d.place ? `<span>${ico("trophy")} #${d.place} on the high scores</span>` : "",
+      d.streak ? `<span>${ico("flame")} ${d.streak}-week streak</span>` : "",
+      d.potmWins ? `<span>${ico("crown")} Player of the Month${d.potmWins > 1 ? ` ×${d.potmWins}` : ""}</span>` : "",
+      me && likes ? `<span>${ico("heart", "fill")} ${likes} ${likes === 1 ? "like" : "likes"}</span>` : "",
       d.since ? `<span>${d.trainerId ? "Coach" : "Player"} since ${monthYear(d.since)}</span>` : ""
     ].filter(Boolean).join("");
     hero.innerHTML = `
@@ -146,7 +146,7 @@
             <span class="mp-avatar ${photo ? "has-photo" : ""}">${photo ? `<img src="${esc(photo)}" alt="">` : esc(first.charAt(0).toUpperCase())}</span>
             ${d.trainerId ? LevelUp.coachLight(d.trainerId) : ""}
             ${me ? `<label class="avatar-edit-btn" title="${me.avatarUrl ? "Change your photo" : "Add your photo"}">
-              <span aria-hidden="true">📷</span><span class="sr-only">${me.avatarUrl ? "Change your profile photo" : "Add a profile photo"}</span>
+              <span aria-hidden="true">${ico("camera")}</span><span class="sr-only">${me.avatarUrl ? "Change your profile photo" : "Add a profile photo"}</span>
               <input type="file" accept="image/*" data-avatar-input hidden>
             </label>` : ""}
           </div>
@@ -160,13 +160,13 @@
           </div>
           <div class="mp-actions">
             ${me ? `<button type="button" class="btn btn-ghost" data-share-card>Share my card</button>` : `
-              ${d.trainerId ? (away ? `<span class="coach-away-note">⏸ <span>Away for now</span></span>` : `<a class="btn btn-primary" href="#book">Book ${esc(first)} ▸</a>`) : ""}
-              ${d.linked === false || d.mascot ? "" : `<button type="button" class="btn ${d.trainerId ? "btn-ghost" : "btn-primary"}" data-mp-chat>💬 Chat</button>`}
-              ${d.canLike || (!LevelUp.getPlayer() && d.trainerId) ? `<button type="button" class="btn btn-ghost mp-like ${d.liked ? "liked" : ""}" data-mp-like aria-pressed="${Boolean(d.liked)}"><span aria-hidden="true">♥</span> ${d.liked ? "Liked" : "Like"}${likes ? ` · ${likes}` : ""}</button>` : ""}`}
+              ${d.trainerId ? (away ? `<span class="coach-away-note">${ico("pause")} <span>Away for now</span></span>` : `<a class="btn btn-primary" href="#book">Book ${esc(first)}</a>`) : ""}
+              ${d.linked === false || d.mascot ? "" : `<button type="button" class="btn ${d.trainerId ? "btn-ghost" : "btn-primary"}" data-mp-chat>${ico("message-circle")} Chat</button>`}
+              ${d.canLike || (!LevelUp.getPlayer() && d.trainerId) ? `<button type="button" class="btn btn-ghost mp-like ${d.liked ? "liked" : ""}" data-mp-like aria-pressed="${Boolean(d.liked)}"><span aria-hidden="true">${ico("heart")}</span> ${d.liked ? "Liked" : "Like"}${likes ? ` · ${likes}` : ""}</button>` : ""}`}
           </div>
         </div>
       </section>
-      ${d.private ? `<p class="container mp-note">🔒 ${esc(first)} keeps their page private.</p>` : ""}
+      ${d.private ? `<p class="container mp-note">${ico("lock")} ${esc(first)} keeps their page private.</p>` : ""}
       <p class="container form-error" role="alert" id="mpError"></p>`;
     if (me) bindHero();
   }
@@ -182,23 +182,23 @@
       label.classList.add("busy");
       try {
         await LevelUp.uploadAvatar(file);
-        LevelUp.toast({ title: "Photo saved", text: LevelUp.getPlayer()?.trainerId ? "It's on your coach card too." : "Your face is on the high scores now", icon: "📷", tone: "green" });
+        LevelUp.toast({ title: "Photo saved", text: LevelUp.getPlayer()?.trainerId ? "It's on your coach card too." : "Your face is on the high scores now", icon: "camera", tone: "green" });
       } catch (err) {
         label.classList.remove("busy");
-        LevelUp.toast({ title: "Photo not saved", text: err.message, icon: "!" });
+        LevelUp.toast({ title: "Photo not saved", text: err.message, icon: "circle-alert" });
       }
     });
     hero.querySelector("[data-share-card]")?.addEventListener("click", async (event) => {
       const button = event.currentTarget;
       button.disabled = true;
-      try { await LevelUp.shareCard(); } catch (err) { LevelUp.toast({ title: "Card not made", text: err.message, icon: "!" }); }
+      try { await LevelUp.shareCard(); } catch (err) { LevelUp.toast({ title: "Card not made", text: err.message, icon: "circle-alert" }); }
       button.disabled = false;
     });
   }
 
   function classRow(c, coachList) {
     const known = Boolean(LevelUp.classById(c.id));
-    const label = c.mine ? (page.isMe ? "Signed up ✓" : "You're going too ✓") : coachList ? "Sign up →" : "Join too →";
+    const label = c.mine ? `${page.isMe ? "Signed up" : "You're going too"} ${ico("check")}` : `${coachList ? "Sign up" : "Join too"} ${ico("arrow-right")}`;
     const inner = `<b data-no-i18n>${esc(c.title)}</b><span>${when(c.startsAt)}${coachList ? ` · ${c.taken}/${c.capacity}` : ""}</span><small class="${c.mine ? "in" : ""}">${label}</small>`;
     return known ? `<li><button type="button" data-mp-class="${esc(c.id)}">${inner}</button></li>` : `<li><a href="index.html#schedule">${inner}</a></li>`;
   }
@@ -206,11 +206,11 @@
   function activityRow(a) {
     const ach = a.kind === "achievement" ? ACHIEVEMENTS.find((x) => x.id === a.text) : null;
     if (a.kind === "achievement" && !ach) return "";
-    const [icon, text] = a.kind === "class" ? ["👥", `Did <b data-no-i18n>${esc(a.text)}</b>`]
+    const [icon, text] = a.kind === "class" ? ["users", `Did <b data-no-i18n>${esc(a.text)}</b>`]
       : a.kind === "achievement" ? [ach.icon, `Unlocked <b>${esc(ach.title)}</b>`]
-      : a.kind === "photo" ? ["📸", `Posted a photo${a.text ? `: <span data-no-i18n>“${esc(a.text.length > 70 ? `${a.text.slice(0, 70).trim()}…` : a.text)}”</span>` : ""}`]
-      : ["👑", `Player of the Month <b>${esc(a.text)}</b>`];
-    return `<li><span class="mp-act-ico" aria-hidden="true">${icon}</span><span>${text}</span><small>${day(a.date)}</small></li>`;
+      : a.kind === "photo" ? ["camera", `Posted a photo${a.text ? `: <span data-no-i18n>“${esc(a.text.length > 70 ? `${a.text.slice(0, 70).trim()}…` : a.text)}”</span>` : ""}`]
+      : ["crown", `Player of the Month <b>${esc(a.text)}</b>`];
+    return `<li><span class="mp-act-ico" aria-hidden="true">${icoAny(icon, "star")}</span><span>${text}</span><small>${day(a.date)}</small></li>`;
   }
 
   // A post on this page (posts.js draws it): the owner removes their own, the admin any
@@ -240,7 +240,7 @@
             <h2>About ${esc(first)}</h2>
             ${me ? (bioEditing ? `<form class="mypage-bio" data-mp-bio>
               <label class="sr-only" for="bioInput">About me</label>
-              <textarea id="bioInput" name="bio" rows="7" maxlength="${BIO_MAX}" placeholder="e.g. Training for my first Hyrox 💪">${esc(me.bio || "")}</textarea>
+              <textarea id="bioInput" name="bio" rows="7" maxlength="${BIO_MAX}" placeholder="e.g. Training for my first Hyrox">${esc(me.bio || "")}</textarea>
               <div class="mypage-bio-row">
                 <small class="muted"><span data-bio-count>${(me.bio || "").length}</span> / ${BIO_MAX}</small>
                 <span class="mypage-bio-btns">
@@ -252,7 +252,7 @@
             </form>`
               // closed: the text exactly as others read it, with a button to change it
               : `${about ? `<p class="mp-bio" data-no-i18n>${esc(about)}</p>` : `<p class="mp-bio muted">Nothing here yet. Tell others something about yourself.</p>`}
-            <p class="mypage-bio-edit"><button type="button" class="btn btn-small btn-ghost" data-bio-edit>${me.bio ? "✎ Change" : "✎ Write something"}</button>
+            <p class="mypage-bio-edit"><button type="button" class="btn btn-small btn-ghost" data-bio-edit>${ico("pencil")} ${me.bio ? "Change" : "Write something"}</button>
               <small class="muted">This is what others read on your page.</small></p>`)
               : about ? `<p class="mp-bio" data-no-i18n>${esc(about)}</p>` : ""}
             ${tags.length ? `<ul class="team-chips">${tags.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
@@ -284,7 +284,7 @@
 
           ${unlocked.length ? `<section class="panel mp-card">
             <h2>Achievements <small class="muted">${unlocked.length}/${ACHIEVEMENTS.length}</small></h2>
-            <ul class="mp-badges">${unlocked.map((a) => `<li title="${esc(a.desc)}"><span aria-hidden="true">${a.icon}</span><b>${esc(a.title)}</b></li>`).join("")}</ul>
+            <ul class="mp-badges">${unlocked.map((a) => `<li title="${esc(a.desc)}"><span aria-hidden="true">${icoAny(a.icon, "star")}</span><b>${esc(a.title)}</b></li>`).join("")}</ul>
           </section>` : ""}
 
           ${activity ? `<section class="panel mp-card">
@@ -297,7 +297,7 @@
           <h2 class="mp-feed-title">Posts <small class="muted">${me ? `${d.partial ? me.photos.length : photos.length}/30` : photos.length}</small></h2>
           ${me && (d.partial ? me.photos.length : photos.length) < 30 ? `
             <button type="button" class="photo-add mp-photo-add" data-post-new>
-              <span aria-hidden="true">＋</span><span>New post</span>
+              <span aria-hidden="true">${ico("plus")}</span><span>New post</span>
             </button>
             <p class="muted small mp-photo-rules">A few photos with a text: a PR, a run, the squad after class. Your posts also show on the start screen of the other members. Only photos of yourself, or with the OK of who's in it.</p>` : ""}
           ${d.partial ? `<p class="mp-empty">Loading…</p>`
@@ -361,13 +361,13 @@
     const like = t.closest("[data-mp-like]");
     if (like) {
       if (needLogin()) return;
-      if (page.liked) { LevelUp.toast({ title: "Already liked this week", text: `You can like ${page.name} again on Monday.`, icon: "♥", tone: "gold" }); return; }
+      if (page.liked) { LevelUp.toast({ title: "Already liked this week", text: `You can like ${page.name} again on Monday.`, icon: "heart", tone: "gold" }); return; }
       like.disabled = true;
       try {
         const res = await LevelUp.likeMember(page.userId);
         page.liked = true;
         page.likes = Number(res?.likes) || (Number(page.likes) || 0) + 1;
-        LevelUp.toast({ title: "Like sent", text: `${page.name} gets a heart from you ❤️`, icon: "♥", tone: "green" });
+        LevelUp.toast({ title: "Like sent", text: `${page.name} gets a heart from you`, icon: "heart", tone: "green" });
         renderHero();
         renderBody();
       } catch (err) { like.disabled = false; setError(err.message); }
@@ -388,7 +388,7 @@
     form.querySelector(".form-error").textContent = "";
     try {
       await LevelUp.setProfile({ bio: form.elements.bio.value });
-      LevelUp.toast({ title: "Saved", text: "Your page is up to date.", icon: "✓", tone: "green" });
+      LevelUp.toast({ title: "Saved", text: "Your page is up to date.", icon: "check", tone: "green" });
       // close the box: the page now shows the new text, the way others read it
       bioEditing = false;
       if (page?.isMe) { page.bio = LevelUp.getPlayer()?.bio || ""; renderBody(); return; }
@@ -415,10 +415,10 @@
     box.disabled = true;
     try {
       await LevelUp.setProfile({ visible: box.checked });
-      LevelUp.toast({ title: box.checked ? "Your page is visible" : "Your page is private", text: box.checked ? "Other members can open your page." : "Others only see your name and photo.", icon: box.checked ? "👁" : "🔒", tone: "green" });
+      LevelUp.toast({ title: box.checked ? "Your page is visible" : "Your page is private", text: box.checked ? "Other members can open your page." : "Others only see your name and photo.", icon: box.checked ? "eye" : "lock", tone: "green" });
     } catch (err) {
       box.checked = !box.checked;
-      LevelUp.toast({ title: "That didn't work", text: err.message, icon: "!" });
+      LevelUp.toast({ title: "That didn't work", text: err.message, icon: "circle-alert" });
     }
     box.disabled = false;
   });

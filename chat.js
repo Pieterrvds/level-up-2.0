@@ -10,8 +10,8 @@ if (!root) return;
 const EMBED = Boolean(root.closest("[data-v]")); // inside the home page
 const { esc } = LevelUp;
 
-const SEND_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11.5 21 4l-6.5 17-3-7.5z"/><path d="m11.5 13.5 4-4"/></svg>';
-const BACK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>';
+const SEND_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg>';
+const BACK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
 
 const state = {
   threads: null,      // chat_list rows (null = loading)
@@ -30,7 +30,7 @@ const state = {
 // Levelupy, the assistant: the first conversation in the list for who has it (see "Levelupy" in game.js)
 const BOT = LevelUp.ASSISTANT_ID;
 const bot = { on: false, face: "", busy: false, waiting: "" };
-const SEARCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
+const SEARCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>';
 
 // What the address asks for: a conversation (t) or the one with a coach
 const route = () => {
@@ -67,7 +67,7 @@ function listTime(at) {
 
 // The other person's photo: a coach's team photo, else their profile photo or first letter
 function peerAvatar(peer, size = "") {
-  if (peer.group) return `<span class="avatar group-avatar ${peer.team ? "team-avatar" : ""} ${size}" aria-hidden="true">👥</span>`; // team: the coaches' own chat, in gold
+  if (peer.group) return `<span class="avatar group-avatar ${peer.team ? "team-avatar" : ""} ${size}" aria-hidden="true">${ico("users")}</span>`; // team: the coaches' own chat, in gold
   const coach = peer.trainerId ? LevelUp.trainerById(peer.trainerId) : null;
   const photo = peer.avatarUrl || (coach && !coach.dynamic ? coach.img : null); // a coach: the photo of their page, else their card
   if (photo) return `<span class="avatar has-photo ${size}" aria-hidden="true"><img src="${esc(photo)}" alt="" loading="lazy" decoding="async"${coach && size === "head" ? ` data-coach="${esc(coach.id)}"` : ""}></span>`;
@@ -148,7 +148,7 @@ function renderList() {
   const open = state.showArchived || away.some((t) => t.id === state.active?.id);
   const archive = !away.length ? "" : `
     <div class="chat-archive">
-      <button type="button" class="chat-archive-toggle" data-chat-archived aria-expanded="${open}"><span aria-hidden="true">🗄</span> <span>Archived</span> <b>${away.length}</b><i aria-hidden="true">${open ? "▾" : "▸"}</i></button>
+      <button type="button" class="chat-archive-toggle" data-chat-archived aria-expanded="${open}"><span aria-hidden="true">${ico("archive")}</span> <span>Archived</span> <b>${away.length}</b><i aria-hidden="true">${ico(open ? "chevron-down" : "chevron-right")}</i></button>
       ${open ? away.map(rowHtml).join("") : ""}
     </div>`;
   box.innerHTML = LevelUp.pushCalloutHtml("Get a notification on this phone when a message comes in.") + botRowHtml() + rows + startHtml() + archive;
@@ -157,8 +157,8 @@ function renderList() {
 // The "more" menu of an open conversation: put it away (or back) and, for a private one, delete it for yourself
 function menuHtml(t) {
   return `
-    <button type="button" role="menuitem" data-chat-archive><span aria-hidden="true">${t.archived ? "↩" : "🗄"}</span> <span>${t.archived ? "Back to my chats" : "Archive"}</span></button>
-    ${t.group ? "" : `<button type="button" role="menuitem" class="danger" data-chat-remove><span aria-hidden="true">🗑</span> <span>Delete chat</span></button>`}`;
+    <button type="button" role="menuitem" data-chat-archive><span aria-hidden="true">${ico(t.archived ? "corner-up-left" : "archive")}</span> <span>${t.archived ? "Back to my chats" : "Archive"}</span></button>
+    ${t.group ? "" : `<button type="button" role="menuitem" class="danger" data-chat-remove><span aria-hidden="true">${ico("trash-2")}</span> <span>Delete chat</span></button>`}`;
 }
 function closeMenu() {
   const menu = root.querySelector(".chat-menu");
@@ -233,7 +233,7 @@ function startHtml() {
 
 // The bell of a group chat: notifications on or off for yourself
 function muteButton(t) {
-  return `<button type="button" class="chat-tool ${t.muted ? "off" : ""}" data-chat-mute title="${t.muted ? "Notifications are off for this group. Tap to turn them on." : "Turn off notifications for this group"}" aria-pressed="${Boolean(t.muted)}" aria-label="${t.muted ? "Turn on notifications for this group" : "Turn off notifications for this group"}">${t.muted ? "🔕" : "🔔"}</button>`;
+  return `<button type="button" class="chat-tool ${t.muted ? "off" : ""}" data-chat-mute title="${t.muted ? "Notifications are off for this group. Tap to turn them on." : "Turn off notifications for this group"}" aria-pressed="${Boolean(t.muted)}" aria-label="${t.muted ? "Turn on notifications for this group" : "Turn off notifications for this group"}">${ico(t.muted ? "bell-off" : "bell")}</button>`;
 }
 
 function renderThread() {
@@ -264,10 +264,10 @@ function renderThread() {
         </span>
         ${coach && t.side === "client" ? `<a href="index.html#schedule" class="btn btn-small btn-primary chat-book" data-book-link="${esc(coach.id)}">Book</a>` : ""}
         ${t.group ? `${muteButton(t)}
-        ${t.canDelete ? `<button type="button" class="chat-tool" data-chat-delete title="Delete this group chat" aria-label="Delete this group chat">🗑</button>` : ""}
+        ${t.canDelete ? `<button type="button" class="chat-tool" data-chat-delete title="Delete this group chat" aria-label="Delete this group chat">${ico("trash-2")}</button>` : ""}
         <a href="index.html#schedule" class="btn btn-small btn-ghost chat-book">Classes</a>` : ""}
         <span class="chat-more">
-          <button type="button" class="chat-tool" data-chat-menu aria-haspopup="menu" aria-expanded="false" title="More" aria-label="More">⋯</button>
+          <button type="button" class="chat-tool" data-chat-menu aria-haspopup="menu" aria-expanded="false" title="More" aria-label="More">${ico("ellipsis")}</button>
           <span class="chat-menu" role="menu" hidden>${menuHtml(t)}</span>
         </span>
       </header>
@@ -302,9 +302,9 @@ function grow(input) {
 function heartHtml(m) {
   if (m.pending || m.failed || !m.id) return "";
   const n = Number(m.likes) || 0;
-  if (m.mine) return n ? `<span class="chat-heart on" aria-label="${n} like${n === 1 ? "" : "s"}"><span aria-hidden="true">♥</span>${n > 1 ? n : ""}</span>` : "";
+  if (m.mine) return n ? `<span class="chat-heart on" aria-label="${n} like${n === 1 ? "" : "s"}"><span aria-hidden="true">${ico("heart")}</span>${n > 1 ? n : ""}</span>` : "";
   return `<button type="button" class="chat-heart ${m.liked ? "on" : ""} ${n ? "has" : ""}" data-chat-like="${m.id}" aria-pressed="${Boolean(m.liked)}"
-    aria-label="${esc(LevelUp_t(m.liked ? "Unlike this message" : "Like this message"))}"><span aria-hidden="true">♥</span>${n > 1 || (n === 1 && !m.liked) ? n : ""}</button>`;
+    aria-label="${esc(LevelUp_t(m.liked ? "Unlike this message" : "Like this message"))}"><span aria-hidden="true">${ico("heart")}</span>${n > 1 || (n === 1 && !m.liked) ? n : ""}</button>`;
 }
 // Fresh counts for an open chat (the other person liked or took a like back)
 function applyHearts(list) {
@@ -331,7 +331,7 @@ async function likeMessage(id) {
     m.liked = Boolean(r.liked);
   } catch (err) {
     Object.assign(m, before);
-    LevelUp.toast({ title: LevelUp_t("That didn't work"), text: err.message, icon: "!" });
+    LevelUp.toast({ title: LevelUp_t("That didn't work"), text: err.message, icon: "circle-alert" });
   }
   m.liking = false;
   renderMessages();
@@ -344,11 +344,11 @@ function renderMessages() {
   const all = [...state.messages, ...state.pending];
   if (!all.length) {
     if (state.active.group) {
-      list.innerHTML = `<p class="chat-hello">${esc(LevelUp_t("Say hi to the group 👋"))}<br><small>${esc(LevelUp_t("Everyone who joins a class of this group is in this chat, with the trainer. It stays open between classes."))}</small></p>`;
+      list.innerHTML = `<p class="chat-hello">${esc(LevelUp_t("Say hi to the group"))}<br><small>${esc(LevelUp_t("Everyone who joins a class of this group is in this chat, with the trainer. It stays open between classes."))}</small></p>`;
       return;
     }
     const first = peerName(state.active).split(" ")[0];
-    list.innerHTML = `<p class="chat-hello">${esc(LevelUp_t(`Say hi to ${first} 👋`))}<br><small>${esc(LevelUp_t("Only the two of you can read this chat."))}</small></p>`;
+    list.innerHTML = `<p class="chat-hello">${esc(LevelUp_t(`Say hi to ${first}`))}<br><small>${esc(LevelUp_t("Only the two of you can read this chat."))}</small></p>`;
     return;
   }
   const lastMineRead = [...state.messages].reverse().find((m) => m.mine && m.id <= state.active.peerReadId);
@@ -403,7 +403,7 @@ function keepAtEnd(list) {
 // ---------- Levelupy: the conversation with the mascot ----------
 const botAvatar = (size = "") => (bot.face
   ? `<span class="avatar has-photo bot-avatar ${size}" aria-hidden="true"><img src="${bot.face}" alt=""></span>`
-  : `<span class="avatar bot-avatar ${size}" aria-hidden="true">🤸</span>`);
+  : `<span class="avatar bot-avatar ${size}" aria-hidden="true">${ico("activity")}</span>`);
 function botRowHtml() {
   if (!bot.on || state.search.trim().length >= 2) return "";
   return `
@@ -438,7 +438,7 @@ function renderBot(box) {
           <span>The LEVEL-UP mascot · AI assistant</span>
         </div>
         </span>
-        <button type="button" class="chat-tool" data-bot-clear title="Clear this conversation" aria-label="Clear this conversation">🧹</button>
+        <button type="button" class="chat-tool" data-bot-clear title="Clear this conversation" aria-label="Clear this conversation">${ico("brush")}</button>
       </header>
       <div class="chat-messages chat-bot" id="chatMessages" data-no-i18n></div>
       <p class="chat-bot-note" id="chatBotNote" data-no-i18n></p>
@@ -484,7 +484,7 @@ function renderBotMessages() {
     html += `
       <div class="chat-bot-hello">
         ${botAvatar("big")}
-        <p><b>${esc(LevelUp_t(`Hey ${first}! I'm Levelupy 👋`))}</b></p>
+        <p><b>${esc(LevelUp_t(`Hey ${first}! I'm Levelupy`))}</b></p>
         <p>${esc(LevelUp_t("I know my way around LEVEL-UP: the coaches and their hours, the group classes, the shop, and your own sessions and what is still to pay. What can I do for you?"))}</p>
       </div>`;
   }
@@ -493,7 +493,7 @@ function renderBotMessages() {
     const mine = m.role === "user";
     const at = new Date(m.at);
     if (!prev || !sameDay(new Date(prev.at), at)) html += `<p class="chat-day"><span>${esc(LevelUp_t(dayLabel(m.at)))}</span></p>`;
-    const buttons = (m.buttons || []).map((b) => `<button type="button" class="btn btn-small btn-ghost" data-bot-act="${esc(b.action)}" data-bot-arg="${esc(b.arg || "")}">${esc(b.label)} ▸</button>`).join("");
+    const buttons = (m.buttons || []).map((b) => `<button type="button" class="btn btn-small btn-ghost" data-bot-act="${esc(b.action)}" data-bot-arg="${esc(b.arg || "")}">${esc(b.label)}</button>`).join("");
     html += `
       <div class="chat-msg ${mine ? "mine" : "theirs bot"} end">
         <div class="chat-line"><p>${esc(m.body)}</p></div>
@@ -527,7 +527,7 @@ async function askBot(value) {
     await LevelUp.askAssistant(text);
   } catch (err) {
     if (input && !input.value) { input.value = text; grow(input); } // keep the question so it can be sent again
-    LevelUp.toast({ title: "Levelupy", text: err.message, icon: "🤸", tone: "gold" });
+    LevelUp.toast({ title: "Levelupy", text: err.message, icon: "activity", tone: "gold" });
   }
   bot.busy = false;
   bot.waiting = "";
@@ -658,7 +658,7 @@ async function onSend(event) {
     renderMessages();
     if (!input.value) input.value = body; // keep the text so it can be sent again
     grow(input);
-    LevelUp.toast({ title: "Message not sent", text: err.message, icon: "!", tone: "gold" });
+    LevelUp.toast({ title: "Message not sent", text: err.message, icon: "circle-alert", tone: "gold" });
   }
 }
 
@@ -723,7 +723,7 @@ root.addEventListener("click", async (event) => {
     try {
       await LevelUp.chatMute(state.active.id, !state.active.muted);
       state.active.muted = !state.active.muted;
-      LevelUp.toast({ title: state.active.muted ? "Notifications off" : "Notifications on", text: state.active.muted ? "You won't get notifications from this group." : "You get notifications from this group again.", icon: state.active.muted ? "🔕" : "🔔", tone: "green" });
+      LevelUp.toast({ title: state.active.muted ? "Notifications off" : "Notifications on", text: state.active.muted ? "You won't get notifications from this group." : "You get notifications from this group again.", icon: state.active.muted ? "bell-off" : "bell", tone: "green" });
       mute.outerHTML = muteButton(state.active); // the header is only rebuilt when another chat opens
       render();
       LevelUp.refreshChatUnread();
@@ -757,8 +757,8 @@ root.addEventListener("click", async (event) => {
       const row = state.threads?.find((r) => r.id === t.id);
       if (row) row.archived = on;
       LevelUp.toast(on
-        ? { title: "Archived", text: t.group ? "It stays quiet until you take it back." : "It comes back when there is a new message.", icon: "🗄", tone: "green" }
-        : { title: "Back in your chats", text: "", icon: "↩", tone: "green" });
+        ? { title: "Archived", text: t.group ? "It stays quiet until you take it back." : "It comes back when there is a new message.", icon: "archive", tone: "green" }
+        : { title: "Back in your chats", text: "", icon: "corner-up-left", tone: "green" });
       if (on) { state.showArchived = false; closeThread(); } // away: back to the list
       else { root.querySelector(".chat-menu").innerHTML = menuHtml(t); loadList(); }
       LevelUp.refreshChatUnread();
@@ -772,7 +772,7 @@ root.addEventListener("click", async (event) => {
     try {
       await LevelUp.chatDelete(t.id);
       state.threads = (state.threads || []).filter((r) => r.id !== t.id);
-      LevelUp.toast({ title: "Chat deleted", text: "", icon: "🗑", tone: "green" });
+      LevelUp.toast({ title: "Chat deleted", text: "", icon: "trash-2", tone: "green" });
       closeThread();
       LevelUp.refreshChatUnread();
     } catch (err) { alert(err.message); }

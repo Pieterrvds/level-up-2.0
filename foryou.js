@@ -63,7 +63,7 @@
     const el = parts.hello;
     const p = LevelUp.progress(player.xp);
     const first = String(player.name || "").trim().split(/\s+/)[0] || "";
-    el.querySelector(".fy-hi").innerHTML = `${T("Hey {0}", `<span>${esc(first)}</span>`)} 👋`;
+    el.querySelector(".fy-hi").innerHTML = `${T("Hey {0}", `<span>${esc(first)}</span>`)}`;
     const badge = el.querySelector(".rank-badge");
     badge.dataset.tier = String(LevelUp.RANKS.indexOf(p.rank));
     badge.textContent = `LVL ${p.level} · ${p.rank.title}`;
@@ -299,7 +299,7 @@
         said.push(line); if (said.length > 8) said.shift();
         clearTimeout(hideSay);
         hideSay = setTimeout(() => {
-          bubble.textContent = T(line, ...(o.args || [])) + (o.go ? " ▸" : "");
+          bubble.innerHTML = esc(T(line, ...(o.args || []))) + (o.go ? ` ${ico("chevron-right")}` : ""); // the small arrow: tap and he takes you there
           bubble.dataset.help = o.help ? "1" : "";
           bubble.dataset.go = o.go || "";
           bubble.hidden = false;
@@ -360,7 +360,7 @@
         if (DAYS[now.getDay()]) out.push([1.5, DAYS[now.getDay()], {}]);
         const look = LevelUp.mascotLook();
         if (look?.say?.length) {
-          const lines = look.id === "laurel" && look.years === 1 ? ["One year with LEVEL-UP today. Respect! 🏆", look.say[1]] : look.say;
+          const lines = look.id === "laurel" && look.years === 1 ? ["One year with LEVEL-UP today. Respect!", look.say[1]] : look.say;
           out.push([look.why === "season" ? 2.5 : 6, lines, { args: [look.id === "laurel" ? look.years : name] }]);
         }
         // ---- a word for everyone, and an offer to help ----
@@ -374,7 +374,7 @@
         greeted = true;
         const name = String(LevelUp.getPlayer()?.name || "").trim().split(/\s+/)[0] || "", h = new Date().getHours(), look = LevelUp.mascotLook();
         const special = look?.say?.length && look.why && look.why !== "season";
-        if (special) say(look.id === "laurel" && look.years === 1 ? ["One year with LEVEL-UP today. Respect! 🏆"] : look.say, 0, { args: [look.id === "laurel" ? look.years : name] });
+        if (special) say(look.id === "laurel" && look.years === 1 ? ["One year with LEVEL-UP today. Respect!"] : look.say, 0, { args: [look.id === "laurel" ? look.years : name] });
         else say(h < 6 || h >= 22 ? ["Still up, {0}? Sleep is training too."] : h < 11 ? ["Good morning, {0}!", "Good morning, {0}! Early bird gets the gains."] : h < 18 ? ["Hey {0}! Good to see you.", "There you are, {0}!"] : ["Good evening, {0}!", "Hey {0}! Still got energy?"], 0, { args: [name] });
         if (!plan.length && !cur) begin("wave");
         nextSay = performance.now() + 8500; // what is on his mind follows soon
@@ -448,10 +448,10 @@
       if (requests.length) {
         const first = requests[0];
         return `${head("")}
-          <div class="fy-next"><span class="fy-ico" aria-hidden="true">📥</span>
+          <div class="fy-next"><span class="fy-ico" aria-hidden="true">${ico("inbox")}</span>
             <div><b>${requests.length === 1 ? T("1 request is waiting for your answer") : T("{0} requests are waiting for your answer", requests.length)}</b>
             <span>${esc(first.name || "")} · ${esc(dayWord(LevelUp.slotStart(first.date, first.hour)))} · ${String(first.hour).padStart(2, "0")}:00</span></div></div>
-          <div class="fy-acts"><a class="btn btn-small btn-primary" ${tabLink("coach")}>${T("Answer ▸")}</a></div>`;
+          <div class="fy-acts"><a class="btn btn-small btn-primary" ${tabLink("coach")}>${T("Answer")}</a></div>`;
       }
     }
     const sessions = LevelUp.playerBookings()
@@ -470,20 +470,20 @@
       const free = LevelUp.availableVouchers(player).length;
       const intro = player.introEligible && !LevelUp.isTrainer();
       return `${head("")}
-        <div class="fy-next"><span class="fy-ico" aria-hidden="true">${free ? "🎁" : "📅"}</span>
+        <div class="fy-next"><span class="fy-ico" aria-hidden="true">${ico(free ? "gift" : "calendar")}</span>
           <div><b>${free ? T("A free session is waiting for you") : T("Nothing planned yet")}</b>
           <span>${free ? T("Pick an hour with a coach: this one is on us.")
             : intro ? (LevelUp.getPricing().introPrice > 0 ? T("Pick an hour with a coach. Your first session is {0}.", esc(LevelUp.euro(LevelUp.getPricing().introPrice))) : T("Pick an hour with a coach. Your first session is free."))
             : T("Pick an hour with a coach or join a group class.")} <strong class="fy-plus">+${LevelUp.SESSION_XP} XP</strong></span></div></div>
         <div class="fy-acts">
-          <a class="btn btn-small btn-primary" href="${link("schedule")}">${T("▶ Book a session")}</a>
+          <a class="btn btn-small btn-primary" href="${link("schedule")}">${T("Book a session")}</a>
           <a class="btn btn-small btn-ghost" href="${link("team")}">${T("Meet the coaches")}</a>
         </div>`;
     }
     if (next.coach) {
       const b = next.coach;
       return `${head(inWord(next.at))}
-        <div class="fy-next"><span class="fy-ico" aria-hidden="true">🏋️</span>
+        <div class="fy-next"><span class="fy-ico" aria-hidden="true">${ico("dumbbell")}</span>
           <div><b>${esc(dayWord(next.at))} · ${time(next.at)}</b>
           <span>${T("You coach {0}", `<span>${esc(b.name || T("a player"))}</span>`)} · ${T("1 hour")}</span></div></div>
         <div class="fy-acts"><a class="btn btn-small btn-primary" ${tabLink("coach")}>${T("Open your coach tab")}</a></div>`;
@@ -495,12 +495,12 @@
         : c.mine.status === "awaiting_payment" ? T("Not paid yet") : "";
       return `${head(inWord(next.at))}
         <div class="fy-next" style="--c:${esc(t?.color || "")}">
-          ${t?.img ? `<img src="${esc(t.img)}" alt="">` : `<span class="fy-ico" aria-hidden="true">👥</span>`}
+          ${t?.img ? `<img src="${esc(t.img)}" alt="">` : `<span class="fy-ico" aria-hidden="true">${ico("users")}</span>`}
           <div><b>${esc(dayWord(next.at))} · ${esc(c.time)}</b>
-          <span>${t ? T("{0} · with {1}", `👥 ${esc(c.title)}`, esc(t.short)) : `👥 ${esc(c.title)}`} · <strong class="fy-plus">+${c.xp} XP</strong>${state ? ` · ${esc(state)}` : ""}</span></div></div>
+          <span>${t ? T("{0} · with {1}", `${ico("users")} ${esc(c.title)}`, esc(t.short)) : `${ico("users")} ${esc(c.title)}`} · <strong class="fy-plus">+${c.xp} XP</strong>${state ? ` · ${esc(state)}` : ""}</span></div></div>
         <div class="fy-acts">
           <button type="button" class="btn btn-small btn-primary" data-fy-class="${esc(c.id)}">${T("View class")}</button>
-          ${c.chatId && c.chatOpen && c.mine.status !== "waitlist" ? `<a class="btn btn-small btn-ghost" href="chat.html?t=${encodeURIComponent(c.chatId)}">💬 ${T("Group chat")}</a>` : ""}
+          ${c.chatId && c.chatOpen && c.mine.status !== "waitlist" ? `<a class="btn btn-small btn-ghost" href="chat.html?t=${encodeURIComponent(c.chatId)}">${ico("message-circle")} ${T("Group chat")}</a>` : ""}
         </div>`;
     }
     const b = next.booking;
@@ -508,13 +508,13 @@
     const state = b.status === "pending" ? T("Waiting for confirmation") : b.status === "awaiting_payment" ? T("Not paid yet") : "";
     return `${head(inWord(next.at))}
       <div class="fy-next" style="--c:${esc(t?.color || "")}">
-        ${t?.img ? `<img src="${esc(t.img)}" alt="">` : `<span class="fy-ico" aria-hidden="true">📅</span>`}
+        ${t?.img ? `<img src="${esc(t.img)}" alt="">` : `<span class="fy-ico" aria-hidden="true">${ico("calendar")}</span>`}
         <div><b>${esc(dayWord(next.at))} · ${String(b.hour).padStart(2, "0")}:00</b>
         <span>${b.what && b.what !== "Personal training" ? `${esc(b.what)} · ` : ""}${T(b.kind === "duo" ? "Duo session with {0}" : "1:1 with {0}", esc(t?.short || ""))} · ${T("1 hour")} · <strong class="fy-plus">+${LevelUp.SESSION_XP} XP</strong>${state ? ` · ${esc(state)}` : ""}</span>
-        ${b.place ? `<span class="fy-where">📍 ${esc(b.place)}</span>` : ""}</div></div>
+        ${b.place ? `<span class="fy-where">${ico("map-pin")} ${esc(b.place)}</span>` : ""}</div></div>
       <div class="fy-acts">
         <a class="btn btn-small btn-primary" ${tabLink("overview")}>${T("View session")}</a>
-        ${t && t.linked !== false && player.trainerId !== t.id ? `<button type="button" class="btn btn-small btn-ghost" data-chat-trainer="${esc(t.id)}">💬 ${T("Chat with {0}", esc(t.short))}</button>` : ""}
+        ${t && t.linked !== false && player.trainerId !== t.id ? `<button type="button" class="btn btn-small btn-ghost" data-chat-trainer="${esc(t.id)}">${ico("message-circle")} ${T("Chat with {0}", esc(t.short))}</button>` : ""}
       </div>`;
   }
 
@@ -535,12 +535,12 @@
     return `
       <p class="fy-k">${T("Your streak")}</p>
       <div class="fy-streak">
-      <div><p class="fy-big"><span aria-hidden="true">🔥</span> ${weeks} <small>${weeks === 1 ? T("week") : T("weeks")}</small></p>
+      <div><p class="fy-big"><span aria-hidden="true">${ico("flame")}</span> ${weeks} <small>${weeks === 1 ? T("week") : T("weeks")}</small></p>
       <div class="fy-week" aria-hidden="true">${dashes}</div></div>
       <p class="fy-note">${note}</p>
       </div>
       ${c ? `<div class="fy-acts">${c.done
-        ? `<button type="button" class="btn btn-small fy-checked" disabled>${T("Checked in ✓")}</button>`
+        ? `<button type="button" class="btn btn-small fy-checked" disabled>${ico("check")} ${T("Checked in")}</button>`
         : `<button type="button" class="btn btn-small btn-primary" data-fy-checkin>${T("Check in")} · +${c.xp} XP</button>`}</div>
         ${c.done ? `<p class="fy-note fy-again">${T("Next check-in from {0}", esc(next.toLocaleDateString("en-GB", { weekday: "long" })))}</p>` : ""}` : ""}`;
   }
@@ -552,7 +552,7 @@
   let racePeriod = "all";
   function raceHtml(player, data) {
     if (!data) return `<p class="fy-k">${T("Your race")}</p><p class="fy-note">${T("Loading…")}</p>`;
-    const more = `<a class="text-link fy-more" href="${link("scores")}">${T("High scores ▸")}</a>`;
+    const more = `<a class="text-link fy-more" href="${link("scores")}">${T("High scores")} ${ico("chevron-right")}</a>`;
     const board = data.board ? data.board[racePeriod] || data.board.all : { rows: data.race || [], place: (data.race || []).find((r) => r.isMe)?.place ?? null, total: 0 };
     const rows = board.rows || [];
     const sessionXp = Number(data.board?.sessionXp) || LevelUp.SESSION_XP || 75;
@@ -565,7 +565,7 @@
         <div class="fy-lane">
           <p><b>${r.isMe ? T("You") : esc(r.name)}</b><em>${num(r.xp)} XP</em></p>
           <div class="fy-track"><i style="--w:${width(r.xp).toFixed(1)}%"></i></div>
-          ${Number(r.week) > 0 ? `<small class="fy-up">▲ ${T("{0} XP this week", num(r.week))}</small>` : `<small>${T("No XP this week")}</small>`}
+          ${Number(r.week) > 0 ? `<small class="fy-up">${ico("arrow-up")} ${T("{0} XP this week", num(r.week))}</small>` : `<small>${T("No XP this week")}</small>`}
         </div>
       </li>`).join("")}</ol>` : "";
     const tabs = data.board ? `<span class="fy-tabs" role="tablist">
@@ -609,13 +609,13 @@
     const r = player.rewards;
     const open = LevelUp.availableVouchers(player).length;
     const stamped = r.count % r.every;
-    if (open) out.push({ icon: "🎁", title: open === 1 ? T("A free session is ready") : T("{0} free sessions are ready", open), note: T("Book it on the schedule"), have: 1, need: 1, gold: true, href: `href="${link("schedule")}"`, side: T("Book ▸") });
-    out.push({ icon: "🎁", title: T("Free session"), note: r.every - stamped === 1 ? T("1 more session to go") : T("{0} more sessions to go", r.every - stamped),
+    if (open) out.push({ icon: "gift", title: open === 1 ? T("A free session is ready") : T("{0} free sessions are ready", open), note: T("Book it on the schedule"), have: 1, need: 1, gold: true, href: `href="${link("schedule")}"`, side: `${T("Book")} ${ico("chevron-right")}` });
+    out.push({ icon: "gift", title: T("Free session"), note: r.every - stamped === 1 ? T("1 more session to go") : T("{0} more sessions to go", r.every - stamped),
       have: stamped, need: r.every, gold: true, href: tabLink("rewards") });
     const p = LevelUp.progress(player.xp);
     if (p.nextRank) {
       const from = LevelUp.xpForLevel(p.rank.level), to = LevelUp.xpForLevel(p.nextRank.level);
-      out.push({ icon: "⬆", title: T("Rank: {0}", esc(p.nextRank.title)), note: T("LVL {0} · {1} XP to go", p.nextRank.level, num(to - player.xp)),
+      out.push({ icon: "arrow-up", title: T("Rank: {0}", esc(p.nextRank.title)), note: T("LVL {0} · {1} XP to go", p.nextRank.level, num(to - player.xp)),
         have: player.xp - from, need: to - from, side: `LVL ${p.nextRank.level}`, href: tabLink("rewards") });
     }
     const inv = player.inventory || {};
@@ -633,7 +633,7 @@
     };
     LevelUp.ACHIEVEMENTS.filter((a) => !player.achievements[a.id] && progress[a.id]).forEach((a) => {
       const [have, need, href] = progress[a.id];
-      out.push({ icon: "🏅", title: T("Achievement: {0}", esc(T(a.title))), note: `${esc(T(a.desc))} · +${a.xp} XP`, have: Math.min(have, need), need, href, ach: true });
+      out.push({ icon: "medal", title: T("Achievement: {0}", esc(T(a.title))), note: `${esc(T(a.desc))} · +${a.xp} XP`, have: Math.min(have, need), need, href, ach: true });
     });
     // the closest first; a member who is just starting sees the first steps
     return out.map((g, i) => ({ ...g, pct: g.need ? g.have / g.need : 0, i }))
@@ -645,7 +645,7 @@
     return `<p class="fy-k">${close ? T("Almost there") : T("Your next goals")}</p>
       ${list.map((g) => {
         const inner = `
-          <span class="fy-ico" aria-hidden="true">${g.icon}</span>
+          <span class="fy-ico" aria-hidden="true">${icoAny(g.icon, "star")}</span>
           <div><b>${g.title}</b><span class="fy-note">${g.note}</span><div class="fy-bar ${g.gold ? "gold" : ""}"><i style="--w:${Math.round(g.pct * 100)}%"></i></div></div>
           <em>${g.side || `${num(g.have)} / ${num(g.need)}`}</em>`;
         return g.href ? `<a class="fy-goal" ${g.href}>${inner}</a>` : `<div class="fy-goal">${inner}</div>`;
@@ -673,7 +673,7 @@
     const seen = new Set();
     const picks = list.filter((x) => !seen.has(key(x.c.title)) && seen.add(key(x.c.title))).slice(0, 4).sort((a, b) => a.c.start - b.c.start);
     if (picks.length) {
-      return `<p class="fy-k">${T("Picked for you")}${picks.length > 1 ? ` <small class="fy-swipe">${T("swipe ▸")}</small>` : ""}</p>
+      return `<p class="fy-k">${T("Picked for you")}${picks.length > 1 ? ` <small class="fy-swipe">${T("swipe")}</small>` : ""}</p>
         <div class="fy-row">${picks.map(({ c, tag }) => {
           const t = LevelUp.trainerById(c.trainerId);
           return `
@@ -688,13 +688,13 @@
     }
     // no group class planned: the coaches, each with their calendar one tap away
     const coaches = LevelUp.TRAINERS.filter((t) => t.id !== player.trainerId).slice(0, 4);
-    return `<p class="fy-k">${T("Picked for you")}${coaches.length > 1 ? ` <small class="fy-swipe">${T("swipe ▸")}</small>` : ""}</p>
+    return `<p class="fy-k">${T("Picked for you")}${coaches.length > 1 ? ` <small class="fy-swipe">${T("swipe")}</small>` : ""}</p>
       <div class="fy-row">${coaches.map((t) => `
         <article class="fy-class fy-coach" style="--img:url('${esc(t.img)}')">
           ${myCoaches.has(t.id) ? `<span class="fy-tag">${T("Your coach")}</span>` : ""}
           <h3>${esc(t.short)}</h3>
           <p>${esc(T(t.role || "Personal trainer"))}</p>
-          <div class="fy-join"><a class="btn btn-small btn-primary" href="profile.html?trainer=${encodeURIComponent(t.id)}#book">${T("Book {0}", esc(t.short))} ▸</a>
+          <div class="fy-join"><a class="btn btn-small btn-primary" href="profile.html?trainer=${encodeURIComponent(t.id)}#book">${T("Book {0}", esc(t.short))}</a>
             <span class="xp-chip">+${LevelUp.SESSION_XP} XP</span></div>
         </article>`).join("")}</div>`;
   }
@@ -704,10 +704,10 @@
     const posts = (data?.photos || []).slice(0, 6);
     const news = (LevelUp.getNews() || [])[0];
     const newsHtml = news ? `
-      <button type="button" class="fy-news" data-fy-news>${/^[A-Za-z0-9]/.test(news.title || "") ? `<span aria-hidden="true">📣</span>` : ""}<span><b>${esc(T(news.title || ""))}</b><span>${esc(T(news.body || ""))}</span></span></button>` : "";
+      <button type="button" class="fy-news" data-fy-news>${/^[A-Za-z0-9]/.test(news.title || "") ? `<span aria-hidden="true">${ico("megaphone")}</span>` : ""}<span><b>${esc(T(news.title || ""))}</b><span>${esc(T(news.body || ""))}</span></span></button>` : "";
     const empty = !posts.length ? `
       <div class="fy-empty"><p class="fy-note">${T("No posts yet. Be the first to show how you train.")}</p></div>` : "";
-    return `<p class="fy-k">${T("From the club")}<button type="button" class="btn btn-small btn-ghost fy-post-new" data-fy-post>＋ ${T("New post")}</button></p>
+    return `<p class="fy-k">${T("From the club")}<button type="button" class="btn btn-small btn-ghost fy-post-new" data-fy-post>${ico("plus")} ${T("New post")}</button></p>
       ${newsHtml}${empty}
       <div class="fy-posts">${posts.map((ph, i) => LevelUpPosts.cardHtml(ph, { owner: true, remove: ph.mine ? "mine" : "", size: postSize(ph, i, posts) })).join("")}</div>`;
   }
@@ -762,17 +762,17 @@
 
   // A visitor on the phone page: what an account gives, and the way in
   function guestHtml() {
-    const row = (icon, title, text) => `<li><span class="fy-ico" aria-hidden="true">${icon}</span><div><b>${title}</b><span class="fy-note">${text}</span></div></li>`;
+    const row = (icon, title, text) => `<li><span class="fy-ico" aria-hidden="true">${icoAny(icon, "star")}</span><div><b>${title}</b><span class="fy-note">${text}</span></div></li>`;
     return `
       <section class="fy-card fy-guest">
         <p class="fy-k">${T("For you")}</p>
         <h2 class="fy-hi">${T("Your own start screen")}</h2>
         <p class="fy-note">${T("Create your free player and this page becomes yours.")}</p>
         <ul class="fy-perks">
-          ${row("📅", T("Your next step"), T("Your next session or group class, one tap away."))}
-          ${row("🔥", T("Your streak"), T("Check in every week: +25 XP and your streak grows."))}
-          ${row("🏆", T("Your race"), T("See who is just ahead of you on the high scores."))}
-          ${row("🎁", T("Almost there"), T("Free sessions and achievements you are close to."))}
+          ${row("calendar", T("Your next step"), T("Your next session or group class, one tap away."))}
+          ${row("flame", T("Your streak"), T("Check in every week: +25 XP and your streak grows."))}
+          ${row("trophy", T("Your race"), T("See who is just ahead of you on the high scores."))}
+          ${row("gift", T("Almost there"), T("Free sessions and achievements you are close to."))}
         </ul>
         <div class="fy-acts">
           <button type="button" class="btn btn-small btn-primary" data-auth-open="signup">${T("Create your player")}</button>
@@ -830,9 +830,9 @@
     try {
       const r = await LevelUp.checkIn();
       mascot?.cheer();
-      if (!r.xp) LevelUp.toast({ title: T("Already checked in"), text: T("You can check in again on Monday."), icon: "✓", tone: "gold" });
+      if (!r.xp) LevelUp.toast({ title: T("Already checked in"), text: T("You can check in again on Monday."), icon: "check", tone: "gold" });
     } catch (err) {
-      LevelUp.toast({ title: T("Check-in failed"), text: err.message, icon: "!", tone: "gold" });
+      LevelUp.toast({ title: T("Check-in failed"), text: err.message, icon: "circle-alert", tone: "gold" });
       button.disabled = false;
     } finally {
       busy = false;
@@ -860,8 +860,8 @@
     button.disabled = true;
     try {
       await LevelUp.setTrainerAvailable(LevelUp.getPlayer().trainerId, on);
-      LevelUp.toast(on ? { title: "You are active", text: "Players can book you again", icon: "▶", tone: "green" } : { title: "You are away", text: "No new bookings until you switch back on", icon: "⏸" });
-    } catch (err) { LevelUp.toast({ title: "Not changed", text: err.message, icon: "!" }); }
+      LevelUp.toast(on ? { title: "You are active", text: "Players can book you again", icon: "play", tone: "green" } : { title: "You are away", text: "No new bookings until you switch back on", icon: "pause" });
+    } catch (err) { LevelUp.toast({ title: "Not changed", text: err.message, icon: "circle-alert" }); }
     button.disabled = false;
     draw(true);
     if (LevelUp.trainerAvailable(LevelUp.getPlayer().trainerId) === on) mascot?.status(on); // the mascot has something to say about it

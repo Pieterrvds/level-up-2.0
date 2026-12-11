@@ -51,8 +51,8 @@
         <div class="post-body">
           ${post.caption ? `<p class="post-text" data-no-i18n>${esc(post.caption)}</p>` : ""}
           <div class="post-bar">
-            <button type="button" class="mp-heart ${post.liked ? "liked" : ""}" data-post-like aria-pressed="${Boolean(post.liked)}" aria-label="${esc(T(post.liked ? "Unlike this post" : "Like this post"))}"><span aria-hidden="true">♥</span> ${post.likes || ""}</button>
-            <span class="mp-count">💬 ${Number(post.commentCount) || 0}</span>
+            <button type="button" class="mp-heart ${post.liked ? "liked" : ""}" data-post-like aria-pressed="${Boolean(post.liked)}" aria-label="${esc(T(post.liked ? "Unlike this post" : "Like this post"))}"><span aria-hidden="true">${ico("heart")}</span> ${post.likes || ""}</button>
+            <span class="mp-count">${ico("message-circle")} ${Number(post.commentCount) || 0}</span>
             ${owner ? "" : `<small>${day(post.date)}</small>`}
             ${remove ? `<button type="button" class="mp-mod" data-post-remove ${remove === "admin" ? `title="${esc(T("Remove this post (admin)"))}"` : ""}>${T("Remove")}</button>` : ""}
           </div>
@@ -63,7 +63,7 @@
               <div class="mp-c-main">
                 <p><b ${person(c)} data-no-i18n>${esc(c.name)}</b> <span data-no-i18n>${esc(c.body)}</span></p>
                 <p class="mp-c-meta"><small>${ago(c.date)}</small>
-                  <button type="button" class="mp-heart small ${c.liked ? "liked" : ""}" data-post-comment-like aria-pressed="${Boolean(c.liked)}" aria-label="${esc(T(c.liked ? "Unlike this comment" : "Like this comment"))}"><span aria-hidden="true">♥</span> ${c.likes || ""}</button>
+                  <button type="button" class="mp-heart small ${c.liked ? "liked" : ""}" data-post-comment-like aria-pressed="${Boolean(c.liked)}" aria-label="${esc(T(c.liked ? "Unlike this comment" : "Like this comment"))}"><span aria-hidden="true">${ico("heart")}</span> ${c.likes || ""}</button>
                   ${c.canDelete ? `<button type="button" class="mp-mod" data-post-comment-remove>${T("Remove")}</button>` : ""}</p>
               </div>
             </li>`).join("")}</ul>` : ""}
@@ -128,7 +128,7 @@
         return true;
       }
     } catch (err) {
-      LevelUp.toast({ title: "That didn't work", text: err.message, icon: "!" });
+      LevelUp.toast({ title: "That didn't work", text: err.message, icon: "circle-alert" });
       return true;
     }
     return false;
@@ -151,7 +151,7 @@
       store.put(fresh);
     } catch (err) {
       btn.disabled = false;
-      LevelUp.toast({ title: "Comment not sent", text: err.message, icon: "!" });
+      LevelUp.toast({ title: "Comment not sent", text: err.message, icon: "circle-alert" });
     }
     return true;
   }
@@ -179,7 +179,7 @@
     }
     picked = [];
     dialog.innerHTML = `
-      <button type="button" class="dialog-close" data-close aria-label="Close">✕</button>
+      <button type="button" class="dialog-close" data-close aria-label="Close">${ico("x")}</button>
       <p class="section-kicker">Your page</p>
       <h2 class="auth-title" id="postTitle">New post</h2>
       <form class="auth-form" id="postForm">
@@ -190,7 +190,7 @@
         <p class="post-left"><span data-post-left>0</span> / ${MAX_TEXT}</p>
         <p class="muted small">It shows on your page and, for the other members, on their start screen. Only photos of yourself, or with the OK of who's in it. LEVEL-UP can remove a post that doesn't fit.</p>
         <p class="form-error" role="alert"></p>
-        <button type="submit" class="btn btn-primary btn-block" id="postSubmit" disabled>Post ▶</button>
+        <button type="submit" class="btn btn-primary btn-block" id="postSubmit" disabled>Post</button>
       </form>`;
     const form = dialog.querySelector("#postForm");
     form.elements.text.addEventListener("input", () => { dialog.querySelector("[data-post-left]").textContent = form.elements.text.value.length; });
@@ -204,12 +204,12 @@
       try {
         await LevelUp.addPost(picked.map((x) => x.file), form.elements.text.value, (done, all) => { submit.textContent = `${tr("Uploading…")} ${done}/${all}`; });
         dialog.close();
-        LevelUp.toast({ title: "Posted", text: "It's on your page now.", icon: "📸", tone: "green" });
+        LevelUp.toast({ title: "Posted", text: "It's on your page now.", icon: "camera", tone: "green" });
         document.dispatchEvent(new CustomEvent("levelup:posted"));
       } catch (err) {
         error.textContent = err.message;
         submit.disabled = false;
-        submit.textContent = tr("Post ▶");
+        submit.textContent = tr("Post");
       }
     });
     drawPicked();
@@ -218,10 +218,10 @@
   function drawPicked() {
     const box = dialog.querySelector("#postPicks");
     box.innerHTML = `${picked.map((x, i) => `
-      <figure class="post-pick"><img src="${esc(x.url)}" alt=""><button type="button" data-post-drop="${i}" aria-label="Remove this photo">✕</button></figure>`).join("")}
+      <figure class="post-pick"><img src="${esc(x.url)}" alt=""><button type="button" data-post-drop="${i}" aria-label="Remove this photo">${ico("x")}</button></figure>`).join("")}
       ${picked.length < MAX_PHOTOS ? `
         <label class="post-pick post-pick-add">
-          <span aria-hidden="true">＋</span><span>${picked.length ? "Add more" : "Add photos"}</span>
+          <span aria-hidden="true">${ico("plus")}</span><span>${picked.length ? "Add more" : "Add photos"}</span>
           <input type="file" accept="image/*" multiple hidden data-post-files>
         </label>` : ""}
       <p class="post-pick-note muted small">${picked.length ? `${picked.length} / ${MAX_PHOTOS}` : `Up to ${MAX_PHOTOS} photos in one post`}</p>`;

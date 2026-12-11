@@ -82,7 +82,7 @@ window.LevelUpPlanner = (() => {
           const locked = LevelUpHours.lost(opts.bookings(), t.id, rows().filter((x) => x.id !== r.id)).length;
           return `<div class="pl-bar${locked ? " locked" : ""}" data-id="${r.id}" style="--c:${t.chartColor || t.color};${pos(r)}" title="${esc(t.short)} · ${hh(r.start)}–${hh(r.end)}${locked ? " · booked hours are locked" : ""}">
             ${weekly ? `<span class="pl-grip top" data-grip="top"></span>` : ""}
-            <span class="pl-bar-label"><b>${esc(t.short)}</b> ${hh(r.start)}–${hh(r.end)}${r.activity ? ` · ${esc(r.activity)}` : ""}${r.location ? ` · 📍 ${esc(LevelUp.shortPlace(r.location))}` : ""}${r.pending ? " ⏳" : ""}${locked ? " 🔒" : ""}</span>
+            <span class="pl-bar-label"><b>${esc(t.short)}</b> ${hh(r.start)}–${hh(r.end)}${r.activity ? ` · ${esc(r.activity)}` : ""}${r.location ? ` · ${ico("map-pin")} ${esc(LevelUp.shortPlace(r.location))}` : ""}${r.pending ? ` ${ico("hourglass")}` : ""}${locked ? ` ${ico("lock")}` : ""}</span>
             ${weekly ? `<span class="pl-grip bottom" data-grip="bottom"></span>` : ""}
           </div>`;
         }).join("");
@@ -94,7 +94,7 @@ window.LevelUpPlanner = (() => {
             </div>`).join("");
           html += opts.bookings().filter((b) => b.trainerId === t.id && b.date === key && LevelUpHours.isUpcoming(b)).map((b) => `
             <div class="pl-booking" style="--c:${t.chartColor || t.color};top:${(b.hour - range.from) * ROW + 4}px;left:calc(${(index / count) * 100}% + 6px);width:calc(${100 / count}% - 12px)"
-              title="${esc(b.name)} · ${hh(b.hour)} · ${b.status}">🔒 ${esc(b.name)}</div>`).join("");
+              title="${esc(b.name)} · ${hh(b.hour)} · ${b.status}">${ico("lock")} ${esc(b.name)}</div>`).join("");
         }
         return html;
       }).join("");
@@ -122,16 +122,16 @@ window.LevelUpPlanner = (() => {
           </div>
           ${weekly ? "" : `
             <div class="pl-weeknav">
-              <button type="button" class="week-btn" data-pl-week="-1" ${state.week <= 0 ? "disabled" : ""} aria-label="Previous week">◀</button>
+              <button type="button" class="week-btn" data-pl-week="-1" ${state.week <= 0 ? "disabled" : ""} aria-label="Previous week">${ico("chevron-left")}</button>
               <strong>${fmt(dates[0], { day: "numeric", month: "short" })} – ${fmt(dates[6], { day: "numeric", month: "short", year: "numeric" })}</strong>
-              <button type="button" class="week-btn" data-pl-week="1" aria-label="Next week">▶</button>
+              <button type="button" class="week-btn" data-pl-week="1" aria-label="Next week">${ico("chevron-right")}</button>
             </div>`}
           <button type="button" class="btn btn-small btn-ghost" data-pl-list>List view</button>
         </div>
       </div>
       <p class="pl-help muted">${weekly
         ? `Drag in an empty spot to add hours for <strong style="color:${LevelUp.trainerById(state.active)?.chartColor}">${esc(LevelUp.trainerById(state.active)?.short || "")}</strong>${single ? "" : " (pick another trainer above)"}. Drag a bar to move it, drag its top or bottom edge to change the times, click it to edit, delete or copy it.`
-        : `The real week: weekly hours, <span class="pl-key extra">extra hours</span>, <span class="pl-key closed">closed</span> and 🔒 booked sessions. Drag to add extra hours or close hours for <strong style="color:${LevelUp.trainerById(state.active)?.chartColor}">${esc(LevelUp.trainerById(state.active)?.short || "")}</strong>; click a bar to change it.`}</p>
+        : `The real week: weekly hours, <span class="pl-key extra">extra hours</span>, <span class="pl-key closed">closed</span> and booked sessions. Drag to add extra hours or close hours for <strong style="color:${LevelUp.trainerById(state.active)?.chartColor}">${esc(LevelUp.trainerById(state.active)?.short || "")}</strong>; click a bar to change it.`}</p>
       <div class="pl-grid" style="--row:${ROW}px">
         <div class="pl-head pl-corner"></div>
         ${DOW.map((dow, col) => `<div class="pl-head${!weekly && LevelUp.dateKey(dates[col]) === todayKey ? " today" : ""}">${DAYS[col]}${weekly ? "" : ` <span>${dates[col].getDate()}/${dates[col].getMonth() + 1}</span>`}</div>`).join("")}
@@ -150,7 +150,7 @@ window.LevelUpPlanner = (() => {
   // ---------- popover (edit / delete / copy, or a new block in a specific week) ----------
   function openPopover(html, x, y) {
     const pop = host.querySelector(".pl-popover");
-    pop.innerHTML = `<button type="button" class="dialog-close" data-pl-close aria-label="Close">✕</button>${html}`;
+    pop.innerHTML = `<button type="button" class="dialog-close" data-pl-close aria-label="Close">${ico("x")}</button>${html}`;
     pop.hidden = false;
     const box = host.getBoundingClientRect();
     pop.style.left = `${Math.min(Math.max(8, x - box.left), box.width - 330)}px`;
@@ -223,7 +223,7 @@ ${whatField(r)}
       if (!given.fresh) return false;
       await LevelUp.loadTrainingKinds();
       const waits = (LevelUp.getTrainingKinds() || []).some((k) => k.status === "pending" && k.key === LevelUp.kindKey(given.activity));
-      if (waits) LevelUp.toast({ title: "Sent for approval", text: "Players see these hours once the admin has approved the new training", icon: "⏳" });
+      if (waits) LevelUp.toast({ title: "Sent for approval", text: "Players see these hours once the admin has approved the new training", icon: "hourglass" });
       rerender();
       return waits;
     };
@@ -235,7 +235,7 @@ ${whatField(r)}
       closePopover();
       if (await save(entry)) {
         for (const d of copies) await save({ trainerId: entry.trainerId, weekday: d, start: entry.start, end: entry.end, activity: entry.activity, location: entry.location });
-        if (!(await told())) LevelUp.toast({ title: "Hours saved", text: copies.length ? `Also copied to ${copies.length} other day${copies.length === 1 ? "" : "s"}` : "The schedule is updated", icon: "🕒", tone: "green" });
+        if (!(await told())) LevelUp.toast({ title: "Hours saved", text: copies.length ? `Also copied to ${copies.length} other day${copies.length === 1 ? "" : "s"}` : "The schedule is updated", icon: "clock", tone: "green" });
       }
     } else {
       const trainerId = old?.trainerId || form.dataset.trainer;
@@ -243,7 +243,7 @@ ${whatField(r)}
       if (entry.end <= entry.start) { alert("The end time must be after the start time."); return; }
       if (!check(trainerId, [...rows().filter((r) => r.id !== id), entry])) return;
       closePopover();
-      if (await save(entry) && !(await told())) LevelUp.toast({ title: entry.kind === "closed" ? "Closed" : "Extra hours saved", text: "The schedule is updated", icon: "🕒", tone: "green" });
+      if (await save(entry) && !(await told())) LevelUp.toast({ title: entry.kind === "closed" ? "Closed" : "Extra hours saved", text: "The schedule is updated", icon: "clock", tone: "green" });
     }
   }
 
