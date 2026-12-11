@@ -175,7 +175,7 @@ function searchHtml() {
     <button type="button" class="chat-row chat-row-new" data-user="${esc(r.userId)}">
       ${peerAvatar(r)}
       <span class="chat-row-main"><span class="chat-row-top"><b data-no-i18n>${esc(peerName(r))}</b></span><span class="chat-row-last"><em>${esc(peerRole(r))}</em></span></span>
-      <span class="chat-row-plus" aria-hidden="true">›</span>
+      <span class="chat-row-plus" aria-hidden="true">${ico("chevron-right")}</span>
     </button>`).join("");
 }
 
@@ -413,7 +413,7 @@ function botRowHtml() {
         <span class="chat-row-top"><b data-no-i18n>Levelupy <i class="chat-bot-tag">AI</i></b></span>
         <span class="chat-row-last"><em>Your guide at LEVEL-UP: ask me anything</em></span>
       </span>
-      <span class="chat-row-plus" aria-hidden="true">›</span>
+      <span class="chat-row-plus" aria-hidden="true">${ico("chevron-right")}</span>
     </a>`;
 }
 // Is Levelupy there for this member? Then he gets his row, with his face in the colour of your rank

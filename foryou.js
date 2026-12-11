@@ -585,7 +585,7 @@
     }
     const meRow = rows[i], above = rows[i - 1], below = rows[i + 1];
     const sessions = (gap) => { const n = Math.max(1, Math.ceil(gap / sessionXp)); return n === 1 ? T("1 session") : T("{0} sessions", n); };
-    let note = T("You're the first on the board. Keep going!");
+    let note = T("You're the first on the board. Keep going.");
     if (above) note = above.xp > meRow.xp
       ? T("{0} to go and you pass {1}: that's {2}.", `<b>${num(above.xp - meRow.xp + 1)} XP</b>`, `<span>${esc(above.name)}</span>`, `<b>${sessions(above.xp - meRow.xp + 1)}</b>`)
       : T("You're level with {0}: your next XP puts you ahead.", `<span>${esc(above.name)}</span>`);

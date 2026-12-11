@@ -28,8 +28,8 @@
 /* The photo and the name sit half over the cover; level, XP and the buttons come under its edge */
 .mp-hero-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px 24px; align-items: start; margin-top: -64px; }
 .mp-avatar {
-  position: relative; width: 148px; height: 148px; display: grid; place-items: center; overflow: hidden; border-radius: 22px;
-  font: 700 3.4rem/1 var(--sans); color: #000; background: var(--tier);
+  position: relative; width: 148px; height: 148px; display: grid; place-items: center; overflow: hidden; border-radius: 24px;
+  font: 600 3.5rem/1 var(--sans); color: #000; background: var(--tier);
   border: 4px solid var(--bg); box-shadow: 0 0 0 3px var(--tier), var(--shadow);
 }
 .mp-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -37,20 +37,20 @@
 .mp-avatar-wrap .avatar-edit-btn { right: -8px; bottom: -8px; z-index: 1; }
 .mp-id { min-width: 0; padding-bottom: 4px; }
 .mp-name { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
-.mp-kicker { margin: 0 0 2px; font-size: 0.8rem; font-weight: 700; color: #fff; }
-.mp-name { margin: 0 0 14px; font-family: var(--sans); font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; }
+.mp-kicker { margin: 0 0 2px; font-size: 0.8125rem; font-weight: 600; color: #fff; }
+.mp-name { margin: 0 0 14px; font-family: var(--sans); font-size: clamp(1.75rem, 4.5vw, 3rem); font-weight: 600; line-height: 1.05; overflow-wrap: anywhere; }
 .mp-rank { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 8px; }
-.mp-rank b { font-family: var(--sans); font-size: 1.1rem; }
+.mp-rank b { font-family: var(--sans); font-size: 1.125rem; }
 .mp-xp-bar { max-width: 420px; }
-.mp-xp-bar i { background: linear-gradient(90deg, color-mix(in srgb, var(--tier) 60%, #000), var(--tier)); box-shadow: 0 0 12px color-mix(in srgb, var(--tier) 45%, transparent); }
-.mp-xp { margin: 6px 0 10px; font-size: 0.84rem; color: var(--muted); }
+.mp-xp-bar i { background: linear-gradient(90deg, color-mix(in srgb, var(--tier) 60%, #000), var(--tier)); }
+.mp-xp { margin: 6px 0 10px; font-size: 0.8125rem; color: var(--muted); }
 .mp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
-.mp-chips span { padding: 5px 11px; font-size: 0.8rem; font-weight: 600; background: var(--panel); border: 1px solid var(--line); border-radius: 99px; white-space: nowrap; }
+.mp-chips span { padding: 4px 12px; font-size: 0.8125rem; font-weight: 600; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
 .mp-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-self: end; padding-bottom: 6px; }
 .mp-like > span { color: var(--heart); }
 .mp-like.liked { color: var(--bg); background: var(--heart); border-color: var(--heart); }
 .mp-like.liked > span { color: var(--bg); }
-.mp-note { margin-top: 4px; margin-bottom: 0; padding: 10px 14px; font-size: 0.92rem; background: var(--panel); border-left: 4px solid var(--gold); }
+.mp-note { margin-top: 4px; margin-bottom: 0; padding: 10px 14px; font-size: 0.9375rem; background: var(--panel); border-left: 4px solid var(--gold); }
 #mpError:empty { display: none; }
 
 /* ---------- Your own page: the tabs of your account (only you see them) ---------- */
@@ -67,8 +67,8 @@
 .mp-card .mypage-bio textarea { width: 100%; resize: vertical; font-size: 1rem; line-height: 1.5; }
 .mp-card .mypage-bio-row { align-items: center; justify-content: space-between; }
 .mp-card .mypage-bio .form-error:empty { display: none; }
-.mp-photo-add { aspect-ratio: auto; grid-auto-flow: column; gap: 10px; align-items: center; padding: 20px; border-radius: 14px; font-weight: 700; }
-.mp-photo-add > span:first-child { font-size: 1.6rem; }
+.mp-photo-add { aspect-ratio: auto; grid-auto-flow: column; gap: 10px; align-items: center; padding: 20px; border-radius: 12px; font-weight: 600; }
+.mp-photo-add > span:first-child { font-size: 1.5rem; }
 .mp-photo-rules { margin: -8px 0 0; }
 
 /* ---------- A coach's calendar ---------- */
@@ -78,19 +78,19 @@
 /* ---------- Below: about, numbers, classes, achievements, activity | photos ---------- */
 .mp-grid { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 24px; align-items: start; padding-top: 28px; padding-bottom: 64px; }
 .mp-side { display: grid; gap: 16px; }
-.mp-card { padding: 18px; }
-.mp-card h2, .mp-feed-title { margin: 0 0 12px; font-family: var(--sans); font-size: 1.15rem; font-weight: 700; }
-.mp-card h2 small, .mp-feed-title small { font-family: var(--sans); font-weight: 600; font-size: 0.8rem; }
-.mp-bio { margin: 0 0 12px; font-size: 1rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.mp-card { padding: 20px; }
+.mp-card h2, .mp-feed-title { margin: 0 0 12px; font-family: var(--sans); font-size: 1.125rem; font-weight: 600; }
+.mp-card h2 small, .mp-feed-title small { font-family: var(--sans); font-weight: 600; font-size: 0.8125rem; }
+.mp-bio { margin: 0 0 12px; font-size: 1rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
 .mypage-bio-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
 .mypage-bio-btns { display: flex; gap: 8px; flex: none; }
 .mp-card .team-chips { margin: 0 0 12px; }
 .mp-card .trainer-stats { margin-top: 4px; }
-.mp-price { margin: 12px 0 0; padding-top: 12px; font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); }
-.mp-price b { font-size: 1.15rem; color: var(--text); }
+.mp-price { margin: 12px 0 0; padding-top: 12px; font-size: 0.875rem; color: var(--muted); border-top: 1px solid var(--line); }
+.mp-price b { font-size: 1.125rem; color: var(--text); }
 .mp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .mp-stats div { display: grid; gap: 3px; padding: 12px 6px; text-align: center; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; }
-.mp-stats b { font-family: var(--sans); font-size: 1.25rem; color: var(--gold); }
+.mp-stats b { font-family: var(--sans); font-size: 1.25rem; color: var(--gold-ink); }
 .mp-stats span { font-size: 0.75rem; color: var(--muted); }
 
 .mp-classes, .mp-activity, .mp-badges { list-style: none; margin: 0; padding: 0; }
@@ -101,21 +101,21 @@
 }
 .mp-classes button:hover, .mp-classes a:hover { background: var(--panel); }
 .mp-classes b { grid-column: 1; }
-.mp-classes span { grid-column: 1; font-size: 0.84rem; color: var(--muted); }
-.mp-classes small { grid-column: 2; grid-row: 1 / span 2; font-size: 0.8rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
-.mp-classes small.in { color: var(--gold); }
+.mp-classes span { grid-column: 1; font-size: 0.8125rem; color: var(--muted); }
+.mp-classes small { grid-column: 2; grid-row: 1 / span 2; font-size: 0.8125rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.mp-classes small.in { color: var(--gold-ink); }
 .mp-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
 .mp-badges li { display: grid; gap: 4px; justify-items: center; padding: 10px 6px; text-align: center; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; }
 .mp-badges span { font-size: 1.5rem; line-height: 1; }
-.mp-badges b { font-size: 0.75rem; font-weight: 600; line-height: 1.25; }
+.mp-badges b { font-size: 0.75rem; font-weight: 600; line-height: 1.3; }
 .mp-activity { display: grid; gap: 2px; }
-.mp-activity li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+.mp-activity li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
 .mp-activity li:last-child { border-bottom: 0; }
 .mp-act-ico { width: 30px; height: 30px; display: grid; place-items: center; background: var(--inset); border: 1px solid var(--line); border-radius: 8px; }
-.mp-activity small { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+.mp-activity small { color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
 
 /* ---------- Posts: under each other; a post itself is styled in style.css ("Posts") ---------- */
-.mp-feed { display: grid; gap: 18px; min-width: 0; }
+.mp-feed { display: grid; gap: 20px; min-width: 0; }
 .mp-feed-title { margin: 0; }
 .mp-empty { margin: 0; padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
 
@@ -128,10 +128,10 @@
   .mp-cover { height: 110px; }
   .mp-hero-in { grid-template-columns: auto minmax(0, 1fr); margin-top: -52px; gap: 12px 16px; }
   .mp-name { margin-bottom: 10px; }
-  .mp-avatar { width: 104px; height: 104px; border-radius: 18px; font-size: 2.4rem; }
+  .mp-avatar { width: 104px; height: 104px; border-radius: 16px; font-size: 2.5rem; }
   .mp-actions { grid-column: 1 / -1; justify-content: stretch; }
   .mp-actions .btn { flex: 1 1 auto; text-align: center; justify-content: center; }
-  .mp-chips span { font-size: 0.75rem; padding: 4px 9px; }
+  .mp-chips span { font-size: 0.75rem; padding: 4px 8px; }
 }
 @media (max-width: 760px) {
   body.has-tabbar .member-main { padding-bottom: calc(var(--tabbar-h) + 12px); }
@@ -142,14 +142,14 @@
   body.mp-slim .mp-hero { padding-bottom: 6px; }
   body.mp-slim .mp-cover { height: 12px; border-bottom: 0; background: none; }
   body.mp-slim .mp-hero-in { margin-top: 0; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
-  body.mp-slim .mp-avatar { width: 44px; height: 44px; font-size: 1.15rem; border-width: 2px; box-shadow: 0 0 0 2px var(--tier); }
+  body.mp-slim .mp-avatar { width: 44px; height: 44px; font-size: 1.125rem; border-width: 2px; box-shadow: 0 0 0 2px var(--tier); }
   body.mp-slim .mp-avatar-wrap > .coach-light { left: 0; top: 0; }
   body.mp-slim .avatar-edit-btn, body.mp-slim .mp-kicker, body.mp-slim .mp-xp-bar, body.mp-slim .mp-xp, body.mp-slim .mp-chips,
   body.mp-slim .mp-actions, body.mp-slim #mpError:empty { display: none; }
   body.mp-slim .mp-id { padding: 0; }
-  body.mp-slim .mp-name { margin: 0 0 2px; font-size: 1.15rem !important; line-height: 1.2; text-shadow: none; }
+  body.mp-slim .mp-name { margin: 0 0 2px; font-size: 1.125rem !important; line-height: 1.15; text-shadow: none; }
   body.mp-slim .mp-rank { margin: 0; gap: 8px; }
-  body.mp-slim .mp-rank b { font-size: 0.9rem; }
+  body.mp-slim .mp-rank b { font-size: 0.875rem; }
 }
 /* Phones, a coach: the coach panel is reached with the Coach tab in the bar at the bottom and is a page of its own:
    no top block and no row of profile tabs above it (profile.js sets body.mp-coach). The row itself no longer

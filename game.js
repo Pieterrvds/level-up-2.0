@@ -2024,7 +2024,7 @@ const LevelUp = (() => {
         toast({ title: "Payment received", text: `${pk.size} session credits are active`, icon: "star", tone: "green" });
       } else {
         const b = player.bookings.find((x) => x.id === id);
-        toast({ title: "Payment received", text: b.status === "pending" ? `Request sent to ${trainerById(b.trainerId).short}` : "Thanks!", icon: "check", tone: "green" });
+        toast({ title: "Payment received", text: b.status === "pending" ? `Request sent to ${trainerById(b.trainerId).short}` : "Thanks", icon: "check", tone: "green" });
       }
     } else {
       toast({ title: "Payment not completed", text: "Try again from your profile, or pay at the headquarters.", icon: "x" });
@@ -2698,7 +2698,7 @@ const LevelUp = (() => {
     if (!bootEl) return;
     const fill = document.getElementById("bootFill");
     if (fill) fill.style.width = "100%";
-    bootStep("Ready!");
+    bootStep("Ready");
     bootEl.classList.add("done");
     setTimeout(() => bootEl.remove(), 600);
   }
@@ -2942,7 +2942,7 @@ const LevelUp = (() => {
     chatNoticeEl.innerHTML = `
       <span class="chat-notice-ico">${CHAT_ICON}</span>
       <span class="chat-notice-txt"><b data-no-i18n>${esc(name || "New message")}</b><span data-no-i18n>${esc(body || "")}</span></span>
-      <span class="chat-notice-go" aria-hidden="true">›</span>`;
+      <span class="chat-notice-go" aria-hidden="true">${ico("chevron-right")}</span>`;
     chatNoticeEl.classList.remove("show");
     void chatNoticeEl.offsetWidth;
     chatNoticeEl.classList.add("show");
@@ -3321,7 +3321,7 @@ const LevelUp = (() => {
         ${avatarHtml(p, "xl")}
         <h2 class="promo-rank">${esc(prog.rank.title)}</h2>
         <p class="promo-level">LVL ${prog.level} · ${esc(p.name)}</p>
-        <p class="promo-note">New rank, new colour. Keep it up!</p>
+        <p class="promo-note">New rank, new colour. Keep it up.</p>
       </div>
       <div class="promo-actions">
         <button type="button" class="btn btn-primary" data-promo-share>Share my card</button>
@@ -3877,7 +3877,7 @@ const LevelUp = (() => {
             setMode("login");
             form.elements.email.value = data.email;
             dialog.querySelector(".form-success").textContent =
-              `Almost there! We sent a confirmation link to ${data.email}. Click it, then log in here. No email? Check your spam folder.`
+              `Almost there. We sent a confirmation link to ${data.email}. Click it, then log in here. No email? Check your spam folder.`
               + (localStorage.getItem("levelup.slot") ? " Your chosen hour stays ready." : "");
             offerResend(data.email);
             return;

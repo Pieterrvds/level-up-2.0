@@ -1015,7 +1015,7 @@ function showLoot(order, reward) {
 
   lootContent.innerHTML = `
     <p class="section-kicker">Order confirmed</p>
-    <h2 class="auth-title" id="lootTitle">Order complete!</h2>
+    <h2 class="auth-title" id="lootTitle">Order complete</h2>
     <ul class="loot-items">${itemsHtml}${shipping() ? `<li class="loot-ship"><span>${order.delivery === "ship" ? "Delivery" : "Pickup at the gym"}</span><span>${order.shipping ? euro(order.shipping) : "Free"}</span></li>` : ""}</ul>
     <p class="loot-total">Total paid <strong>${euro(order.total)}</strong></p>
     ${rewardHtml}

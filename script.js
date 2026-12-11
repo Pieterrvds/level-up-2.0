@@ -4,7 +4,7 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 
 // ===== Rotating class name in the hero =====
 const classRotator = document.getElementById("classRotator");
-const classes = ["CROSSFIT", "CALISTHENICS", "HIIT", "MUAY THAI", "TRIATHLON", "CYCLING"];
+const classes = ["CrossFit", "Calisthenics", "HIIT", "Muay Thai", "Triathlon", "Cycling"];
 let classIndex = 0;
 
 setInterval(() => {
@@ -136,7 +136,7 @@ document.addEventListener("click", (event) => {
               ? `<button type="button" class="btn btn-small btn-primary" data-training-open="${esc(x.id)}">${next ? "Sign up" : "More info"}</button>`
               : ready(x.trainers).length ? `<a href="#schedule" class="btn btn-small btn-primary" data-book-trainer="${esc(ready(x.trainers).includes(x.trainer) ? x.trainer : ready(x.trainers)[0])}">Book this training</a>`
               : `<span class="coach-away-note">${ico("pause")} <span>Away for now</span></span>`}
-            <span class="class-more" aria-hidden="true">More info ›</span>
+            <span class="class-more" aria-hidden="true">More info ${ico("chevron-right")}</span>
           </div>
         </div>
       </article>`;
@@ -208,7 +208,7 @@ document.addEventListener("click", (event) => {
         </ul>
         ${who.length ? `<div class="training-coaches">${who.map((t) => `
           <button type="button" class="training-coach" data-profile-trainer="${esc(t.id)}">
-            <img src="${esc(t.img)}" alt=""><span><b data-no-i18n>${esc(t.name)}</b><small>${esc(t.role || "Personal trainer")}</small></span><i aria-hidden="true">›</i>
+            <img src="${esc(t.img)}" alt=""><span><b data-no-i18n>${esc(t.name)}</b><small>${esc(t.role || "Personal trainer")}</small></span><i aria-hidden="true">${ico("chevron-right")}</i>
           </button>`).join("")}</div>` : ""}
         ${x.group ? `
           <h3 class="training-sub">Coming up</h3>

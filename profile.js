@@ -51,7 +51,7 @@ function renderReviewPanel(player) {
   return `
     <section class="panel panel-wide review-panel" id="review">
       <div class="panel-head"><h2>${r ? "Your review" : "How is your training going?"}</h2>${r ? `<span class="status-chip ${r.status === "approved" ? "confirmed" : "pending"}">${state}</span>` : ""}</div>
-      <p class="muted">${r ? "Thanks! You can change it any time (a change is checked again before it shows)." : "Tell other players in one or two sentences. With your first name and photo, after LEVEL-UP approves it."}</p>
+      <p class="muted">${r ? "Thanks. You can change it any time (a change is checked again before it shows)." : "Tell other players in one or two sentences. With your first name and photo, after LEVEL-UP approves it."}</p>
       <form class="review-form" id="reviewForm">
         <div class="star-pick" role="radiogroup" aria-label="Stars">${[5, 4, 3, 2, 1].map((n) => `
           <label><input type="radio" name="rating" value="${n}" ${n === rating ? "checked" : ""}><span aria-hidden="true">${ico("star", "fill")}</span><span class="sr-only">${n} stars</span></label>`).join("")}
@@ -1304,7 +1304,7 @@ function bindEvents(player) {
     try {
       state.healthEdit = false;
       await LevelUp.saveHealthForm(form);
-      LevelUp.toast({ title: "Health check saved", text: "Thanks! Your trainer can train you safely.", icon: "check", tone: "green" });
+      LevelUp.toast({ title: "Health check saved", text: "Thanks. Your trainer can train you safely.", icon: "check", tone: "green" });
     } catch (err) {
       state.healthEdit = true;
       form.querySelector(".form-error").textContent = err.message;
@@ -1319,7 +1319,7 @@ function bindEvents(player) {
     button.disabled = true;
     try {
       await LevelUp.submitReview(form.elements.quote.value.trim(), form.elements.rating.value);
-      LevelUp.toast({ title: "Review sent", text: "Thanks! It shows on the home page once it's approved.", icon: "star", tone: "green" });
+      LevelUp.toast({ title: "Review sent", text: "Thanks. It shows on the home page once it's approved.", icon: "star", tone: "green" });
     } catch (err) {
       form.querySelector(".form-error").textContent = err.message;
       button.disabled = false;

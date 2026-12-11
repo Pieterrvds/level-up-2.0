@@ -10,19 +10,19 @@
    remembered per browser ("levelup.theme", look.js).
    ========================================================= */
 :root { --radius: 12px; }
-h1, h2, h3, .section-title, .auth-title, .fy-hello { letter-spacing: -0.02em !important; font-weight: 700 !important; }
+h1, h2, h3, .section-title, .auth-title, .fy-hello { letter-spacing: -0.02em !important; font-weight: 600 !important; }
 .title, .list-day-head, .list-trainer { letter-spacing: -0.013em !important; font-weight: 700 !important; }
 /* only the heading's own words are set tighter: a smaller label inside it is not */
 :is(h1, h2, h3, .section-title, .auth-title, .fy-hello, .title, .list-day-head, .list-trainer) * { letter-spacing: 0; }
-.section-kicker, .eyebrow { letter-spacing: 0 !important; font-weight: 600 !important; font-size: 0.9rem !important; color: var(--muted) !important; }
-.section-title { font-size: clamp(1.7rem, 5vw, 2.6rem) !important; line-height: 1.15 !important; }
-.auth-title { font-size: 1.35rem !important; line-height: 1.25 !important; margin-bottom: 14px !important; }
+.section-kicker, .eyebrow { letter-spacing: 0 !important; font-weight: 600 !important; font-size: 0.875rem !important; color: var(--muted) !important; }
+.section-title { font-size: clamp(1.75rem, 5vw, 2.5rem) !important; line-height: 1.15 !important; }
+.auth-title { font-size: 1.25rem !important; line-height: 1.3 !important; margin-bottom: 14px !important; }
 
 /* buttons: pills, never slanted */
 .btn, .btn:hover, .btn:active { transform: none !important; }
 .btn {
   border-radius: 999px !important; font-family: var(--sans) !important; font-weight: 600 !important; font-size: 15px !important;
-  line-height: 1.2 !important; letter-spacing: 0 !important; min-height: 48px; padding: 12px 22px !important; box-shadow: none !important; filter: none !important;
+  line-height: 1.15 !important; letter-spacing: 0 !important; min-height: 48px; padding: 12px 24px !important; box-shadow: none !important; filter: none !important;
 }
 .btn-small { font-size: 14px !important; min-height: 40px !important; padding: 8px 16px !important; }
 .btn svg { transform: none !important; }
@@ -44,9 +44,9 @@ dialog::backdrop { background: rgba(10, 16, 13, 0.45) !important; backdrop-filte
   dialog[open] {
     margin: auto 0 0 !important; width: 100% !important; max-width: 100% !important; max-height: 88vh !important;
     border-radius: 20px 20px 0 0 !important; padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
-    animation: lu-sheet 0.22s ease-out !important;
+    animation: lu-sheet 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
-  dialog[open]::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: -6px auto 14px; }
+  dialog[open]::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 999px; background: var(--line); margin: -6px auto 14px; }
 }
 /* a pop-up that starts with a photo has no handle above it */
 @media (max-width: 760px) { .training-dialog[open]::before, .product-dialog[open]::before { display: none !important; } }
@@ -60,12 +60,12 @@ dialog::backdrop { background: rgba(10, 16, 13, 0.45) !important; backdrop-filte
   .tabbar .active svg { background: var(--accent-soft, rgba(var(--accent-rgb), 0.14)); }
 }
 .brand-name, .brand, .hud .brand span { letter-spacing: -0.01em !important; font-weight: 700 !important; }
-.btn { padding: 12px 18px !important; }
+.btn { padding: 12px 20px !important; }
 .slot, .time-chip, .day-pill { border-radius: 12px !important; }
-.brand-name { font-family: var(--sans) !important; font-size: 1.15rem !important; }
+.brand-name { font-family: var(--sans) !important; font-size: 1.125rem !important; }
 .chat-send, .chat-send:hover, .chat-send:active { transform: none !important; border-radius: 999px !important; }
 .chat-send svg { transform: none !important; }
-.chat-msg p { border-radius: 18px !important; }
+.chat-msg p { border-radius: 16px !important; }
 .chat-msg.mine p { border-bottom-right-radius: 6px !important; }
 .chat-msg:not(.mine) p { border-bottom-left-radius: 6px !important; }
 
@@ -93,7 +93,7 @@ dialog::backdrop { background: rgba(10, 16, 13, 0.45) !important; backdrop-filte
 #partyText { min-width: 0; }
 
 /* a coach card: the label with free hours leaves room for "Actief" next to it, and may take two lines */
-.team-spots { max-width: calc(100% - 128px); line-height: 1.3; border-radius: 14px !important; }
+.team-spots { max-width: calc(100% - 128px); line-height: 1.3; border-radius: 12px !important; }
 
 /* the top bar on a phone: with the admin button there is no room for the name next to the logo */
 @media (max-width: 480px) {
@@ -115,20 +115,20 @@ dialog::backdrop { background: rgba(10, 16, 13, 0.45) !important; backdrop-filte
 @media (min-width: 1141px) and (max-width: 1560px) {
   .hud { gap: 14px; padding: 0 20px; }
   .nav { gap: 0; }
-  .nav a { padding: 10px 7px; }
+  .nav a { padding: 10px 8px; }
   .hud-admin-label { display: none; }
   .hud-admin { padding: 0 12px; margin-left: 6px; }
 }
 @media (min-width: 1141px) and (max-width: 1440px) { .hud:has(.hud-player) .brand-name { display: none; } }
 @media (min-width: 1141px) and (max-width: 1280px) {
-  .nav a { padding: 10px 5px; }
+  .nav a { padding: 10px 4px; }
   .hud:has(.hud-player) .hud-gear { display: none; }
 }
 /* the week grid on a computer: the small line in a slot ("+75 XP", "3/12") was under 11 px */
-@media (min-width: 641px) { .slot-state { font-size: 0.75rem; line-height: 1.267; } }
+@media (min-width: 641px) { .slot-state { font-size: 0.75rem; line-height: 1.3; } }
 /* Booking on a phone: the hour in its box. The old narrow font fitted "16:00" with room to spare; in Inter, enlarged,
    it was wider than the box on a small screen. A plain size that fits four boxes in a row down to 320 px. */
-.time-chip { font-family: var(--sans) !important; font-size: 15px !important; line-height: 1.2 !important;
+.time-chip { font-family: var(--sans) !important; font-size: 15px !important; line-height: 1.15 !important;
   letter-spacing: 0 !important; border-radius: 12px !important; padding: 0 2px !important; }
 @media (max-width: 340px) { .time-chip { font-size: 14px !important; } .list-times { gap: 6px !important; } }
 /* The coach panel on a phone: its four parts (to do, agenda, hours, earnings) as two rows of two, all in view, where
@@ -149,9 +149,9 @@ dialog::backdrop { background: rgba(10, 16, 13, 0.45) !important; backdrop-filte
 .hs-pod button.like-badge::after { bottom: 0 !important; }
 .hs-pod .hs-pod-name { margin-top: 4px; }
 .hs-potm button.like-badge::after { right: 0 !important; } /* Player of the Month: the name stands right next to the heart */
-.fy-class { padding-top: 46px; }
+.fy-class { padding-top: 48px; }
 /* the shop's category tiles: the name always fits, also "Supplementen" on a small phone */
-@media (max-width: 760px) { .cat-text b { font-size: clamp(0.95rem, 4.3vw, 1.2rem) !important; overflow-wrap: anywhere; } }
+@media (max-width: 760px) { .cat-text b { font-size: clamp(0.9375rem, 4.3vw, 1.25rem) !important; overflow-wrap: anywhere; } }
 /* admin: the small picture of a training has room for its two words */
 .tm-photo { width: 72px !important; height: 52px !important; }
 .tm-photo span { line-height: 1.15; }
@@ -165,7 +165,7 @@ dialog::backdrop { background: rgba(10, 16, 13, 0.45) !important; backdrop-filte
   color: var(--muted); background: none; border: 0; border-radius: 999px; cursor: pointer; }
 .theme-switch:hover { color: var(--text); background: rgba(127, 127, 127, 0.12); }
 .theme-switch svg { width: 18px; height: 18px; flex: none; }
-.nav .theme-switch { font-size: 0.85rem; }
+.nav .theme-switch { font-size: 0.875rem; }
 @media (min-width: 761px) { .hud .theme-switch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .hud .theme-switch { padding: 8px; } }
 @media (max-width: 760px) { .nav .theme-switch { margin: 12px 0 0 8px; } }
 .footer .theme-switch { padding: 2px 6px; font-size: inherit; }
@@ -173,14 +173,14 @@ dialog::backdrop { background: rgba(10, 16, 13, 0.45) !important; backdrop-filte
 
 /* Profile -> Settings -> Look: three choices next to each other, each with a dot in its own colours */
 .look-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.look-pick button { display: grid; justify-items: center; gap: 8px; padding: 14px 6px 12px; font: 600 0.9rem var(--sans); color: var(--muted);
+.look-pick button { display: grid; justify-items: center; gap: 8px; padding: 14px 6px 12px; font: 600 0.875rem var(--sans); color: var(--muted);
   background: var(--inset); border: 2px solid var(--line); border-radius: 16px; cursor: pointer; min-width: 0; }
 .look-pick button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
 .look-dot { display: block; width: 34px; height: 34px; border-radius: 999px; border: 2px solid rgba(127, 127, 127, 0.45); }
 .look-dark { background: linear-gradient(135deg, #17191d 50%, #f4f5f7 50%); }
 .look-light { background: linear-gradient(135deg, #f5f6f2 50%, #12261d 50%); }
 .look-midnight { background: linear-gradient(135deg, #171a2b 50%, #8e9bff 50%, #4fd8f5); }
-.look-note { margin: 8px 0 0; font-size: 0.85rem; }
+.look-note { margin: 8px 0 0; font-size: 0.875rem; }
 
 /* ===== The light look ===== */
 html[data-theme="light"] {
@@ -307,6 +307,21 @@ html[data-theme="light"] .xp-banner > span:not(.xp-rate) { background: #ffffff !
 html[data-theme="light"] .xp-banner .xp-rate { color: #ffffff !important; }
 html[data-theme="light"] .step-no { color: #ffffff !important; }
 
+/* contrast in the light look: every text at least 4.5 to 1 on its background (3 to 1 for large text).
+   Text in gold or green uses a deeper shade (--gold-ink, --ok-ink), pink and red are a shade deeper; a text in someone's own colour
+   (level, trainer, kind of product) is mixed with the ink colour. */
+html[data-theme="light"] { --gold-ink: #8a6400; --ok-ink: #0f7a4d; --heart: #c2336a; --red: #c23434; }
+html[data-theme="light"] :is(.slot-state, .list-trainer b, .filter-name) { color: color-mix(in srgb, var(--c, var(--text)) 45%, var(--text)); }
+html[data-theme="light"] .hs-lvl { color: color-mix(in srgb, var(--tier, var(--text)) 45%, var(--text)); }
+html[data-theme="light"] .item-type { color: color-mix(in srgb, var(--rarity, var(--text)) 45%, var(--text)); }
+html[data-theme="light"] :is(.rank-state, .fy-lanes li.me .fy-place, .mw-kind) { color: color-mix(in srgb, var(--level, var(--text)) 55%, var(--text)); }
+html[data-theme="light"] :is(.fy-class p, .fy-price, .cat-text small) { color: var(--muted); }
+html[data-theme="light"] .coach-switch.on .cs-text b { color: var(--ok-ink); }
+html[data-theme="light"] .streak-chip { color: #8a4a12; }
+html[data-theme="light"] .hx-xp { background: var(--inset); }
+html[data-theme="light"] :is(.review-face, .list-day-head em, .chat-bot-tag, .chat-row-plus, .chat-row-badge, .hx-chip, .lvy-fab i, .cat-count,
+  .slot.class-mine .slot-state, .slot.mine .slot-state, .status-chip) { color: #ffffff; }
+
 /* ===== The midnight look: deep indigo, a soft gradient from lavender blue to cyan ===== */
 html[data-theme="midnight"] {
   --bg: #0d0f1a; --bg-rgb: 13, 15, 26; --bg-alt: #10121f; --panel: #171a2b; --panel-2: #20243a; --inset: #10121f; --line: #2e3350;
@@ -379,7 +394,7 @@ html[data-theme="midnight"] .nav-shop { background: var(--gold) !important; colo
 .btn .ico, .tag .ico, .badge .ico { width: 1.15em; height: 1.15em; }
 /* a button that opens and closes something: a small arrow that turns when it is open */
 .caret::after { content: ""; display: inline-block; flex: none; width: 1.1em; height: 1.1em; margin-left: 6px; vertical-align: -0.2em; background: currentColor;
-  -webkit-mask: var(--ico-chevron-down) center / contain no-repeat; mask: var(--ico-chevron-down) center / contain no-repeat; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+  -webkit-mask: var(--ico-chevron-down) center / contain no-repeat; mask: var(--ico-chevron-down) center / contain no-repeat; transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1); }
 .btn.caret::after { margin-left: 0; }
 .caret[aria-expanded="true"]::after, details[open] > summary.caret::after, details[open] > summary .caret::after { transform: rotate(180deg); }
 /* hearts and stars are solid, like the signs they replace; the crown and the cup of the high scores are gold */
@@ -388,9 +403,14 @@ html[data-theme="midnight"] .nav-shop { background: var(--gold) !important; colo
 .stars i { display: inline-flex; gap: 2px; }
 .stars .ico { width: 1em; height: 1em; }
 .star-pick .ico { width: 0.667em; height: 0.667em; }
-.hs-crown, .hs-star { color: var(--gold); }
+.hs-crown, .hs-star { color: var(--gold-ink); }
 .hs-crown { filter: none !important; }
 .toast-icon { display: grid; place-items: center; }
 .fy-ico, .quest-class-ico, .mp-act-ico, .list-group-icon, .plan-option > i { color: var(--muted); }
 .gc-check .ico { width: 22px; height: 22px; stroke-width: 2.5; }
 .list-hint b .ico { width: 1.1em; height: 1.1em; stroke-width: 3; }
+
+/* less motion for who asks for it: nothing loops, nothing slides */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

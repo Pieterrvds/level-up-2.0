@@ -740,7 +740,7 @@ function showBooked(booked) {
   bookingContent.innerHTML = `
     ${stepsHtml(4)}
     <p class="section-kicker">Booking sent</p>
-    <h2 class="auth-title" id="bookingTitle">Request sent!</h2>
+    <h2 class="auth-title" id="bookingTitle">Request sent</h2>
     <p class="booking-when">${LevelUp.formatSlot(pendingSlot.date, pendingSlot.hour)}</p>
     <p><span class="status-chip pending">Pending</span> ${esc(trainer.name)} has been notified and will confirm or decline. You'll get an email and see the status in your profile.</p>
     <p class="booking-price">${booked?.priceType === "pack"
@@ -769,7 +769,7 @@ function showBookedWeekly(booked) {
   const dayText = (key) => LevelUp.parseDate(key).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
   bookingContent.innerHTML = `
     <p class="section-kicker">Weekly session</p>
-    <h2 class="auth-title" id="bookingTitle">Weekly request sent!</h2>
+    <h2 class="auth-title" id="bookingTitle">Weekly request sent</h2>
     <p class="booking-when"><span>${LevelUp.seriesText(series)}</span> · <span>${LevelUp.seriesUntil(series)}</span></p>
     <p><span class="status-chip pending">Pending</span> ${esc(trainer.name)} has been notified and answers once for all weeks. You'll get an email and see the status in your profile.</p>
     <p class="booking-price"><strong>${planned.length === 1 ? "1 week is planned now" : `${planned.length} weeks are planned now`}</strong>: <span data-no-i18n>${planned.map((b) => dayText(b.date)).join(" · ")}</span>. <span>The weeks after that are added by themselves, ${LevelUp.BOOKING_WEEKS_AHEAD} weeks ahead.</span></p>
@@ -847,10 +847,10 @@ function renderClassDialog(message = "") {
     const title = { booked: "You're in", awaiting_payment: "Waiting for payment", waitlist: `On the waitlist (#${m.waitPos})`,
                     attended: "Present", no_show: "Missed", late_cancel: "Signed out late" }[m.status] || "Your place";
     const line = {
-      booked: `<span class="status-chip confirmed">Signed up</span> See you there! Your +${c.xp} XP comes when ${esc(t?.short || "your trainer")} ticks you off.`,
+      booked: `<span class="status-chip confirmed">Signed up</span> See you there. Your +${c.xp} XP comes when ${esc(t?.short || "your trainer")} ticks you off.`,
       awaiting_payment: `<span class="status-chip pending">Not paid</span> Finish the payment to keep your place. It's held for a few minutes.`,
       waitlist: `<span class="status-chip pending">Waitlist</span> The class is full. When a place opens up you're in automatically and get a notification.`,
-      attended: `<span class="status-chip completed">Present</span> +${m.xp} XP earned. Nice work!`,
+      attended: `<span class="status-chip completed">Present</span> +${m.xp} XP earned. Nice work.`,
       no_show: `<span class="status-chip declined">No-show</span> You weren't ticked off as present.`,
       late_cancel: `<span class="status-chip declined">Late sign-out</span> Signed out less than ${LevelUp.getPricing().classCancelHours} hours before: charged in full.`
     }[m.status] || "";
@@ -979,7 +979,7 @@ function showClassSignedUp(c) {
   const waiting = c.mine?.status === "waitlist";
   bookingContent.innerHTML = `
     <p class="section-kicker">Group class</p>
-    <h2 class="auth-title" id="bookingTitle">${waiting ? "You're on the waitlist" : "You're in!"}</h2>
+    <h2 class="auth-title" id="bookingTitle">${waiting ? "You're on the waitlist" : "You're in"}</h2>
     <p class="booking-when">${esc(c.title)} · ${c.day.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })} · ${c.time}</p>
     <p>${waiting
       ? `<span>Waitlist number <strong>${c.mine.waitPos}</strong>.</span> <span>When a place opens up you're in automatically and get a notification.</span>`
@@ -1200,7 +1200,7 @@ const HS_TIER_COLORS = ["#5ee6a8", "#5ab0ff", "#b18cff", "#ff9a4d", "#ff6b9d", "
 const ordinal = (n) => (window.LEVELUP_LANG === "nl" ? `${n}e` : `${n}${n % 100 >= 11 && n % 100 <= 13 ? "TH" : ["TH", "ST", "ND", "RD"][n % 10] || "TH"}`);
 
 // Player of the Month: last month's winner of the "This month" board (crowned on the 1st)
-const potmTag = (r) => r.potm ? ` <span class="hs-potm-tag" title="Player of the Month">${ico("crown")} POTM</span>` : "";
+const potmTag = (r) => r.potm ? ` <span class="hs-potm-tag" role="img" title="Player of the Month" aria-label="Player of the Month">${ico("crown")}</span>` : "";
 function renderPotm() {
   const box = document.getElementById("hsPotm");
   const w = LevelUp.getPlayerOfMonth?.();
@@ -1210,7 +1210,7 @@ function renderPotm() {
   const month = new Date(w.month + "T12:00:00").toLocaleDateString("en-GB", { month: "short" });
   box.innerHTML = `
     <span class="hs-potm-av-wrap" data-profile="${esc(w.userId || "")}"><span class="hs-potm-av">${w.avatarUrl ? `<img src="${esc(w.avatarUrl)}" alt="" loading="lazy" decoding="async">` : esc(w.name.trim().charAt(0).toUpperCase())}</span>${LevelUp.likeHtml(w)}</span>
-    <span class="hs-potm-text"><small>${ico("crown")} Player of the Month</small><b>${esc(w.name)}${w.isMe ? " (you!)" : ""}</b></span>
+    <span class="hs-potm-text"><small>${ico("crown")} Player of the Month</small><b>${esc(w.name)}${w.isMe ? " (you)" : ""}</b></span>
     <span class="hs-potm-xp">${Number(w.xp).toLocaleString("en-US")} XP<small>in ${esc(month)}</small></span>`;
 }
 
@@ -1225,7 +1225,7 @@ function renderHomeTop() {
       <span class="home-top-av">${r.avatarUrl ? `<img src="${esc(r.avatarUrl)}" alt="" loading="lazy" decoding="async">` : esc(r.name.trim().charAt(0).toUpperCase())}</span>
       <span class="home-top-name">${esc(r.name)}</span>
       <span class="home-top-xp">${r.xp.toLocaleString("en-US")} XP</span>
-    </span>`).join("") : `<span class="home-top-empty">No scores yet. Claim the #1 spot!</span>`;
+    </span>`).join("") : `<span class="home-top-empty">No scores yet. Claim the #1 spot.</span>`;
 }
 
 function renderHighScores() {
@@ -1249,7 +1249,7 @@ function renderHighScores() {
 
   if (!top.length) {
     podium.innerHTML = "";
-    list.innerHTML = `<li class="hs-empty">${hsPeriod === "month" ? "No XP earned this month yet. Book a session and take the #1 spot!" : "No scores yet. Create your player and claim the #1 spot!"}</li>`;
+    list.innerHTML = `<li class="hs-empty">${hsPeriod === "month" ? "No XP earned this month yet. Book a session and take the #1 spot." : "No scores yet. Create your player and claim the #1 spot."}</li>`;
   } else {
     // podium: 2nd · 1st · 3rd
     podium.innerHTML = [1, 0, 2].filter((i) => top[i]).map((i) => {
@@ -1289,7 +1289,7 @@ function renderHighScores() {
     msg = hsPeriod === "month" ? "Earn XP this month to get on the board." : "";
   } else {
     const ahead = rows.filter((r) => r.place < me.place).pop();
-    msg = `You're <b>#${me.place}</b>${ahead ? ` · <b>${(ahead.xp - me.xp + 1).toLocaleString("en-US")} XP</b> to pass ${esc(ahead.name)}` : " · You're the champion!"}`;
+    msg = `You're <b>#${me.place}</b>${ahead ? ` · <b>${(ahead.xp - me.xp + 1).toLocaleString("en-US")} XP</b> to pass ${esc(ahead.name)}` : " · You're the champion"}`;
   }
   foot.innerHTML = `<span class="hs-next">${msg}</span><a href="#schedule" class="hs-coin">Book a session +${LevelUp.SESSION_XP} XP</a>`;
 }
