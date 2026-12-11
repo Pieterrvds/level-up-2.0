@@ -214,7 +214,9 @@ const Icons = (() => {
     return FROM_GLYPH[v] || FROM_GLYPH[first] || fallback;
   }
   function icoAny(value, fallback, cls) { return svg(nameOf(value, fallback), cls); }
-  return { ico, icoAny, nameOf, has, names: () => Object.keys(PATHS) };
+  // the lines of an icon as path data, for drawing on a canvas (only icons made of paths alone)
+  const lines = (name) => has(name) ? Array.from(PATHS[name].matchAll(/<path d="([^"]+)"/g), (m) => m[1]) : [];
+  return { ico, icoAny, nameOf, has, lines, names: () => Object.keys(PATHS) };
 })();
 const ico = Icons.ico;
 const icoAny = Icons.icoAny;

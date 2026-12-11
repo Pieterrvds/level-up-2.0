@@ -1,6 +1,6 @@
 /* =========================================================
    LEVEL-UP look: the shapes of LEVEL-UP movement on this site
-   - Always (dark, the standard): pill buttons, one font (Inter) without capitals or slant, round labels and photos,
+   - Always (dark, the standard): pill buttons, round labels and photos,
      pop-ups that slide up from the bottom on a phone, a calm bottom bar. Loaded after every other stylesheet, so it
      wins where an older rule still says otherwise (hence the !important).
    - html[data-theme="light"]: the light colours of LEVEL-UP movement, no photos behind text.
@@ -9,20 +9,19 @@
    A look is chosen with the button next to NL | EN (it goes to the next one) or in Profile -> Settings -> Look;
    remembered per browser ("levelup.theme", look.js).
    ========================================================= */
-:root { --display: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --skew: 0deg; --radius: 12px; }
-/* The old look set its labels in a tall, narrow font and enlarged them by their capital height (font-size-adjust in
-   style.css and friends). With Inter the same rule keeps them readable: 1.5 times the written size, about as wide
-   as before. Where this file gives a size in px itself, the enlarging is switched off (font-size-adjust: none). */
-body *:not(svg):not(svg *) { font-style: normal !important; text-transform: none !important; }
-h1, h2, h3, .section-title, .title, .auth-title, .fy-hello, .list-day-head, .list-trainer { letter-spacing: -0.02em !important; font-weight: 700 !important; }
-.section-kicker, .eyebrow { letter-spacing: 0 !important; font-weight: 600 !important; font-size: 0.9rem !important; font-size-adjust: none !important; color: var(--muted) !important; }
-.section-title { font-size: clamp(1.7rem, 5vw, 2.6rem) !important; font-size-adjust: none !important; line-height: 1.15 !important; }
-.auth-title { font-size: 1.35rem !important; font-size-adjust: none !important; line-height: 1.25 !important; margin-bottom: 14px !important; }
+:root { --radius: 12px; }
+h1, h2, h3, .section-title, .auth-title, .fy-hello { letter-spacing: -0.02em !important; font-weight: 700 !important; }
+.title, .list-day-head, .list-trainer { letter-spacing: -0.013em !important; font-weight: 700 !important; }
+/* only the heading's own words are set tighter: a smaller label inside it is not */
+:is(h1, h2, h3, .section-title, .auth-title, .fy-hello, .title, .list-day-head, .list-trainer) * { letter-spacing: 0; }
+.section-kicker, .eyebrow { letter-spacing: 0 !important; font-weight: 600 !important; font-size: 0.9rem !important; color: var(--muted) !important; }
+.section-title { font-size: clamp(1.7rem, 5vw, 2.6rem) !important; line-height: 1.15 !important; }
+.auth-title { font-size: 1.35rem !important; line-height: 1.25 !important; margin-bottom: 14px !important; }
 
 /* buttons: pills, never slanted */
 .btn, .btn:hover, .btn:active { transform: none !important; }
 .btn {
-  border-radius: 999px !important; font-family: var(--sans) !important; font-weight: 600 !important; font-size: 15px !important; font-size-adjust: none !important;
+  border-radius: 999px !important; font-family: var(--sans) !important; font-weight: 600 !important; font-size: 15px !important;
   line-height: 1.2 !important; letter-spacing: 0 !important; min-height: 48px; padding: 12px 22px !important; box-shadow: none !important; filter: none !important;
 }
 .btn-small { font-size: 14px !important; min-height: 40px !important; padding: 8px 16px !important; }
@@ -55,17 +54,15 @@ dialog::backdrop { background: rgba(10, 16, 13, 0.45) !important; backdrop-filte
 
 /* bottom bar on a phone: four or five calm buttons, the open one in a soft pill */
 @media (max-width: 760px) {
-  .tabbar > a, .tabbar > button { font-family: var(--sans) !important; font-size: 11px !important; font-size-adjust: none !important; font-weight: 500 !important; letter-spacing: 0 !important; gap: 3px !important; }
+  .tabbar > a, .tabbar > button { font-family: var(--sans) !important; font-size: 12px !important; font-weight: 500 !important; letter-spacing: 0 !important; gap: 3px !important; }
   .tabbar .tab-book, .tabbar .tab-book.active { background: none !important; color: inherit !important; border: 0 !important; box-shadow: none !important; margin: 0 !important; }
   .tabbar svg { width: 21px !important; height: 21px !important; padding: 3px 16px; box-sizing: content-box; border-radius: 999px; filter: none !important; }
   .tabbar .active svg { background: var(--accent-soft, rgba(var(--accent-rgb), 0.14)); }
 }
-.brand-name, .brand, .hud .brand span { letter-spacing: -0.01em !important; font-weight: 800 !important; }
+.brand-name, .brand, .hud .brand span { letter-spacing: -0.01em !important; font-weight: 700 !important; }
 .btn { padding: 12px 18px !important; }
 .slot, .time-chip, .day-pill { border-radius: 12px !important; }
-.brand-name { font-family: var(--sans) !important; font-size: 1.15rem !important; font-size-adjust: none !important; }
-/* one calm line height for letters: no wide spacing, no glow behind text */
-body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !important; text-shadow: none !important; }
+.brand-name { font-family: var(--sans) !important; font-size: 1.15rem !important; }
 .chat-send, .chat-send:hover, .chat-send:active { transform: none !important; border-radius: 999px !important; }
 .chat-send svg { transform: none !important; }
 .chat-msg p { border-radius: 18px !important; }
@@ -82,8 +79,7 @@ body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !importan
 .photo-add { background: var(--inset); border-radius: 16px !important; }
 
 /* no text under 12 px: the smallest labels of the old look */
-.filter-name, .status-chip, .hs-you, .hs-pod-lvl, .item-tag, .list-day-head em, .pay-tag, .chat-row-top time, .chat-meta,
-.chat-bot-tag, .ag-kind, .tm-photo span, .kind-tag, .mw-kind, .kind-photo-tag { font-size: 12px !important; font-size-adjust: none !important; }
+.filter-name, .status-chip, .hs-you, .hs-pod-lvl, .item-tag, .list-day-head em, .pay-tag, .chat-row-top time, .chat-meta, .chat-bot-tag, .ag-kind, .tm-photo span, .kind-tag, .mw-kind, .kind-photo-tag { font-size: 12px !important; }
 
 /* the filter above the trainings and the "today / tomorrow" label: pills, like every other choice */
 .class-filters .filter-tabs { border-radius: 999px !important; padding: 4px; gap: 2px; }
@@ -129,10 +125,10 @@ body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !importan
   .hud:has(.hud-player) .hud-gear { display: none; }
 }
 /* the week grid on a computer: the small line in a slot ("+75 XP", "3/12") was under 11 px */
-@media (min-width: 641px) { .slot-state { font-size: 0.5rem; } }
+@media (min-width: 641px) { .slot-state { font-size: 0.75rem; line-height: 1.267; } }
 /* Booking on a phone: the hour in its box. The old narrow font fitted "16:00" with room to spare; in Inter, enlarged,
    it was wider than the box on a small screen. A plain size that fits four boxes in a row down to 320 px. */
-.time-chip { font-family: var(--sans) !important; font-size: 15px !important; font-size-adjust: none !important; line-height: 1.2 !important;
+.time-chip { font-family: var(--sans) !important; font-size: 15px !important; line-height: 1.2 !important;
   letter-spacing: 0 !important; border-radius: 12px !important; padding: 0 2px !important; }
 @media (max-width: 340px) { .time-chip { font-size: 14px !important; } .list-times { gap: 6px !important; } }
 /* The coach panel on a phone: its four parts (to do, agenda, hours, earnings) as two rows of two, all in view, where
@@ -165,7 +161,7 @@ body *:not(h1):not(h2):not(h3):not(svg):not(svg *) { letter-spacing: 0 !importan
 .chat-row-top b { min-width: 0; flex: 0 1 auto; }
 
 /* the button that switches the look: next to NL | EN */
-.theme-switch { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; font: inherit; font-family: var(--sans) !important; font-weight: 600; font-size-adjust: none !important;
+.theme-switch { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; font: inherit; font-family: var(--sans) !important; font-weight: 600;
   color: var(--muted); background: none; border: 0; border-radius: 999px; cursor: pointer; }
 .theme-switch:hover { color: var(--text); background: rgba(127, 127, 127, 0.12); }
 .theme-switch svg { width: 18px; height: 18px; flex: none; }
@@ -197,7 +193,7 @@ html[data-theme="light"] {
   --frame: #e1e5de; --shadow: 0 10px 30px rgba(19, 33, 27, 0.10); --shadow-sm: 0 1px 2px rgba(19, 33, 27, 0.06), 0 2px 8px rgba(19, 33, 27, 0.04);
   --photo-o: 0; color-scheme: light;
 }
-html[data-theme="light"] { --ico-check-on-accent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2523ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); --ico-chat-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%252313211b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E"); }
+html[data-theme="light"] { --ico-check-on-accent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); --ico-chat-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313211b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E"); }
 html[data-theme="light"] body { background: var(--bg) !important; color: var(--text); }
 html[data-theme="light"] /* no photos behind text */
 .view-photo::before,
@@ -374,9 +370,9 @@ html[data-theme="midnight"] .nav-shop { background: var(--gold) !important; colo
   --ico-hourglass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 22h14'/%3E%3Cpath d='M5 2h14'/%3E%3Cpath d='M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22'/%3E%3Cpath d='M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2'/%3E%3C/svg%3E");
   --ico-flame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4'/%3E%3C/svg%3E");
   /* drawn in a fixed colour, for a small round badge with its own background */
-  --ico-check-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%25230d0f1a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
-  --ico-check-on-accent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%25230d0f1a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
-  --ico-chat-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2523eef0fa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E");
+  --ico-check-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0f1a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --ico-check-on-accent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0f1a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --ico-chat-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef0fa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719'/%3E%3C/svg%3E");
 }
 .ico { display: inline-block; width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.24em; }
 .ico.fill { fill: currentColor; }
@@ -390,7 +386,8 @@ html[data-theme="midnight"] .nav-shop { background: var(--gold) !important; colo
 .like-badge .ico, .chat-heart .ico, .mp-heart .ico, .mp-like .ico, .like-total .ico, .hx-heart .ico, .step-no .ico { fill: currentColor; }
 .stars { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; }
 .stars i { display: inline-flex; gap: 2px; }
-.stars .ico, .star-pick .ico { width: 1em; height: 1em; }
+.stars .ico { width: 1em; height: 1em; }
+.star-pick .ico { width: 0.667em; height: 0.667em; }
 .hs-crown, .hs-star { color: var(--gold); }
 .hs-crown { filter: none !important; }
 .toast-icon { display: grid; place-items: center; }

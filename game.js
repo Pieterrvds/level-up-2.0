@@ -3172,16 +3172,23 @@ const LevelUp = (() => {
     const tier = RANKS.indexOf(prog.rank);
     const color = TIER_COLORS[Math.max(0, tier)];
     await Promise.all([
-      document.fonts?.load("italic 800 100px 'Barlow Condensed'"),
+      document.fonts?.load("700 100px Inter"),
       document.fonts?.load("600 40px Inter")
     ].map((x) => x?.catch?.(() => {})));
     const [photo, logo] = await Promise.all([p.avatarUrl ? loadImage(p.avatarUrl, true) : null, loadImage("img/logo.JPG")]);
     const W = 1080, H = 1350;
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const g = c.getContext("2d");
-    const display = (size, weight = 800) => `italic ${weight} ${size}px 'Barlow Condensed', 'Arial Narrow', sans-serif`;
+    const display = (size, weight = 700) => `${weight} ${size}px Inter, system-ui, sans-serif`;
     const sans = (size, weight = 600) => `${weight} ${size}px Inter, system-ui, sans-serif`;
     const fit = (text, font, size, max) => { let s = size; do { g.font = font(s); s -= 4; } while (g.measureText(text).width > max && s > 20); };
+    // a line icon (icons.js) of `size` px with its top left corner at x, y, in the current stroke colour
+    const icon = (name, x, y, size) => {
+      g.save(); g.translate(x, y); g.scale(size / 24, size / 24);
+      g.lineWidth = 2; g.lineCap = "round"; g.lineJoin = "round";
+      Icons.lines(name).forEach((d) => g.stroke(new Path2D(d)));
+      g.restore();
+    };
     const rounded = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
 
     // background with a light streak
@@ -3200,9 +3207,9 @@ const LevelUp = (() => {
 
     // level + rank (top left), logo (top right)
     g.fillStyle = "#fff"; g.textBaseline = "alphabetic"; g.textAlign = "left";
-    g.font = display(190); g.fillText(String(prog.level), X + 60, Y + 230);
-    g.font = display(46); g.fillStyle = "rgba(255,255,255,0.85)"; g.fillText("LVL", X + 66, Y + 285);
-    g.fillStyle = color; g.font = display(54); g.fillText(prog.rank.title.toUpperCase(), X + 66, Y + 345);
+    g.letterSpacing = "-4px"; fit(String(prog.level), display, 176, 300); g.fillText(String(prog.level), X + 60, Y + 226); g.letterSpacing = "0px";
+    g.font = display(38, 600); g.fillStyle = "rgba(255,255,255,0.85)"; g.fillText("LVL", X + 66, Y + 285);
+    g.fillStyle = color; fit(prog.rank.title, display, 50, 290); g.fillText(prog.rank.title, X + 66, Y + 345);
     if (logo) { g.save(); rounded(X + CW - 190, Y + 70, 120, 120, 20); g.clip(); g.drawImage(logo, X + CW - 190, Y + 70, 120, 120); g.restore(); }
 
     // photo or letter
@@ -3213,38 +3220,45 @@ const LevelUp = (() => {
       g.drawImage(photo, (photo.width - s) / 2, (photo.height - s) / 2, s, s, PX, PY, PS, PS);
     } else {
       g.fillStyle = color; g.fillRect(PX, PY, PS, PS);
-      g.fillStyle = "#000"; g.font = display(300); g.textAlign = "center";
-      g.fillText((p.name || "?").trim().charAt(0).toUpperCase(), PX + PS / 2, PY + PS / 2 + 105); g.textAlign = "left";
+      g.fillStyle = "#000"; g.font = display(280); g.textAlign = "center";
+      g.fillText((p.name || "?").trim().charAt(0).toUpperCase(), PX + PS / 2, PY + PS / 2 + 100); g.textAlign = "left";
     }
     g.restore();
     rounded(PX, PY, PS, PS, 36); g.lineWidth = 4; g.strokeStyle = "rgba(255,255,255,0.18)"; g.stroke();
     if (p.potm) {
-      const label = tr("👑 PLAYER OF THE MONTH");
-      g.font = display(40); const w = g.measureText(label).width + 44;
-      rounded(PX + PS / 2 - w / 2, PY + PS - 34, w, 68, 12); g.fillStyle = "#ffd23f"; g.fill();
-      g.fillStyle = "#000"; g.textAlign = "center"; g.fillText(label, PX + PS / 2, PY + PS + 14); g.textAlign = "left";
+      const label = tr("Player of the Month");
+      g.font = display(32); const tw = g.measureText(label).width, w = tw + 36 + 12 + 56;
+      rounded(PX + PS / 2 - w / 2, PY + PS - 34, w, 68, 34); g.fillStyle = "#ffd23f"; g.fill();
+      g.strokeStyle = "#000"; icon("crown", PX + PS / 2 - w / 2 + 28, PY + PS - 18, 36);
+      g.fillStyle = "#000"; g.fillText(label, PX + PS / 2 - w / 2 + 28 + 36 + 12, PY + PS + 12);
     }
 
     // name
     g.fillStyle = "#fff"; g.textAlign = "center";
-    fit(p.name.toUpperCase(), display, 128, CW - 120); g.fillText(p.name.toUpperCase(), X + CW / 2, Y + 870);
+    g.letterSpacing = "-2px"; fit(p.name, display, 104, CW - 120); g.fillText(p.name, X + CW / 2, Y + 866); g.letterSpacing = "0px";
     g.fillStyle = color; g.fillRect(X + CW / 2 - 140, Y + 900, 280, 6);
 
     // stats
+    const streak = p.streak?.weeks >= 2;
     const stats = [
-      [p.xp.toLocaleString("en-US"), tr("TOTAL XP")],
-      [String(completedSessions(p)), tr("SESSIONS")],
-      [p.streak?.weeks >= 2 ? `🔥 ${p.streak.weeks}` : "–", tr("WEEK STREAK")]
+      [p.xp.toLocaleString("en-US"), tr("Total XP")],
+      [String(completedSessions(p)), tr("Sessions")],
+      [streak ? String(p.streak.weeks) : "–", tr("Weeks in a row")]
     ];
     stats.forEach(([v, l], i) => {
       const cx = X + CW / 2 + (i - 1) * 290;
-      g.fillStyle = "#fff"; g.font = display(84); g.fillText(v, cx, Y + 1010);
-      g.fillStyle = "rgba(255,255,255,0.6)"; g.font = sans(28, 700); g.fillText(l, cx, Y + 1055);
+      g.fillStyle = "#fff"; g.font = display(68);
+      if (i === 2 && streak) { // a flame before the number of weeks
+        const tw = g.measureText(v).width;
+        g.strokeStyle = "#ffd23f"; g.lineWidth = 2; icon("flame", cx - (tw + 66) / 2, Y + 952, 56);
+        g.fillText(v, cx + 33, Y + 1006);
+      } else g.fillText(v, cx, Y + 1006);
+      g.fillStyle = "rgba(255,255,255,0.6)"; g.font = sans(28, 600); g.fillText(l, cx, Y + 1055);
     });
     g.fillStyle = "rgba(255,255,255,0.12)"; g.fillRect(X + CW / 2 - 145, Y + 945, 2, 120); g.fillRect(X + CW / 2 + 145, Y + 945, 2, 120);
 
     // footer: brand line inside the card, the link under it
-    g.fillStyle = color; g.font = display(38); g.fillText("LEVEL-UP PERSONAL TRAINING · AALST", X + CW / 2, Y + CH - 45);
+    g.fillStyle = color; g.font = display(30, 600); g.fillText("LEVEL-UP personal training · Aalst", X + CW / 2, Y + CH - 45);
     g.fillStyle = "rgba(255,255,255,0.6)"; g.font = sans(30, 600); g.fillText(SITE_LINK, W / 2, H - 42);
     g.textAlign = "left";
     return new Promise((resolve) => c.toBlob(resolve, "image/png"));

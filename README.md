@@ -1,5 +1,21 @@
-# LEVEL-UP
-Personal training platform with a sports-game look ("FC Ultimate"): players and personal trainers meet, train and level up together.
+# LEVEL-UP 2.0
+Personal training platform: players and personal trainers meet, train and level up together.
+
+## This repository is a copy
+`Pieterrvds/level-up-2.0` is a copy of the site in `Pieterrvds/LEVEL-UP-` (taken on 10 December 2026 from commit
+`21561a3`), made to refine the design. Preview: https://pieterrvds.github.io/level-up-2.0/ (GitHub Pages, branch
+`main`). The original is never changed from here. The copy talks to the same Supabase project, so `supabase/` is
+left exactly as it was and nothing in how a database function is called is different.
+
+What is different from the original:
+- **Safe next to the original** (both sites live on `pieterrvds.github.io`): the service worker only touches caches
+  whose name starts with `levelup2-`, and the links people share point to this copy.
+- **One set of line icons** instead of arrows, triangles and emoji: `icons.js` (`ico("name")`, see its header). The
+  drawings are from [Lucide](https://lucide.dev) (ISC licence; parts from Feather, MIT licence).
+- **The old shapes are gone from the code**, not just hidden: no slanted buttons, capitals or Barlow Condensed in the
+  stylesheets, and the pages ask Google Fonts for Inter only. Font sizes are real sizes (see "Readable sizes").
+- The design pass follows [Unslop](https://heydamir.design/unslop) by Damir Sokolovsky (@heydamir), CC BY 4.0, in
+  its polish mode: the direction is the existing site.
 
 ## Pages
 - `index.html`: home page: "Up next" card with the next open sessions, how it works + XP table, trainings, coaches with trainer levels and high scores, weekly booking schedule (on phones a strip of 7 days, one day at a time), contact (one address line, small social buttons; on phones the form opens on request). Coach cards show the open hours in the coming 7 days on the photo ("Only 2 spots left this week") and their specialties as chips. Section intros are one short sentence, no "Read more" buttons. The old "Highlights" pop-up is gone (its posters stay in `img/highlights/`; the cycling one is the picture of a cycling class). Behind the hero: a black-and-white CrossFit box, `img/hero-box.jpg` (`hero-box-small.jpg` on phones), Unsplash photo `photo-1623874514711-0f321325f318` under the free Unsplash licence (commercial use allowed, no credit required)
@@ -38,10 +54,10 @@ shapes) always applies; then come every rule under `html[data-theme="light"]` an
 should be checked in all three looks. A fourth look is a new entry in `LOOKS` (`look.js`), a block of colour tokens
 in `look.css` and a button in `profile.js`.
 
-Readable sizes: the older stylesheets wrote their small labels for a narrow display font and enlarged them with
-`font-size-adjust`. With Inter that is `font-size-adjust: 0.82; font-size-adjust: cap-height 1.09` (about 1.5 times
-the written size); keep that pair when you copy such a rule. Where `look.css` sets a size in px it switches the
-adjustment off (`font-size-adjust: none`). No text is smaller than 12 px. The top bar makes room where it is tight: on a
+Readable sizes: every font size in the stylesheets is the size you see, in rem, and never under 12 px (0.75rem);
+`small` has that floor built in. (Until December 2026 the older stylesheets wrote their labels at two thirds of the
+shown size and let `font-size-adjust` enlarge them; a browser without that property showed them too small. That
+trick is gone: do not bring it back.) The top bar makes room where it is tight: on a
 phone the admin sees the logo without the name; on a laptop (1141 to 1440 px wide) someone logged in sees the logo
 without the name, the admin button without its word, and under 1281 px no settings wheel (Settings stays a tab of the
 profile). A menu item never breaks over two lines.
@@ -1130,13 +1146,12 @@ The mascot as an AI assistant: a member asks, a Claude model answers with what t
 5. Admin dashboard → **Levelupy**: it starts as "Trial: you and the coaches". Ask him things in the chat; then choose
    "On for all members".
 
-## Style (FC Ultimate) and the backup of the old look
-The site looks like a sports game menu: bold slanted letters (Barlow Condensed), slanted buttons and chips, rounded
-cards with thin borders and soft shadows, and an Ultimate Team style player card on the account page (in the rank
-colour). The display font is `--display` in `style.css`; every rule that uses it also gets `font-size-adjust`, so the
-letter sizes from the old pixel font still fit. The FC details are in the "FC Ultimate" block at the end of `style.css`.
-No sharp corners: everything has rounded corners in one family (cards 12px, list rows 10px, chips and tabs 6px,
-faces round); see the "Rounded corners" block at the very end of `style.css`. Add new boxes to that block.
+## Shapes and the backup of the old look
+One typeface (Inter, weights 400 to 700), no capitals, no slanted letters or buttons. `style.css` holds the base
+shapes (the block "Shapes" near its end and "Rounded corners" at the very end: add new boxes there); `look.css`,
+loaded last, rounds buttons and labels into pills and holds the three looks. `<i>` and `<em>` are small hooks for
+labels here and are never slanted. The player card you can share (Profile → Share my card, drawn on a canvas by
+`drawPlayerCard` in `game.js`) uses Inter and the line icons too.
 
 **Backup of the old pixel-arcade look:** the complete website and app as they were before this restyle are kept on
 the GitHub branch `style/pixel-arcade` (commit 15210e6). You can browse it at
