@@ -23,7 +23,9 @@ De ontwerpronde staat beschreven in `README.md` ("The design pass of the copy").
 
 - Gedaan: veilig naast het origineel, één set iconen, echte lettergroottes en de oude vormen uit de css, de ontwerpronde over alle pagina's (home, profiel, shop, chat, admin), nagekeken met de lint van Hallmark.
 - **Pieter moet nog:** GitHub Pages aanzetten voor deze repository (Settings → Pages → branch `main`), anders bestaat het adres van de preview niet.
-- Nagekeken tegen een nagebouwde databank (lokale Postgres met de echte `schema.sql` en verzonnen gegevens), in de drie stijlen op 360, 390 en 1280 px. **Niet nagekeken:** de echte Supabase, echte telefoons en Safari, echte meldingen en mails, en schermen waarvoor de testgegevens niets hadden (een open productpagina in de shop, uitverkoop, een lopende betaling).
+- Nagekeken tegen een nagebouwde databank (lokale Postgres met de echte `schema.sql` en verzonnen gegevens), in de drie stijlen op 360, 390 en 1280 px. **Niet nagekeken:** de echte Supabase, echte telefoons en Safari, echte meldingen en mails, schermen waarvoor de testgegevens niets hadden (uitverkoop, een lopende betaling, een bestelling met levering) en de vensters buiten boeken, productpagina, winkeltas en inloggen.
+- Een contrastmeting moet gemengde kleuren kunnen lezen (`color(srgb …)` van `color-mix`): de eerste meting kon dat niet en miste zo de donkere uurblokjes in de lichte stijl.
+- In het origineel zitten nog fouten die alleen hier opgelost zijn (vraag Pieter of hij ze daar ook wil): lichte stijl met onleesbare namen in het weekrooster en in "Mijn uren", de frigostappen bovenaan in de gewone shop, afgesneden letterstaarten in het weekrooster, het te grote formulier "Uren toevoegen", de overlappende titel op de frigopagina.
 - Let op, gedeeld domein: wie op de kopie meldingen aanzet, maakt een extra abonnement in de echte databank; het adres van de kopie staat niet bij de redirect-adressen van Supabase, dus een link uit een bevestigingsmail opent het origineel.
 
 
